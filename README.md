@@ -1,4 +1,4 @@
-# Sales-Graphics-2027
+# PlanSync Our Story
 
 Click-through sales graphics in the current PlanSync brand. Open a file in a browser and click (or press →) to advance, ← to go back.
 
