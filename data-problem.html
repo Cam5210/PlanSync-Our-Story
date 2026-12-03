@@ -1,0 +1,300 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Disconnected Plan Data</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+/* Layout: one 1600x900 slide scaled to fit. Story line on top; below, five data sources scattered around the advisor's spreadsheet, then pulled into one PlanSync record. */
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --ink: #1D2A2F;
+  --ink-2: #55646A;
+  --ink-3: #8C989C;
+  --line: #E2E3DD;
+  --teal: #0F7490;
+  --teal-ink: #FFFFFF;
+  --teal-line: #6FA9BB;
+  --teal-soft: rgba(15,116,144,0.10);
+  --sand: #EDE6D8;
+  --warn: #B4533C;
+  --warn-soft: rgba(180,83,60,0.10);
+  --xls: #3C7A55;
+  --shadow: 0 10px 30px rgba(29,42,47,0.09);
+  --glow: 0 18px 50px rgba(15,116,144,0.28);
+  --display: 'Newsreader', Georgia, serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14191B; --surface: #1C2326; --ink: #ECEDE8; --ink-2: #A9B4B7; --ink-3: #6F7C80; --line: #2C3538;
+    --teal: #1B87A5; --teal-ink: #FFFFFF; --teal-line: #4E93A8; --teal-soft: rgba(91,180,208,0.14); --sand: #2A2823;
+    --warn: #E08A70; --warn-soft: rgba(224,138,112,0.14); --xls: #6DB38A;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35); --glow: 0 18px 50px rgba(27,135,165,0.35); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14191B; --surface: #1C2326; --ink: #ECEDE8; --ink-2: #A9B4B7; --ink-3: #6F7C80; --line: #2C3538;
+  --teal: #1B87A5; --teal-ink: #FFFFFF; --teal-line: #4E93A8; --teal-soft: rgba(91,180,208,0.14); --sand: #2A2823;
+  --warn: #E08A70; --warn-soft: rgba(224,138,112,0.14); --xls: #6DB38A;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35); --glow: 0 18px 50px rgba(27,135,165,0.35); color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body);
+  overflow: hidden; cursor: pointer; user-select: none; box-sizing: border-box;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.stage {
+  position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+  transform-origin: center; transform: translate(-50%, -50%) scale(var(--fit, 1));
+}
+
+/* ---------- Story line ---------- */
+.eyebrow { position: absolute; left: 90px; top: 64px; font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.caption { position: absolute; left: 90px; top: 98px; width: 1300px; height: 150px; }
+.cap { position: absolute; inset: 0; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.cap.on { opacity: 1; transform: none; }
+.cap h1 { font-family: var(--display); font-weight: 500; font-size: 54px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 14px; }
+.cap p { font-size: 21px; line-height: 1.5; color: var(--ink-2); margin: 0; max-width: 1050px; }
+
+/* ---------- Lines ---------- */
+svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; overflow: visible; }
+.broken path { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 6 8; opacity: 0; transition: opacity .6s ease; }
+.broken .x { opacity: 0; transition: opacity .4s ease .3s; }
+.broken .x circle { fill: var(--bg); stroke: var(--warn); stroke-width: 2; }
+.broken .x path { stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: none; opacity: 1; fill: none; stroke-linecap: round; }
+.show-broken .broken > path, .show-broken .broken .x { opacity: 1; }
+.joined path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-linecap: round; }
+.joined path { stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 1s ease; }
+.show-joined .joined path { stroke-dashoffset: 0; transition-delay: var(--d, .6s); }
+
+/* ---------- Source cards ---------- */
+.src {
+  position: absolute; left: 0; top: 0; width: 380px; height: 82px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 16px; padding: 0 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+  transition: transform 1s cubic-bezier(.6,0,.2,1), opacity .6s ease;
+}
+.src svg { flex: none; width: 26px; height: 26px; stroke: var(--teal); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.src .t { font-weight: 600; font-size: 18px; }
+.src .s { color: var(--ink-2); font-size: 15px; margin-top: 3px; white-space: nowrap; }
+.src > div { min-width: 0; }
+.where {
+  position: absolute; right: 14px; top: -13px; font-size: 12px; font-weight: 600; letter-spacing: .03em;
+  padding: 4px 10px; border-radius: 999px; background: var(--sand); color: var(--ink-2); white-space: nowrap;
+  transition: opacity .4s ease;
+}
+.stale {
+  position: absolute; right: 14px; bottom: -13px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); white-space: nowrap;
+  opacity: 0; transform: translateY(-4px); transition: opacity .4s ease .4s, transform .4s ease .4s;
+}
+.show-broken .stale { opacity: 1; transform: none; }
+.show-joined .stale, .show-joined .where { opacity: 0; transition-delay: 0s; }
+
+/* ---------- The advisor's spreadsheet ---------- */
+.sheet {
+  position: absolute; left: 600px; top: 440px; width: 400px; height: 190px; box-sizing: border-box;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden;
+  transition: opacity .6s ease, transform .8s ease;
+}
+.sheet .bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.sheet .bar i { width: 22px; height: 22px; border-radius: 5px; background: var(--xls); color: var(--surface); font: 700 9px var(--body); display: grid; place-items: center; font-style: normal; }
+.sheet .bar span { margin-left: auto; font-weight: 500; color: var(--ink-3); font-size: 12.5px; }
+.grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.grid div { padding: 6px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+.grid .h { font-weight: 600; color: var(--ink-3); background: var(--bg); }
+.grid .q { color: var(--warn); font-weight: 600; }
+.who {
+  position: absolute; left: 50%; top: -15px; transform: translateX(-50%); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); white-space: nowrap;
+}
+.strain .sheet { animation: strain 1.6s ease-in-out infinite; }
+@keyframes strain { 0%,100% { translate: 0 0; } 30% { translate: -2px 1px; } 60% { translate: 2px -1px; } }
+.typing { position: absolute; right: 14px; bottom: 12px; font-size: 12.5px; color: var(--warn); font-weight: 600; opacity: 0; transition: opacity .4s; }
+.strain .typing { opacity: 1; }
+.show-joined .sheet { opacity: 0; transform: scale(.9); }
+
+/* ---------- PlanSync record + outputs ---------- */
+.core {
+  position: absolute; left: 650px; top: 380px; width: 330px; height: 250px; box-sizing: border-box; padding: 26px 28px;
+  background: var(--teal); color: var(--teal-ink); border-radius: 16px; box-shadow: var(--glow);
+  opacity: 0; transform: scale(.85); transition: opacity .6s ease .45s, transform .8s cubic-bezier(.2,.8,.2,1.1) .45s;
+}
+.show-joined .core { opacity: 1; transform: none; }
+.core .k { font-size: 15px; font-weight: 600; opacity: .85; }
+.core h2 { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.12; margin: 8px 0 12px; }
+.core p { margin: 0; font-size: 15.5px; line-height: 1.5; opacity: .92; }
+.out {
+  position: absolute; left: 1140px; width: 360px; box-sizing: border-box; padding: 16px 20px; border-radius: 12px; background: var(--sand);
+  opacity: 0; transform: translateX(-16px); transition: opacity .5s ease, transform .6s ease;
+}
+.show-joined .out { opacity: 1; transform: none; transition-delay: var(--d); }
+.out .t { font-weight: 600; font-size: 19px; }
+.out .s { color: var(--ink-2); font-size: 15px; margin-top: 4px; line-height: 1.4; }
+
+/* ---------- Progress ---------- */
+.progress { position: absolute; left: 90px; bottom: 44px; display: flex; gap: 8px; align-items: center; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); border: 0; padding: 0; cursor: pointer; transition: background .3s, width .3s; }
+.dot.on { background: var(--teal); width: 26px; border-radius: 5px; }
+.dot:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.hint { margin-left: 14px; font-size: 13px; color: var(--ink-3); transition: opacity .4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01s !important; animation: none !important; }
+}
+</style>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+    <div class="eyebrow">The problem we set out to solve</div>
+    <div class="caption">
+      <div class="cap"><h1>Every plan's data lived somewhere else.</h1><p>Form 5500s at the DOL. Holdings in recordkeeper portals. Plan documents with the TPA. Census with payroll. Fund scores in yet another tool.</p></div>
+      <div class="cap"><h1>None of it was connected.</h1><p>Each system held one piece of the plan, and none of them talked to each other.</p></div>
+      <div class="cap"><h1>So the advisor became the connection.</h1><p>Log in, download, re-type it into a spreadsheet that was out of date the day it was finished. Then do it again for the next plan.</p></div>
+      <div class="cap"><h1>PlanSync connects it into one record.</h1><p>Every source feeds one live record for each plan, and the whole team works from it.</p></div>
+    </div>
+
+    <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+      <g id="broken"></g>
+      <g id="joined"></g>
+    </svg>
+
+    <div class="sheet" id="sheet">
+      <div class="who">The advisor</div>
+      <div class="bar"><i>XLS</i>Plan tracker_FINAL_v12.xlsx<span>Edited by hand</span></div>
+      <div class="grid">
+        <div class="h">Plan</div><div class="h">Assets</div><div class="h">Participants</div><div class="h">Fee review</div>
+        <div>Harbor Dental 401(k)</div><div>$8.4M</div><div>212</div><div>Mar 2025</div>
+        <div>Northline Logistics</div><div class="q">??</div><div>1,480</div><div class="q">Check TPA</div>
+        <div>Cedar Ridge 403(b)</div><div>$41.0M</div><div class="q">Census?</div><div>Jan 2026</div>
+        <div>Alder &amp; Finch PSP</div><div>$2.9M</div><div>58</div><div class="q">Overdue</div>
+      </div>
+      <div class="typing">Re-typing…</div>
+    </div>
+
+    <div id="sources"></div>
+
+    <div class="core" id="core">
+      <div class="k">PlanSync</div>
+      <h2>One record for every plan</h2>
+      <p>Plan design, health, documents, providers, participants and investments, always current.</p>
+    </div>
+    <div class="out" style="top:330px; --d:1.3s"><div class="t">Your team</div><div class="s">Service, compliance and investment work from one record</div></div>
+    <div class="out" style="top:470px; --d:1.45s"><div class="t">Every advisor</div><div class="s">The same live record, firm-wide, from day one</div></div>
+    <div class="out" style="top:610px; --d:1.6s"><div class="t">Reports and AI</div><div class="s">Ask across every plan in PlanSync, Claude or ChatGPT</div></div>
+
+    <div class="progress" id="progress"><span class="hint" id="hint">Click or press → to continue</span></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const fit = () => { const vp = stage.parentElement; stage.style.setProperty('--fit', Math.min(vp.clientWidth / 1600, vp.clientHeight / 900)); };
+  addEventListener('resize', fit); fit();
+
+  const ICON = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    db: '<ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.6.2 4.4 2 4.8 4.5"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  };
+  // [icon, title, detail, where it lived, stale note, scattered x/y, connected y]
+  const SOURCES = [
+    ['search', 'Form 5500 data', 'Plan size, providers, filing history', 'DOL website', 'A year behind', 90, 290, 290],
+    ['db', 'Recordkeeper data', 'Holdings, plan details, disclosures', '7 portals, 7 logins', 'Pulled last quarter', 1130, 290, 400],
+    ['link', 'TPA data', 'Plan documents, testing, compliance', 'Email and PDFs', 'Waiting on reply', 60, 560, 510],
+    ['people', 'Participant data', 'Payroll, census, hires and exits', 'Payroll provider', 'Census from March', 1160, 560, 620],
+    ['chart', 'Investment data', 'Fund data and scores', 'Separate analytics tool', 'Copied by hand', 610, 730, 730],
+  ];
+  const wrap = document.getElementById('sources');
+  const cards = SOURCES.map(([ic, t, s, where, stale], i) => {
+    const el = document.createElement('div');
+    el.className = 'src';
+    el.innerHTML = `<svg viewBox="0 0 24 24">${ICON[ic]}</svg><div><div class="t">${t}</div><div class="s">${s}</div></div>
+      <div class="where">${where}</div><div class="stale">${stale}</div>`;
+    el.style.transitionDelay = (i * 60) + 'ms';
+    wrap.appendChild(el);
+    return el;
+  });
+
+  // Broken wires: each scattered card toward the spreadsheet, with an ✕ halfway.
+  const SHEET = { x: 600, y: 440, w: 400, h: 190 };
+  const anchor = (x, y) => {
+    const cx = x + 190, cy = y + 41;
+    const tx = Math.max(SHEET.x, Math.min(SHEET.x + SHEET.w, cx)), ty = Math.max(SHEET.y, Math.min(SHEET.y + SHEET.h, cy));
+    const sx = cx < SHEET.x ? x + 380 : cx > SHEET.x + SHEET.w ? x : cx;
+    const sy = cy < SHEET.y ? y + 82 : cy > SHEET.y + SHEET.h ? y : cy;
+    return [sx, sy, tx, ty];
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const broken = document.getElementById('broken');
+  broken.classList.add('broken');
+  SOURCES.forEach(s => {
+    const [sx, sy, tx, ty] = anchor(s[5], s[6]);
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M ${sx} ${sy} L ${tx} ${ty}`);
+    broken.appendChild(p);
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'x');
+    const mx = (sx + tx) / 2, my = (sy + ty) / 2;
+    g.innerHTML = `<circle cx="${mx}" cy="${my}" r="13"/><path d="M ${mx - 5} ${my - 5} L ${mx + 5} ${my + 5} M ${mx + 5} ${my - 5} L ${mx - 5} ${my + 5}"/>`;
+    broken.appendChild(g);
+  });
+
+  // Joined wires: left column into the PlanSync record, record out to the three uses.
+  const joined = document.getElementById('joined');
+  joined.classList.add('joined');
+  const curve = (x1, y1, x2, y2, d) => {
+    const p = document.createElementNS(NS, 'path');
+    const mx = (x1 + x2) / 2;
+    p.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+    p.style.setProperty('--d', d + 's');
+    joined.appendChild(p);
+  };
+  SOURCES.forEach((s, i) => curve(470, s[7] + 41, 650, 430 + i * 38, .7 + i * .08));
+  [330, 470, 610].forEach((y, i) => curve(980, 460 + i * 45, 1140, y + 45, 1.2 + i * .1));
+
+  const caps = [...document.querySelectorAll('.cap')];
+  const LAST = 3;
+  let step = 0;
+  const progress = document.getElementById('progress');
+  const dots = Array.from({ length: LAST + 1 }, (_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to part ' + (i + 1));
+    d.addEventListener('click', (e) => { e.stopPropagation(); go(i); });
+    progress.insertBefore(d, document.getElementById('hint'));
+    return d;
+  });
+
+  function render() {
+    caps.forEach((c, i) => c.classList.toggle('on', i === step));
+    stage.classList.toggle('show-broken', step === 1 || step === 2);
+    stage.classList.toggle('strain', step === 2);
+    stage.classList.toggle('show-joined', step === 3);
+    cards.forEach((el, i) => {
+      const s = SOURCES[i];
+      el.style.transform = step === 3 ? `translate(90px, ${s[7]}px)` : `translate(${s[5]}px, ${s[6]}px)`;
+    });
+    dots.forEach((d, i) => d.classList.toggle('on', i === step));
+    document.getElementById('hint').style.opacity = step === 0 ? 1 : 0;
+  }
+  function go(n) { step = Math.max(0, Math.min(LAST, n)); render(); }
+  document.body.addEventListener('click', () => go(step + 1));
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(step + 1); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(step - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(LAST);
+  });
+  render();
+})();
+</script>

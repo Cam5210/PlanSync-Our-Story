@@ -1,0 +1,855 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlanSync Origin Story</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap">
+<style>
+/* Layout: one 1600x900 stage scaled to fit. Story line across the top; below it one of three layers: the people, the data, or Ed's quote. */
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --ink: #1D2A2F;
+  --ink-2: #55646A;
+  --ink-3: #8C989C;
+  --line: #E2E3DD;
+  --teal: #0F7490;
+  --teal-ink: #FFFFFF;
+  --teal-line: #6FA9BB;
+  --teal-soft: rgba(15,116,144,0.10);
+  --sand: #EDE6D8;
+  --warn: #B4533C;
+  --warn-soft: rgba(180,83,60,0.10);
+  --ok: #3C7A55;
+  --xls: #3C7A55;
+  --shadow: 0 10px 30px rgba(29,42,47,0.09);
+  --glow: 0 18px 50px rgba(15,116,144,0.28);
+  --logo-light: block;
+  --logo-dark: none;
+  --display: 'Newsreader', Georgia, serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14191B; --surface: #1C2326; --ink: #ECEDE8; --ink-2: #A9B4B7; --ink-3: #6F7C80; --line: #2C3538;
+    --teal: #1B87A5; --teal-ink: #FFFFFF; --teal-line: #4E93A8; --teal-soft: rgba(91,180,208,0.14); --sand: #2A2823;
+    --warn: #E08A70; --warn-soft: rgba(224,138,112,0.14); --ok: #6DB38A; --xls: #6DB38A;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35); --glow: 0 18px 50px rgba(27,135,165,0.35);
+    --logo-light: none; --logo-dark: block; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14191B; --surface: #1C2326; --ink: #ECEDE8; --ink-2: #A9B4B7; --ink-3: #6F7C80; --line: #2C3538;
+  --teal: #1B87A5; --teal-ink: #FFFFFF; --teal-line: #4E93A8; --teal-soft: rgba(91,180,208,0.14); --sand: #2A2823;
+  --warn: #E08A70; --warn-soft: rgba(224,138,112,0.14); --ok: #6DB38A; --xls: #6DB38A;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35); --glow: 0 18px 50px rgba(27,135,165,0.35);
+  --logo-light: none; --logo-dark: block; color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body);
+  overflow: hidden; cursor: pointer; user-select: none; box-sizing: border-box;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.stage {
+  position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+  transform-origin: center; transform: translate(-50%, -50%) scale(var(--fit, 1));
+}
+.layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.layer.on { opacity: 1; }
+
+/* ---------- Story line ---------- */
+.eyebrow { position: absolute; left: 90px; top: 64px; font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.caption { position: absolute; left: 90px; top: 98px; width: 1300px; height: 160px; }
+.cap { position: absolute; inset: 0; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.cap.on { opacity: 1; transform: none; }
+.cap h1 { font-family: var(--display); font-weight: 500; font-size: 54px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 14px; }
+.cap p { font-size: 21px; line-height: 1.5; color: var(--ink-2); margin: 0; max-width: 1080px; }
+
+/* ---------- People layer ---------- */
+.person {
+  position: absolute; top: 320px; width: 240px; margin-left: -120px; text-align: center;
+  opacity: 0; transform: translateY(20px) scale(.85);
+  transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1.15), filter .6s ease;
+}
+.person.on { opacity: 1; transform: none; }
+.person.dim { opacity: .35; filter: grayscale(1); }
+.person .ph {
+  position: relative; width: 190px; height: 190px; margin: 0 auto 16px; border-radius: 50%;
+  background: var(--sand); box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--line), var(--shadow); transition: box-shadow .6s ease;
+}
+.person .ph img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+.person.lit .ph { box-shadow: 0 0 0 5px var(--bg), 0 0 0 8px var(--teal), var(--shadow); }
+.person .nm { font-weight: 600; font-size: 22px; }
+.person .rl { font-size: 16px; color: var(--ink-2); margin-top: 5px; line-height: 1.35; }
+.person .rl .later { display: none; }
+.person.lit .rl .first { display: none; }
+.person.lit .rl .later { display: block; color: var(--teal); font-weight: 500; }
+.tag {
+  position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  background: var(--teal); color: var(--teal-ink); padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+  opacity: 0; transition: opacity .5s ease .3s;
+}
+.person.founder .tag { opacity: 1; }
+#p-ed { left: 520px; }
+#p-cam { left: 800px; }
+#p-tah { left: 1080px; }
+#p-shane { left: 1360px; }
+.person { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1.15), filter .6s ease, left .9s cubic-bezier(.6,0,.2,1); }
+.four #p-ed { left: 380px; } .four #p-cam { left: 660px; } .four #p-tah { left: 940px; } .four #p-shane { left: 1220px; }
+.four svg.links { opacity: 0; }
+svg.links { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
+svg.links path { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset .9s ease; }
+svg.links path.on { stroke-dashoffset: 0; }
+.ask { position: absolute; left: 0; right: 0; top: 650px; display: flex; justify-content: center; align-items: center; gap: 12px; }
+.ask .lead { font-family: var(--display); font-style: italic; font-size: 24px; color: var(--ink-2); margin-right: 6px; opacity: 0; transition: opacity .5s; }
+.ask.on .lead { opacity: 1; }
+.chip {
+  font-size: 17px; font-weight: 500; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s;
+}
+.ask.on .chip { opacity: 1; transform: none; }
+.chip::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin-right: 10px; vertical-align: 2px; }
+
+/* ---------- Data layer ---------- */
+svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; overflow: visible; }
+.broken > path { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 6 8; opacity: 0; transition: opacity .6s ease; }
+.broken .x { opacity: 0; transition: opacity .4s ease .3s; }
+.broken .x circle { fill: var(--bg); stroke: var(--warn); stroke-width: 2; }
+.broken .x path { stroke: var(--warn); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.m-broken .broken > path, .m-broken .broken .x, .m-strain .broken > path, .m-strain .broken .x { opacity: 1; }
+.built path { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 500; stroke-dashoffset: 500; transition: stroke-dashoffset .9s ease; }
+.m-tool .built path { stroke-dashoffset: 0; transition-delay: var(--d, .3s); }
+.joined path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 1s ease; }
+.m-joined .joined path { stroke-dashoffset: 0; transition-delay: var(--d, .6s); }
+
+.src {
+  position: absolute; left: 0; top: 0; width: 380px; height: 82px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 16px; padding: 0 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+  transition: transform 1s cubic-bezier(.6,0,.2,1);
+}
+.src svg { flex: none; width: 26px; height: 26px; stroke: var(--teal); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.src .t { font-weight: 600; font-size: 18px; }
+.src .s { color: var(--ink-2); font-size: 15px; margin-top: 3px; white-space: nowrap; }
+.src > div { min-width: 0; }
+.where { position: absolute; right: 14px; top: -13px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--sand); color: var(--ink-2); white-space: nowrap; transition: opacity .4s ease; }
+.stale {
+  position: absolute; right: 14px; bottom: -13px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); white-space: nowrap;
+  opacity: 0; transform: translateY(-4px); transition: opacity .4s ease .4s, transform .4s ease .4s;
+}
+.m-broken .stale, .m-strain .stale { opacity: 1; transform: none; }
+.m-joined .where { opacity: 0; }
+
+.box {
+  position: absolute; left: 600px; top: 440px; width: 400px; height: 190px; box-sizing: border-box;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+  transition: opacity .6s ease, transform .8s ease;
+}
+.box .bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.box .bar i { width: 22px; height: 22px; border-radius: 5px; color: var(--surface); font: 700 9px var(--body); display: grid; place-items: center; font-style: normal; }
+.box .bar span { margin-left: auto; font-weight: 500; color: var(--ink-3); font-size: 12.5px; }
+.who { position: absolute; left: 50%; top: -15px; transform: translateX(-50%); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); white-space: nowrap; }
+.sheet .bar i { background: var(--xls); }
+.grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; font-size: 12.5px; font-variant-numeric: tabular-nums; border-radius: 0 0 12px 12px; overflow: hidden; }
+.grid div { padding: 6px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+.grid .h { font-weight: 600; color: var(--ink-3); background: var(--bg); }
+.grid .q { color: var(--warn); font-weight: 600; }
+.typing { position: absolute; right: 14px; bottom: 10px; font-size: 12.5px; color: var(--warn); font-weight: 600; opacity: 0; transition: opacity .4s; }
+.m-strain .typing { opacity: 1; }
+.m-strain .sheet { animation: strain 1.6s ease-in-out infinite; }
+@keyframes strain { 0%,100% { translate: 0 0; } 30% { translate: -2px 1px; } 60% { translate: 2px -1px; } }
+.tool { opacity: 0; transform: scale(.92); }
+.tool .bar i { background: var(--ink-2); }
+.tool ul { list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 9px; font-size: 15px; }
+.tool li { display: flex; gap: 10px; align-items: center; opacity: 0; transform: translateX(-8px); transition: opacity .4s ease, transform .4s ease; }
+.tool li::before { content: "✓"; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); color: var(--surface); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.m-tool .tool { opacity: 1; transform: none; }
+.m-tool .tool li { opacity: 1; transform: none; }
+.m-tool .sheet, .m-bridge .sheet, .m-joined .sheet, .m-joined .tool { opacity: 0; transform: scale(.9); }
+
+.core {
+  position: absolute; left: 650px; top: 380px; width: 330px; height: 260px; box-sizing: border-box; padding: 26px 28px;
+  background: var(--teal); color: var(--teal-ink); border-radius: 16px; box-shadow: var(--glow);
+  opacity: 0; transform: scale(.85); transition: opacity .6s ease .45s, transform .8s cubic-bezier(.2,.8,.2,1.1) .45s;
+}
+.m-joined .core { opacity: 1; transform: none; }
+.core .k { font-size: 15px; font-weight: 600; opacity: .85; }
+.core h2 { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.12; margin: 8px 0 12px; }
+.core p { margin: 0; font-size: 15.5px; line-height: 1.5; opacity: .92; }
+.out { position: absolute; left: 1140px; width: 360px; box-sizing: border-box; padding: 16px 20px; border-radius: 12px; background: var(--sand); opacity: 0; transform: translateX(-16px); transition: opacity .5s ease, transform .6s ease; }
+.m-joined .out { opacity: 1; transform: none; transition-delay: var(--d); }
+.out .t { font-weight: 600; font-size: 19px; }
+.out .s { color: var(--ink-2); font-size: 15px; margin-top: 4px; line-height: 1.4; }
+
+/* ---------- Hub outputs: firm-wide team, reports + AI ---------- */
+.owires path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset .8s ease; }
+.o-team #team-wires path, .o-ai #ai-wires path { stroke-dashoffset: 0; transition-delay: var(--d); }
+.panel { position: absolute; left: 1070px; top: 290px; width: 450px; display: flex; flex-direction: column; gap: 14px; pointer-events: none; }
+.org, .blk { opacity: 0; transform: translateX(-14px); transition: opacity .45s ease, transform .5s ease; }
+.o-team #team-panel .org, .o-ai #ai-panel .blk { opacity: 1; transform: none; transition-delay: var(--d); }
+.org { height: 82px; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 18px; background: var(--sand); border-radius: 12px; }
+.org.new { background: transparent; border: 2px dashed var(--teal-line); }
+.org .av { flex: none; display: flex; width: 54px; }
+.org .av i { width: 24px; height: 24px; border-radius: 50%; background: var(--teal); border: 2px solid var(--sand); margin-right: -9px; opacity: .9; }
+.org .av i:nth-child(2) { opacity: .7; } .org .av i:nth-child(3) { opacity: .5; }
+.org.new .av i { border-color: var(--bg); }
+.org .t { font-weight: 600; font-size: 18px; }
+.org .s { font-size: 14.5px; color: var(--ink-2); margin-top: 3px; }
+.blk { background: var(--sand); border-radius: 12px; padding: 16px 18px; }
+.bh { font-weight: 600; font-size: 18px; margin-bottom: 10px; }
+.rep { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; margin-top: 6px; background: var(--surface); border-radius: 8px; font-size: 15px; }
+.rep b { font-weight: 500; }
+.rep span { font-size: 12px; font-weight: 600; color: var(--ok); }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tools span { text-align: center; padding: 11px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; font-size: 15px; }
+.tools span.ps { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
+.qa { margin-top: 12px; font-size: 14px; }
+.qa .q { background: var(--surface); border-radius: 10px 10px 10px 2px; padding: 10px 12px; font-style: italic; color: var(--ink); }
+.qa .a { margin-top: 6px; color: var(--teal); font-weight: 600; font-size: 13px; }
+
+/* ---------- Bridge: pipelines + bulk upload ---------- */
+.how {
+  position: absolute; right: 14px; top: -13px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  opacity: 0; transition: opacity .4s ease .6s;
+}
+.how.pipe { background: var(--teal); color: var(--teal-ink); }
+.how.upload { background: var(--ink); color: var(--bg); }
+.m-bridge .how { opacity: 1; }
+.m-bridge .where { opacity: 0; }
+.bridge path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; transition: stroke-dashoffset 1s ease; }
+.bridge path.pipe { stroke: var(--teal-line); }
+.bridge path.up { stroke: var(--ink-2); }
+.m-bridge .bridge path { stroke-dashoffset: 0; transition-delay: var(--d, .6s); }
+.upload-box {
+  position: absolute; left: 600px; top: 395px; width: 400px; height: 250px; box-sizing: border-box;
+  background: var(--surface); border: 2px dashed var(--ink-3); border-radius: 14px; padding: 16px 18px;
+  opacity: 0; transform: scale(.94); transition: opacity .6s ease .5s, transform .7s ease .5s;
+}
+.m-bridge .upload-box { opacity: 1; transform: none; }
+.upload-box .hd { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+.upload-box .hd span { font-weight: 500; font-size: 13px; color: var(--ink-3); }
+.file { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 5px 0; opacity: 0; transform: translateY(-10px); transition: opacity .4s ease, transform .4s ease; }
+.m-bridge .file { opacity: 1; transform: none; }
+.file i { flex: none; width: 34px; padding: 3px 0; border-radius: 4px; text-align: center; font: 700 9.5px var(--body); font-style: normal; color: var(--surface); }
+.file i.pdf { background: var(--warn); }
+.file i.xls { background: var(--xls); }
+.file b { font-weight: 500; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--ok); opacity: 0; transition: opacity .3s ease; }
+.m-bridge .file em { opacity: 1; }
+.ai-line { position: absolute; left: 18px; right: 18px; bottom: 12px; font-size: 13px; color: var(--teal); font-weight: 600; opacity: 0; transition: opacity .4s ease 2.6s; }
+.m-bridge .ai-line { opacity: 1; }
+.record {
+  position: absolute; left: 1130px; top: 330px; width: 340px; height: 400px; box-sizing: border-box; padding: 26px 28px;
+  background: var(--teal); color: var(--teal-ink); border-radius: 16px; box-shadow: var(--glow);
+  opacity: 0; transform: scale(.9); transition: opacity .6s ease .3s, transform .7s ease .3s;
+}
+.m-bridge .record { opacity: 1; transform: none; }
+.record .k { font-size: 15px; font-weight: 600; opacity: .85; }
+.record h2 { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.12; margin: 8px 0 12px; }
+.record p { margin: 0; font-size: 15.5px; line-height: 1.5; opacity: .92; }
+
+/* ---------- Tradeoff bars + participants ---------- */
+.bargroup { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transition: transform 1s cubic-bezier(.6,0,.2,1); }
+.t-trade .bargroup, .t-both .bargroup { transform: translateX(380px); }
+.baseline { position: absolute; left: 180px; top: 760px; width: 640px; height: 2px; background: var(--line); }
+.bcol { position: absolute; top: 340px; width: 150px; height: 420px; }
+#b1 { left: 220px; } #b2 { left: 425px; } #b3 { left: 630px; }
+.fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--teal); border-radius: 12px 12px 0 0; transition: height 1s cubic-bezier(.3,.9,.3,1), background .6s; }
+.bcol .lab { position: absolute; left: -30px; right: -30px; top: calc(100% + 16px); text-align: center; font-weight: 600; font-size: 19px; transition: opacity .5s; }
+.bcol .lab span { display: block; font-weight: 400; font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+/* Opposites: whichever bar is up is green, the one pushed down is red. */
+.t-trade #b1 .fill { animation: seesaw-a 3.6s ease-in-out infinite; }
+.t-trade #b2 .fill { animation: seesaw-b 3.6s ease-in-out infinite; }
+@keyframes seesaw-a { 0%,100% { height: 340px; background: var(--ok); } 50% { height: 80px; background: var(--warn); } }
+@keyframes seesaw-b { 0%,100% { height: 80px; background: var(--warn); } 50% { height: 340px; background: var(--ok); } }
+.t-both #b1 .fill, .t-both #b2 .fill, .t-half #b1 .fill, .t-half #b2 .fill, .t-three .fill { height: 340px; background: var(--ok); }
+.t-three #b3 .fill { transition-delay: 1.6s; }
+#b3 { opacity: 0; transition: opacity .6s; }
+/* Fourth bar: Secure. The 'four' state also carries t-three, so the first three stay full. */
+#b4 { left: 835px; opacity: 0; transition: opacity .6s; }
+.t-four #b4 { opacity: 1; }
+.t-four #b4 .fill { height: 340px; background: var(--ok); transition-delay: .9s; }
+.t-four .bargroup { transform: translateX(200px); }
+.t-four .baseline { width: 845px; }
+.baseline { transition: width .8s ease; }
+#bars.t-four .field, #bars.t-four svg.feed { opacity: 0; }
+.certs { position: absolute; left: 12px; right: 12px; top: 18px; display: flex; flex-direction: column; gap: 8px; opacity: 0; transition: opacity .5s ease 1.8s; }
+.t-four .certs { opacity: 1; }
+.certs span { font-size: 13px; font-weight: 700; text-align: center; padding: 7px 4px; border-radius: 8px; background: rgba(255,255,255,.22); color: #fff; letter-spacing: .02em; }
+.wins { position: absolute; left: 380px; top: 285px; width: 840px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .5s ease 2.2s, transform .5s ease 2.2s; }
+.t-four .wins { opacity: 1; transform: none; }
+.wins span { display: inline-block; font-family: var(--display); font-weight: 500; font-size: 30px; padding: 6px 26px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+.t-half #b3, .t-three #b3 { opacity: 1; }
+#b3 .ghost { position: absolute; left: 0; right: 0; bottom: 0; height: 340px; border: 2px dashed var(--ink-3); border-bottom: 0; border-radius: 12px 12px 0 0; box-sizing: border-box; display: grid; place-items: center; font-family: var(--display); font-size: 64px; color: var(--ink-3); transition: opacity .5s; }
+.t-three #b3 .ghost { opacity: 0; transition-delay: 1.6s; }
+.trade-note { position: absolute; left: 300px; top: 300px; width: 400px; text-align: center; font-size: 16px; font-weight: 600; color: var(--warn); opacity: 0; transition: opacity .5s; }
+.t-trade .trade-note { opacity: 1; }
+.both-note { position: absolute; left: 300px; top: 300px; width: 400px; text-align: center; font-size: 16px; font-weight: 600; color: var(--ok); opacity: 0; transition: opacity .5s .8s; }
+.t-both .both-note { opacity: 1; }
+
+.field { position: absolute; left: 980px; top: 430px; width: 500px; opacity: 0; transition: opacity .6s; }
+.t-half .field, .t-three .field { opacity: 1; }
+.dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 16px 0; justify-items: center; }
+.pd { width: 16px; height: 16px; border-radius: 50%; background: var(--line); transition: background .4s ease, transform .4s ease; }
+.pd.ev { background: var(--ink-3); }
+.t-three .pd { background: var(--teal); transition-delay: var(--d); }
+.field .cap2 { margin-top: 22px; font-size: 15px; color: var(--ink-2); text-align: center; }
+.late { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); transition: opacity .4s; }
+.cap2 { position: relative; min-height: 70px; }
+.c-before, .c-after { position: absolute; left: 0; right: 0; top: 0; transition: opacity .5s ease; }
+.c-after { opacity: 0; }
+.t-three .c-before { opacity: 0; }
+.t-three .c-after { opacity: 1; transition-delay: 1.4s; }
+.win { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
+.win.edu { background: var(--teal-soft); color: var(--teal); }
+.win.opp { background: var(--ok); color: var(--surface); }
+.t-three .pd.ev { background: var(--ok); transform: scale(1.5); box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--ok); transition-delay: 1.2s; }
+.flow { position: absolute; left: 0; right: 0; top: -70px; display: flex; justify-content: center; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .5s .5s; }
+.t-three .flow { opacity: 1; }
+.flow span { padding: 7px 12px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); white-space: nowrap; }
+.flow i { font-style: normal; color: var(--ink-3); }
+svg.feed { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
+svg.feed path { fill: none; stroke: var(--teal-line); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1s ease .9s; }
+.t-three svg.feed path { stroke-dashoffset: 0; }
+
+/* ---------- Shane ---------- */
+img.shane-av { object-position: 50% 22%; }
+.avatar { border-radius: 50%; object-fit: cover; background: var(--sand); color: var(--ink-2); display: grid; place-items: center; font-family: var(--display); font-weight: 500; }
+.sh-photo, .cam-photo {
+  position: absolute; top: 320px; width: 240px; height: 240px; box-shadow: 0 0 0 6px var(--bg), 0 0 0 9px var(--teal), var(--shadow);
+  font-size: 80px; transition: left 1s cubic-bezier(.6,0,.2,1), top 1s cubic-bezier(.6,0,.2,1), opacity .6s ease;
+}
+.sh-photo { left: 150px; }
+.cam-photo { left: 150px; opacity: 0; }
+.s-combine .sh-photo { left: 980px; top: 300px; }
+.s-combine .cam-photo { left: 380px; top: 300px; opacity: 1; }
+.sh-info { position: absolute; left: 480px; top: 320px; width: 1000px; transition: opacity .5s ease; }
+.s-combine .sh-info { opacity: 0; }
+.sh-info .nm { font-family: var(--display); font-weight: 500; font-size: 44px; }
+.sh-info .rl { font-size: 18px; color: var(--ink-2); margin-top: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.facts span { font-size: 16px; font-weight: 500; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.sh-quote { margin-top: 34px; font-family: var(--display); font-style: italic; font-size: 34px; color: var(--teal); }
+.sh-quote small { display: block; font-family: var(--body); font-style: normal; font-size: 15px; color: var(--ink-2); margin-top: 8px; }
+.combo { position: absolute; top: 600px; width: 360px; text-align: center; opacity: 0; transform: translateY(12px); transition: opacity .5s ease .9s, transform .5s ease .9s; }
+.s-combine .combo { opacity: 1; transform: none; }
+#combo-ps { left: 320px; } #combo-vs { left: 920px; }
+.combo .t { font-weight: 600; font-size: 22px; }
+.combo .s { font-size: 16px; color: var(--ink-2); margin-top: 6px; line-height: 1.4; }
+.plus { position: absolute; left: 760px; top: 380px; width: 80px; text-align: center; font-family: var(--display); font-size: 72px; color: var(--teal); opacity: 0; transition: opacity .5s ease 1s; }
+.s-combine .plus { opacity: 1; }
+.date-chip { position: absolute; left: 600px; top: 760px; width: 400px; text-align: center; opacity: 0; transition: opacity .5s ease 1.4s; }
+.date-chip span { display: inline-block; font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 999px; background: var(--teal); color: var(--teal-ink); }
+.s-combine .date-chip { opacity: 1; }
+
+/* ---------- What Viserly does ---------- */
+.vstep {
+  position: absolute; top: 310px; width: 320px; height: 410px; box-sizing: border-box; padding: 22px 22px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px;
+  opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s ease;
+}
+#viserly.on .vstep { opacity: 1; transform: none; transition-delay: var(--d); }
+.vstep.win-step { background: var(--teal); border-color: var(--teal); color: var(--teal-ink); }
+.vn { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.win-step .vn { color: var(--teal-ink); opacity: .8; }
+.vt { font-family: var(--display); font-weight: 500; font-size: 27px; line-height: 1.15; }
+.vb { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.win-step .vb { color: var(--teal-ink); opacity: .92; }
+.vx { margin-top: auto; display: flex; flex-wrap: wrap; gap: 7px; }
+.vx span { font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+.win-step .vx span { background: rgba(255,255,255,.18); color: var(--teal-ink); }
+.vmail { margin-top: auto; font-size: 13.5px; line-height: 1.45; padding: 12px 14px; border-radius: 10px; background: var(--sand); color: var(--ink); }
+.varrow { position: absolute; top: 490px; width: 30px; text-align: center; font-size: 26px; color: var(--teal); opacity: 0; transition: opacity .4s ease .9s; }
+#viserly.on .varrow { opacity: 1; }
+.vfoot { position: absolute; left: 90px; top: 748px; display: flex; gap: 10px; opacity: 0; transition: opacity .5s ease 1.3s; }
+#viserly.on .vfoot { opacity: 1; }
+.vfoot span { font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
+
+/* ---------- Modular ---------- */
+.mod {
+  position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
+  border: 2px dashed var(--line); border-radius: 14px; background: transparent;
+  display: flex; flex-direction: column; gap: 6px; opacity: .45;
+  transition: opacity .5s ease, background .5s ease, border-color .5s ease, box-shadow .5s ease, transform .5s ease;
+}
+.mk { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.mt { font-family: var(--display); font-weight: 500; font-size: 30px; }
+.ms { font-size: 15.5px; color: var(--ink-2); }
+.mb { margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--line); color: var(--ink-2); opacity: 0; transition: opacity .4s ease; }
+.mod.lit { opacity: 1; border: 2px solid var(--teal); background: var(--surface); box-shadow: var(--shadow); }
+.mod.lit .mk { color: var(--teal); }
+.mod.lit .mb { opacity: 1; background: var(--teal); color: var(--teal-ink); }
+.mod.later.lit { transition-delay: var(--d); transform: translateY(-4px); }
+.mod.later.lit .mb { background: var(--ok); color: var(--surface); transition-delay: var(--d); }
+.mod.soon .mb { opacity: 1; }
+.mfoot { position: absolute; left: 90px; top: 730px; font-size: 16px; font-weight: 600; color: var(--teal); }
+
+/* ---------- Ed's quote ---------- */
+.q-photo { position: absolute; left: 150px; top: 330px; width: 250px; height: 250px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--bg), 0 0 0 9px var(--teal), var(--shadow); }
+.q-mark { position: absolute; left: 470px; top: 200px; font-family: var(--display); font-size: 200px; line-height: 1; color: var(--teal); opacity: .25; }
+.q-text { position: absolute; left: 480px; top: 300px; width: 980px; font-family: var(--display); font-weight: 500; font-size: 58px; line-height: 1.18; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+.q-who { position: absolute; left: 480px; top: 610px; font-size: 20px; color: var(--ink-2); }
+.q-who b { color: var(--teal); font-weight: 600; }
+.q-ctx { position: absolute; left: 90px; top: 98px; font-size: 21px; color: var(--ink-2); }
+.layer.quote .q-text, .layer.quote .q-who { opacity: 0; transform: translateY(14px); transition: opacity .6s ease .25s, transform .7s ease .25s; }
+.layer.quote.on .q-text, .layer.quote.on .q-who { opacity: 1; transform: none; }
+
+/* ---------- Finale ---------- */
+.finale { background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+.finale .logo { width: 460px; }
+.finale .logo-l { display: var(--logo-light); }
+.finale .logo-d { display: var(--logo-dark); }
+.finale h1 { font-family: var(--display); font-weight: 500; font-size: 64px; margin: 0; letter-spacing: -0.015em; text-align: center; }
+.finale .faces { display: flex; gap: 22px; }
+.finale .faces img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--teal); }
+
+/* ---------- Progress ---------- */
+.progress { position: absolute; left: 90px; bottom: 44px; display: flex; gap: 8px; align-items: center; z-index: 5; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); border: 0; padding: 0; cursor: pointer; transition: background .3s, width .3s; }
+.dot.on { background: var(--teal); width: 26px; border-radius: 5px; }
+.dot:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.hint { margin-left: 14px; font-size: 13px; color: var(--ink-3); transition: opacity .4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01s !important; animation: none !important; }
+}
+</style>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+    <div class="eyebrow">How PlanSync started</div>
+    <div class="caption">
+      <div class="cap" data-step="0"><h1>It started with an internship.</h1><p>I spent my internship working under Ed, a retirement plan advisor with more than 30 years in the business.</p></div>
+      <div class="cap" data-step="1"><h1>Every plan's data lived somewhere else.</h1><p>Form 5500s at the DOL. Holdings in recordkeeper portals. Plan documents with the TPA. Census with payroll. Fund scores in yet another tool.</p></div>
+      <div class="cap" data-step="2"><h1>None of it was connected.</h1><p>Each system held one piece of the plan, and none of them talked to each other.</p></div>
+      <div class="cap" data-step="3"><h1>So I became the connection.</h1><p>Log in, download, re-type it into a spreadsheet that was out of date the day it was finished. Then do it again for the next plan.</p></div>
+      <div class="cap" data-step="4"><h1>So I started building my own system.</h1><p>Something simple, just for us: tie every plan's data into one place and automate the work I was doing by hand.</p></div>
+      <div class="cap" data-step="6"><h1>So I called my best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI. We asked: what if we used AI as well as it can be used, and made this drastically more powerful?</p></div>
+      <div class="cap" data-step="7"><h1>Pipelines for what's out there. AI for what isn't.</h1><p>Form 5500, payroll and fund data flow in on their own. Recordkeeper and TPA data we can't reach directly, so upload it all at once and let AI read it, pull out the data and make it usable.</p></div>
+      <div class="cap" data-step="8"><h1>That became PlanSync.</h1><p>Every source feeds one live record for each plan. AI reads the documents and keeps it current.</p></div>
+      <div class="cap" data-step="9"><h1>Shared across the whole firm.</h1><p>Advisors, service, compliance and investment teams all work from the same live record, not their own copies. Add an office or a new book of plans and they're on it from day one.</p></div>
+      <div class="cap" data-step="10"><h1>Then put it to work: reports and AI.</h1><p>Reports build straight from the record, and the same data connects to the AI tools your team already uses: ChatGPT, Claude, Microsoft Copilot, or Ask PlanSync.</p></div>
+      <div class="cap" data-step="11"><h1>Every practice faced a tradeoff.</h1><p>Custom, high-quality service on every plan, or more plans per advisor. Raise one and the other drops.</p></div>
+      <div class="cap" data-step="12"><h1>PlanSync breaks the tradeoff.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
+      <div class="cap" data-step="13"><h1>But the plan was only half the opportunity.</h1><p>Participant data showed up weeks or months after a new job, a raise or a retirement. By the time the report arrived, the moment to help had passed.</p></div>
+      <div class="cap" data-step="14"><h1>Then I met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA. It connects to payroll and sees participant changes as they happen.</p></div>
+      <div class="cap" data-step="15"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
+      <div class="cap" data-step="16"><h1>What if we put these together?</h1><p>After Shane's demo, I left thinking, "I wish I'd come up with that." I turned to Tahmid and Ed: we have to make Viserly part of PlanSync.</p></div>
+      <div class="cap" data-step="17"><h1>Efficient. High quality. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
+      <div class="cap" data-step="18"><h1>Efficient. High quality. Profitable. Secure.</h1><p>All of this is plan and participant data, so it has to be protected. PlanSync is SOC 2 Type II and ISO 27001 certified, independently audited. The advisor, the sponsor and every participant come out ahead.</p></div>
+      <div class="cap" data-step="19"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm. PlanSync 360, Reports and AI come with every plan.</p></div>
+      <div class="cap" data-step="20"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
+      <div class="cap" data-step="21"><h1>The team behind it.</h1><p>Advisors with decades on their own books, building alongside AI researchers.</p></div>
+    </div>
+
+    <!-- People -->
+    <div class="layer" id="people">
+      <svg class="links" viewBox="0 0 1600 900" aria-hidden="true">
+        <path id="link-ed" d="M 620 415 Q 660 390 700 415"/>
+        <path id="link-tah" d="M 900 415 Q 940 390 980 415"/>
+      </svg>
+      <div class="person" id="p-ed">
+        <div class="ph"><img src="img/advisor.png" alt="Ed"><div class="tag">Founding team</div></div>
+        <div class="nm">Ed</div>
+        <div class="rl"><span class="first">My mentor · 30+ years advising plans</span><span class="later">Advisor on the founding team</span></div>
+      </div>
+      <div class="person" id="p-cam">
+        <div class="ph"><img src="img/intern.png" alt="Cameron"><div class="tag">Founding team</div></div>
+        <div class="nm">Cameron</div>
+        <div class="rl"><span class="first">The intern</span><span class="later">Co-founder &amp; CEO</span></div>
+      </div>
+      <div class="person" id="p-tah">
+        <div class="ph"><img src="img/cto.webp" alt="Tahmid"><div class="tag">Founding team</div></div>
+        <div class="nm">Tahmid</div>
+        <div class="rl"><span class="first">Best friend · AI PhD candidate</span><span class="later">Co-founder &amp; CTO</span></div>
+      </div>
+      <div class="person" id="p-shane">
+        <div class="ph"><img class="shane-av" src="img/shane.webp" alt="Shane"><div class="tag">Viserly founder</div></div>
+        <div class="nm">Shane</div>
+        <div class="rl"><span class="first">Viserly founder</span><span class="later">Vision &amp; advisor strategy</span></div>
+      </div>
+      <div class="ask" id="ask">
+        <span class="lead">What if we could</span>
+        <span class="chip" style="transition-delay:.5s">pipe in all the data that's out there</span>
+        <span class="chip" style="transition-delay:.7s">have AI read the data that isn't</span>
+      </div>
+    </div>
+
+    <!-- Data -->
+    <div class="layer" id="data">
+      <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+        <g id="broken" class="broken"></g>
+        <g id="built" class="built"></g>
+        <g id="joined" class="joined"></g>
+        <g id="bridge" class="bridge"></g>
+        <g id="team-wires" class="owires"></g>
+        <g id="ai-wires" class="owires"></g>
+      </svg>
+      <div class="upload-box">
+        <div class="hd">Upload everything at once <span>AI reads it</span></div>
+        <div class="file" style="transition-delay:.9s"><i class="pdf">PDF</i><b>Recordkeeper statement Q3.pdf</b><em style="transition-delay:1.9s">✓ Extracted</em></div>
+        <div class="file" style="transition-delay:1.05s"><i class="pdf">PDF</i><b>Plan document &amp; adoption agreement.pdf</b><em style="transition-delay:2.05s">✓ Extracted</em></div>
+        <div class="file" style="transition-delay:1.2s"><i class="xls">XLSX</i><b>TPA testing results 2025.xlsx</b><em style="transition-delay:2.2s">✓ Extracted</em></div>
+        <div class="file" style="transition-delay:1.35s"><i class="pdf">PDF</i><b>Fee disclosure 408(b)(2).pdf</b><em style="transition-delay:2.35s">✓ Extracted</em></div>
+        <div class="ai-line">Every value linked to the page it came from</div>
+      </div>
+      <div class="record">
+        <div class="k">PlanSync</div>
+        <h2>One record for every plan</h2>
+        <p>Connected data and uploaded documents land in the same place, ready to use.</p>
+      </div>
+      <div class="box sheet">
+        <div class="who">Me, the intern</div>
+        <div class="bar"><i>XLS</i>Plan tracker_FINAL_v12.xlsx<span>Edited by hand</span></div>
+        <div class="grid">
+          <div class="h">Plan</div><div class="h">Assets</div><div class="h">Participants</div><div class="h">Fee review</div>
+          <div>Harbor Dental 401(k)</div><div>$8.4M</div><div>212</div><div>Mar 2025</div>
+          <div>Northline Logistics</div><div class="q">??</div><div>1,480</div><div class="q">Check TPA</div>
+          <div>Cedar Ridge 403(b)</div><div>$41.0M</div><div class="q">Census?</div><div>Jan 2026</div>
+          <div>Alder &amp; Finch PSP</div><div>$2.9M</div><div>58</div><div class="q">Overdue</div>
+        </div>
+        <div class="typing">Re-typing…</div>
+      </div>
+      <div class="box tool">
+        <div class="who">Built by the intern</div>
+        <div class="bar"><i>v0.1</i>Our plan system<span>Internal tool</span></div>
+        <ul>
+          <li style="transition-delay:.9s">Pulls every plan's data into one place</li>
+          <li style="transition-delay:1.05s">One page per plan</li>
+          <li style="transition-delay:1.2s">Every deadline in one list</li>
+          <li style="transition-delay:1.35s">No more re-typing</li>
+        </ul>
+      </div>
+      <div id="sources"></div>
+      <div class="core">
+        <div class="k">PlanSync</div>
+        <h2>One record for every plan</h2>
+        <p>Plan design, health, documents, providers, participants and investments. AI reads the documents and keeps it current.</p>
+      </div>
+      <div class="panel" id="team-panel">
+        <div class="org" style="--d:.5s"><div class="av"><i></i><i></i><i></i></div><div><div class="t">Advisors</div><div class="s">Every plan in the firm, not just their own book</div></div></div>
+        <div class="org" style="--d:.62s"><div class="av"><i></i><i></i><i></i></div><div><div class="t">Service team</div><div class="s">Tasks, deadlines and documents in one place</div></div></div>
+        <div class="org" style="--d:.74s"><div class="av"><i></i><i></i></div><div><div class="t">Compliance</div><div class="s">A record of every change and where it came from</div></div></div>
+        <div class="org" style="--d:.86s"><div class="av"><i></i><i></i></div><div><div class="t">Investment committee</div><div class="s">Lineups, scores and reviews on every plan</div></div></div>
+        <div class="org new" style="--d:.98s"><div class="av"><i></i><i></i><i></i></div><div><div class="t">A new office or acquired book</div><div class="s">On the same record from day one</div></div></div>
+      </div>
+      <div class="panel" id="ai-panel">
+        <div class="blk" style="--d:.5s">
+          <div class="bh">Reports, built from the record</div>
+          <div class="rep"><b>Plan health review</b><span>Ready</span></div>
+          <div class="rep"><b>Committee meeting report</b><span>Ready</span></div>
+          <div class="rep"><b>Investment review</b><span>Ready</span></div>
+        </div>
+        <div class="blk" style="--d:.8s">
+          <div class="bh">Connected to your AI tools</div>
+          <div class="tools"><span>ChatGPT</span><span>Claude</span><span>Microsoft Copilot</span><span class="ps">Ask PlanSync</span></div>
+          <div class="qa"><div class="q">"Which plans have a committee meeting this quarter, and what's open on each?"</div><div class="a">Answered from every plan's record, with sources</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tradeoff bars + participants -->
+    <div class="layer" id="bars">
+      <div class="bargroup">
+        <div class="baseline"></div>
+        <div class="trade-note">Raise one, the other drops</div>
+        <div class="both-note">With PlanSync, both stay up</div>
+        <div class="bcol" id="b1"><div class="fill"></div><div class="lab">High quality<span>Custom service on every plan</span></div></div>
+        <div class="bcol" id="b2"><div class="fill"></div><div class="lab">Efficient<span>More plans per advisor</span></div></div>
+        <div class="bcol" id="b3"><div class="ghost">?</div><div class="fill"></div><div class="lab">Profitable<span>Wealth relationships with participants</span></div></div>
+        <div class="bcol" id="b4"><div class="fill"><div class="certs"><span>SOC 2 Type II</span><span>ISO 27001</span></div></div><div class="lab">Secure<span>Independently audited</span></div></div>
+      </div>
+      <div class="wins"><span>Everybody wins.</span></div>
+      <svg class="feed" viewBox="0 0 1600 900" aria-hidden="true"><path d="M 970 560 C 880 560, 860 440, 790 430"/></svg>
+      <div class="field">
+        <div class="flow"><span>Live participant data</span><i>→</i><span>Education at scale</span><i>+</i><span>Opportunities surfaced first</span></div>
+        <div class="dots" id="dots"></div>
+        <div class="cap2">
+          <div class="c-before">The participants inside the advisor's plans<br><span class="late">Data arrives weeks later</span> <span class="late">The recordkeeper gets there first</span></div>
+          <div class="c-after"><span class="win edu">Every participant educated</span> <span class="win opp">7 opportunities surfaced to the advisor first</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shane -->
+    <div class="layer" id="shane">
+      <img class="cam-photo avatar" src="img/intern.png" alt="Cameron">
+      <img class="sh-photo avatar shane-av" src="img/shane.webp" alt="Shane Hanson">
+      <div class="sh-info">
+        <div class="nm">Shane Hanson</div>
+        <div class="rl">Founder of Viserly · President &amp; CEO of Freedom Fiduciaries</div>
+        <div class="facts">
+          <span>Built Viserly inside his own RIA</span>
+          <span>Live payroll data, as it changes</span>
+          <span>Helped his firm pass $700MM AUM in under 3 years</span>
+        </div>
+        <div class="sh-quote">"The right message at the right time. Authenticity at scale."<small>Shane, on what Viserly does</small></div>
+      </div>
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="combo" id="combo-ps"><div class="t">PlanSync</div><div class="s">Runs the plan: data, documents, deadlines, one record</div></div>
+      <div class="combo" id="combo-vs"><div class="t">Viserly</div><div class="s">Reaches the people in it: live payroll data and the right message</div></div>
+      <div class="date-chip"><span>April 2026 · Viserly joins PlanSync</span></div>
+    </div>
+
+    <!-- What Viserly does -->
+    <div class="layer" id="viserly">
+      <div class="vstep" style="left:90px; --d:.2s">
+        <div class="vn">1 · Connect</div>
+        <div class="vt">Payroll data, synced daily</div>
+        <div class="vb">Connect payroll or upload a census. The employer approves once, and participant data stays current.</div>
+        <div class="vx"><span>Payroll</span><span>Census</span><span>Daily sync</span></div>
+      </div>
+      <div class="varrow" style="left:410px">→</div>
+      <div class="vstep" style="left:440px; --d:.45s">
+        <div class="vn">2 · Detect</div>
+        <div class="vt">Life events, spotted as they happen</div>
+        <div class="vb">Viserly flags each participant when something changes, and the advisor confirms before anything goes out.</div>
+        <div class="vx"><span>Left the company</span><span>Turned 59½</span><span>RMD age</span><span>New hire</span><span>Catch-up at 50</span></div>
+      </div>
+      <div class="varrow" style="left:760px">→</div>
+      <div class="vstep" style="left:790px; --d:.7s">
+        <div class="vn">3 · Reach</div>
+        <div class="vt">The right message to every saver</div>
+        <div class="vb">Personalized education for each participant, small balances too. AI drafts it in the advisor's voice, sent from their own Outlook or Gmail.</div>
+        <div class="vmail"><b>Hi Maria,</b> congrats on the new role. Here's what to do with your 401(k) before you go…</div>
+      </div>
+      <div class="varrow" style="left:1110px">→</div>
+      <div class="vstep win-step" style="left:1140px; --d:.95s">
+        <div class="vn">4 · Convert</div>
+        <div class="vt">The advisor takes the call</div>
+        <div class="vb">When a saver is ready, Viserly builds the plan-vs-IRA comparison and collects the e-signature, so they stay with the advisor who knows their plan.</div>
+        <div class="vx"><span>Plan vs. IRA</span><span>E-signed ✓</span></div>
+      </div>
+      <div class="vfoot"><span>Review-first: nothing sends without the advisor's OK</span><span>Opens and replies tracked</span></div>
+    </div>
+
+    <!-- Modular: pick the pieces -->
+    <div class="layer" id="modules">
+      <div class="mod start" style="left:90px; top:300px"><div class="mk">Core</div><div class="mt">PlanSync 360</div><div class="ms">The system of record for your plans</div><div class="mb">Day one</div></div>
+      <div class="mod start" style="left:530px; top:300px"><div class="mk">Delivery</div><div class="mt">Reports</div><div class="ms">One report per plan, from live plan data</div><div class="mb">Day one</div></div>
+      <div class="mod start" style="left:970px; top:300px"><div class="mk">Automation</div><div class="mt">AI &amp; Automation</div><div class="ms">AI that reads plan documents and drafts your emails</div><div class="mb">Day one</div></div>
+      <div class="mod later" style="left:90px; top:510px; --d:.2s"><div class="mk">Growth</div><div class="mt">Viserly</div><div class="ms">Participant engagement and rollover discovery</div><div class="mb">Added when ready</div></div>
+      <div class="mod later" style="left:530px; top:510px; --d:.5s"><div class="mk">Business development</div><div class="mt">Prospecting</div><div class="ms">Form 5500 search, recent funding and outreach</div><div class="mb">Added when ready</div></div>
+      <div class="mod soon" style="left:970px; top:510px"><div class="mk">Analytics</div><div class="mt">Investments</div><div class="ms">Fund monitoring, IPS alignment and reporting</div><div class="mb">Coming soon</div></div>
+      <div class="mfoot">Each piece works on its own · Keep the tools you already use · Add more anytime</div>
+    </div>
+
+    <!-- Ed's reaction -->
+    <div class="layer quote" id="quote">
+      <div class="q-ctx">I showed Ed what I'd built.</div>
+      <img class="q-photo" src="img/advisor.png" alt="Ed">
+      <div class="q-mark" aria-hidden="true">“</div>
+      <p class="q-text">I've been in this space for 30 years, and I've never seen this problem properly solved.</p>
+      <div class="q-who"><b>Ed</b> · retirement plan advisor for 30+ years</div>
+    </div>
+
+    <!-- Finale -->
+    <div class="layer finale" id="finale">
+      <div class="faces">
+        <img src="img/advisor.png" alt="Ed">
+        <img src="img/intern.png" alt="Cameron">
+        <img src="img/cto.webp" alt="Tahmid">
+        <img class="shane-av" src="img/shane.webp" alt="Shane">
+      </div>
+      <h1>Built by people who've done the work.</h1>
+      <img class="logo logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync">
+      <img class="logo logo-d" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync">
+    </div>
+
+    <div class="progress" id="progress"><span class="hint" id="hint">Click or press → to continue</span></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage');
+  const fit = () => { const vp = stage.parentElement; stage.style.setProperty('--fit', Math.min(vp.clientWidth / 1600, vp.clientHeight / 900)); };
+  addEventListener('resize', fit); fit();
+
+  // ---------- Data sources ----------
+  const ICON = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    db: '<ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.6.2 4.4 2 4.8 4.5"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  };
+  // [icon, title, detail, where it lived, stale note, scattered x, scattered y, connected y, how it gets in]
+  const SOURCES = [
+    ['search', 'Form 5500 data', 'Plan size, providers, filing history', 'DOL website', 'A year behind', 90, 290, 290, 'pipe'],
+    ['db', 'Recordkeeper data', 'Holdings, plan details, disclosures', '7 portals, 7 logins', 'Pulled last quarter', 1130, 290, 400, 'upload'],
+    ['link', 'TPA data', 'Plan documents, testing, compliance', 'Email and PDFs', 'Waiting on reply', 60, 560, 510, 'upload'],
+    ['people', 'Participant data', 'Payroll, census, hires and exits', 'Payroll provider', 'Census from March', 1160, 560, 620, 'pipe'],
+    ['chart', 'Investment data', 'Fund data and scores', 'Separate analytics tool', 'Copied by hand', 610, 730, 730, 'pipe'],
+  ];
+  const cards = SOURCES.map(([ic, t, s, where, stale, , , , how], i) => {
+    const el = document.createElement('div');
+    el.className = 'src';
+    el.innerHTML = `<svg viewBox="0 0 24 24">${ICON[ic]}</svg><div><div class="t">${t}</div><div class="s">${s}</div></div><div class="where">${where}</div><div class="stale">${stale}</div>`
+      + `<div class="how ${how}">${how === 'pipe' ? 'Data pipeline' : 'Bulk upload + AI'}</div>`;
+    el.style.transitionDelay = (i * 60) + 'ms';
+    $('sources').appendChild(el);
+    return el;
+  });
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const BOX = { x: 600, y: 440, w: 400, h: 190 };
+  const anchor = (x, y) => {
+    const cx = x + 190, cy = y + 41;
+    const tx = Math.max(BOX.x, Math.min(BOX.x + BOX.w, cx)), ty = Math.max(BOX.y, Math.min(BOX.y + BOX.h, cy));
+    const sx = cx < BOX.x ? x + 380 : cx > BOX.x + BOX.w ? x : cx;
+    const sy = cy < BOX.y ? y + 82 : cy > BOX.y + BOX.h ? y : cy;
+    return [sx, sy, tx, ty];
+  };
+  const addPath = (g, d, delay) => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', d);
+    if (delay != null) p.style.setProperty('--d', delay + 's');
+    g.appendChild(p);
+  };
+  SOURCES.forEach((s, i) => {
+    const [sx, sy, tx, ty] = anchor(s[5], s[6]);
+    addPath($('broken'), `M ${sx} ${sy} L ${tx} ${ty}`);
+    const mx = (sx + tx) / 2, my = (sy + ty) / 2;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'x');
+    g.innerHTML = `<circle cx="${mx}" cy="${my}" r="13"/><path d="M ${mx - 5} ${my - 5} L ${mx + 5} ${my + 5} M ${mx + 5} ${my - 5} L ${mx - 5} ${my + 5}"/>`;
+    $('broken').appendChild(g);
+    addPath($('built'), `M ${sx} ${sy} L ${tx} ${ty}`, .3 + i * .1);
+  });
+  const curve = (x1, y1, x2, y2, d) => { const mx = (x1 + x2) / 2; addPath($('joined'), `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, d); };
+  SOURCES.forEach((s, i) => curve(470, s[7] + 41, 650, 430 + i * 40, .7 + i * .08));
+  // Outputs: one wire per org row for the team view, two for reports and AI.
+  const outWire = (g, x1, y1, x2, y2, d) => {
+    const p = document.createElementNS(NS, 'path'), mx = (x1 + x2) / 2;
+    p.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+    p.style.setProperty('--d', d + 's');
+    $(g).appendChild(p);
+  };
+  [0, 1, 2, 3, 4].forEach(i => outWire('team-wires', 980, 450 + i * 30, 1070, 331 + i * 96, .3 + i * .1));
+  outWire('ai-wires', 980, 470, 1070, 380, .3);
+  outWire('ai-wires', 980, 560, 1070, 640, .45);
+
+  // Bridge: pipelines run straight to the record; recordkeeper and TPA go through the upload box first.
+  const bridgeCurve = (x1, y1, x2, y2, cls, d) => {
+    const mx = (x1 + x2) / 2;
+    addPath($('bridge'), `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, d);
+    $('bridge').lastChild.setAttribute('class', cls);
+  };
+  const PIPE_END = { 0: 360, 3: 680, 4: 715 };
+  SOURCES.forEach((s, i) => {
+    if (s[8] === 'pipe') bridgeCurve(470, s[7] + 41, 1130, PIPE_END[i], 'pipe', .5 + i * .08);
+    else bridgeCurve(470, s[7] + 41, 600, 470 + (i - 1) * 60, 'up', .5 + i * .08);
+  });
+  bridgeCurve(1000, 520, 1130, 520, 'pipe', 2.4);
+
+  // ---------- Steps ----------
+  // layer: which layer shows; data: the data layer's mode.
+  const STEPS = [
+    { layer: 'people' },
+    { layer: 'data', data: 'scatter' },
+    { layer: 'data', data: 'broken' },
+    { layer: 'data', data: 'strain' },
+    { layer: 'data', data: 'tool' },
+    { layer: 'quote', data: 'tool' },
+    { layer: 'people', data: 'tool' },
+    { layer: 'data', data: 'bridge' },
+    { layer: 'data', data: 'joined' },
+    { layer: 'data', data: 'joined', out: 'team' },
+    { layer: 'data', data: 'joined', out: 'ai' },
+    { layer: 'bars', data: 'joined', bars: 'trade' },
+    { layer: 'bars', data: 'joined', bars: 'both' },
+    { layer: 'bars', data: 'joined', bars: 'half' },
+    { layer: 'shane', data: 'joined', bars: 'half', shane: 'intro' },
+    { layer: 'viserly', data: 'joined', bars: 'half', shane: 'intro' },
+    { layer: 'shane', data: 'joined', bars: 'half', shane: 'combine' },
+    { layer: 'bars', data: 'joined', bars: 'three', shane: 'combine' },
+    { layer: 'bars', data: 'joined', bars: 'four', shane: 'combine' },
+    { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'start' },
+    { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'later' },
+    { layer: 'people', data: 'joined', bars: 'four', shane: 'combine' },
+    { layer: 'finale', data: 'joined', bars: 'four', shane: 'combine' },
+  ];
+  const TEAM = 21;
+  const LAST = STEPS.length - 1;
+  const caps = [...document.querySelectorAll('.cap')];
+  const layers = ['people', 'data', 'bars', 'shane', 'viserly', 'modules', 'quote', 'finale'];
+
+  // Participants: a grid of dots, a few marked as life events.
+  const EVENTS = new Set([3, 14, 22, 27, 35, 41, 48]);
+  for (let i = 0; i < 50; i++) {
+    const d = document.createElement('div');
+    d.className = 'pd' + (EVENTS.has(i) ? ' ev' : '');
+    d.style.setProperty('--d', (0.4 + (i % 10) * 0.06 + Math.floor(i / 10) * 0.05) + 's');
+    $('dots').appendChild(d);
+  }
+  const MODES = ['scatter', 'broken', 'strain', 'tool', 'bridge', 'joined'];
+  let step = 0;
+
+  const dots = STEPS.map((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to part ' + (i + 1));
+    d.addEventListener('click', (e) => { e.stopPropagation(); go(i); });
+    $('progress').insertBefore(d, $('hint'));
+    return d;
+  });
+
+  function render() {
+    const s = STEPS[step];
+    caps.forEach(c => c.classList.toggle('on', +c.dataset.step === step));
+    layers.forEach(l => $(l).classList.toggle('on', s.layer === l));
+
+    const data = $('data');
+    MODES.forEach(m => data.classList.toggle('m-' + m, (s.data || 'scatter') === m));
+    data.classList.toggle('o-team', s.out === 'team');
+    data.classList.toggle('o-ai', s.out === 'ai');
+    cards.forEach((el, i) => {
+      const src = SOURCES[i];
+      el.style.transform = (s.data === 'joined' || s.data === 'bridge') ? `translate(90px, ${src[7]}px)` : `translate(${src[5]}px, ${src[6]}px)`;
+    });
+
+    ['trade', 'both', 'half'].forEach(b => $('bars').classList.toggle('t-' + b, s.bars === b));
+    $('bars').classList.toggle('t-three', s.bars === 'three' || s.bars === 'four');
+    $('bars').classList.toggle('t-four', s.bars === 'four');
+    document.querySelectorAll('.mod.start').forEach(m => m.classList.toggle('lit', !!s.mods));
+    document.querySelectorAll('.mod.later').forEach(m => m.classList.toggle('lit', s.mods === 'later'));
+    $('shane').classList.toggle('s-combine', s.shane === 'combine');
+
+    // People: who is on stage and how they read at each step.
+    const on = (id, v) => $(id).classList.toggle('on', v);
+    on('p-ed', step === 0 || step >= 6);
+    on('p-cam', true);
+    on('p-tah', step >= 6);
+    on('p-shane', step >= TEAM);
+    $('people').classList.toggle('four', step >= TEAM);
+    $('p-ed').classList.toggle('dim', step === 6);
+    $('link-ed').classList.toggle('on', step === 0);
+    $('link-tah').classList.toggle('on', step >= 6);
+    ['p-ed', 'p-cam', 'p-tah', 'p-shane'].forEach(id => $(id).classList.toggle('lit', step >= TEAM));
+    ['p-ed', 'p-cam', 'p-tah'].forEach(id => $(id).classList.toggle('founder', step >= TEAM));
+    $('p-shane').classList.toggle('founder', step >= TEAM);
+    $('ask').classList.toggle('on', step === 6);
+
+    dots.forEach((d, i) => d.classList.toggle('on', i === step));
+    $('hint').style.opacity = step === 0 ? 1 : 0;
+  }
+  function go(n) { step = Math.max(0, Math.min(LAST, n)); render(); }
+  document.body.addEventListener('click', () => go(step + 1));
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(step + 1); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(step - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(LAST);
+  });
+  render();
+})();
+</script>
