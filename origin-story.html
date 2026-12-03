@@ -373,6 +373,19 @@ img.shane-av { object-position: 50% 22%; }
 #viserly.on .vfoot { opacity: 1; }
 .vfoot span { font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
 
+/* ---------- Sales & distribution row ---------- */
+.four .person { top: 290px; }
+.four .person .ph { width: 160px; height: 160px; }
+.bd { position: absolute; left: 0; right: 0; top: 620px; text-align: center; opacity: 0; transform: translateY(12px); transition: opacity .5s ease .7s, transform .5s ease .7s; }
+.bd.on { opacity: 1; transform: none; }
+.bd-h { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+.bd-row { display: flex; justify-content: center; gap: 44px; }
+.bd-row div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bd-row img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line); }
+.bd-row b { font-size: 15px; font-weight: 600; }
+.finale .faces.bd-faces img { width: 64px; height: 64px; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--line); }
+.finale { gap: 28px; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -475,6 +488,16 @@ img.shane-av { object-position: 50% 22%; }
         <div class="ph"><img class="shane-av" src="img/shane.webp" alt="Shane"><div class="tag">Viserly founder</div></div>
         <div class="nm">Shane</div>
         <div class="rl"><span class="first">Viserly founder</span><span class="later">Vision &amp; advisor strategy</span></div>
+      </div>
+      <div class="bd" id="bd">
+        <div class="bd-h">Sales &amp; distribution</div>
+        <div class="bd-row">
+          <div><img src="img/graham.webp" alt="Graham Mull"><b>Graham Mull</b></div>
+          <div><img src="img/amy.webp" alt="Amy Huber"><b>Amy Huber</b></div>
+          <div><img src="img/austin.webp" alt="Austin Guest"><b>Austin Guest</b></div>
+          <div><img src="img/roberta.webp" alt="Roberta Hess"><b>Roberta Hess</b></div>
+          <div><img src="img/ryan.png" alt="Ryan Coole"><b>Ryan Coole</b></div>
+        </div>
       </div>
       <div class="ask" id="ask">
         <span class="lead">What if we could</span>
@@ -659,6 +682,9 @@ img.shane-av { object-position: 50% 22%; }
         <img src="img/cto.webp" alt="Tahmid">
         <img class="shane-av" src="img/shane.webp" alt="Shane">
       </div>
+      <div class="faces bd-faces">
+        <img src="img/graham.webp" alt="Graham Mull"><img src="img/amy.webp" alt="Amy Huber"><img src="img/austin.webp" alt="Austin Guest"><img src="img/roberta.webp" alt="Roberta Hess"><img src="img/ryan.png" alt="Ryan Coole">
+      </div>
       <h1>Built by people who've done the work.</h1>
       <img class="logo logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync">
       <img class="logo logo-d" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync">
@@ -831,6 +857,7 @@ img.shane-av { object-position: 50% 22%; }
     on('p-tah', step >= 6);
     on('p-shane', step >= TEAM);
     $('people').classList.toggle('four', step >= TEAM);
+    $('bd').classList.toggle('on', step >= TEAM);
     $('p-ed').classList.toggle('dim', step === 6);
     $('link-ed').classList.toggle('on', step === 0);
     $('link-tah').classList.toggle('on', step >= 6);
