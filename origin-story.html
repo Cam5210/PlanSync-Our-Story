@@ -59,7 +59,9 @@ body {
   position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
   transform-origin: center; transform: translate(-50%, -50%) scale(var(--fit, 1));
 }
-.layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+/* On screens taller than 16:9 the stage grows; visuals sit in the middle of the extra room. */
+.eyebrow, .caption { translate: 0 calc(var(--extra, 0px) * .2); }
+.layer { position: absolute; left: 0; top: calc(var(--extra, 0px) * .55); width: 1600px; height: 900px; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
 .layer.on { opacity: 1; }
 
 /* ---------- Story line ---------- */
@@ -698,7 +700,13 @@ img.shane-av { object-position: 50% 22%; }
 (() => {
   const $ = (id) => document.getElementById(id);
   const stage = $('stage');
-  const fit = () => { const vp = stage.parentElement; stage.style.setProperty('--fit', Math.min(vp.clientWidth / 1600, vp.clientHeight / 900)); };
+  const fit = () => {
+    const vp = stage.parentElement, f = Math.min(vp.clientWidth / 1600, vp.clientHeight / 900);
+    const h = Math.min(Math.max(900, vp.clientHeight / f), 1300); // grow to the screen, within reason
+    stage.style.setProperty('--fit', f);
+    stage.style.height = h + 'px';
+    stage.style.setProperty('--extra', (h - 900) + 'px');
+  };
   addEventListener('resize', fit); fit();
 
   // ---------- Data sources ----------
