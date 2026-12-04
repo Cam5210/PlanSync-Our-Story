@@ -212,6 +212,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tools span { text-align: center; padding: 11px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; font-size: 15px; }
 .tools span.ps { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
+.crm { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
 .qa { margin-top: 12px; font-size: 14px; }
 .qa .q { background: var(--surface); border-radius: 10px 10px 10px 2px; padding: 10px 12px; font-style: italic; color: var(--ink); }
 .qa .a { margin-top: 6px; color: var(--teal); font-weight: 600; font-size: 13px; }
@@ -526,7 +527,7 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
       <div class="cap" data-step="10"><h1>Then the link worked.</h1><p>Upload everything at once. AI reads it, pulls out the data and adds it to the record, so recordkeeper, TPA and email information flows in next to everything else.</p></div>
       <div class="cap" data-step="11"><h1>That became PlanSync.</h1><p>Every source feeds one live record for each plan. AI reads the documents and keeps it current.</p></div>
       <div class="cap" data-step="12"><h1>Shared across the whole firm.</h1><p>Advisors, service, compliance and investment teams all work from the same live record, not their own copies. Add an office or a new book of plans and they're on it from day one.</p></div>
-      <div class="cap" data-step="13"><h1>Then put it to work: reports and AI.</h1><p>Reports build straight from the record, and the same data connects to the AI tools your team already uses: ChatGPT, Claude, Microsoft Copilot, or Ask PlanSync.</p></div>
+      <div class="cap" data-step="13"><h1>Then put it to work: reports and AI.</h1><p>Reports build straight from the record, and the same data connects to the AI tools your team already uses. Because the data is now structured, it can also sync back to the firm's larger wealth CRM.</p></div>
       <div class="cap" data-step="3"><h1>This meant we faced a tradeoff.</h1><p>One that advisors know all too well: custom, high-quality service on every plan, or more plans per advisor. Raise one and the other drops.</p></div>
       <div class="cap" data-step="14"><h1>PlanSync breaks the tradeoff.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
       <div class="cap" data-step="15"><h1>But the plan was only half the opportunity.</h1><p>Participant data showed up weeks or months after a new job, a raise or a retirement. By the time the report arrived, the moment to help had passed.</p></div>
@@ -663,7 +664,10 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
         <div class="blk" style="--d:.8s">
           <div class="bh">Connected to your AI tools</div>
           <div class="tools"><span>ChatGPT</span><span>Claude</span><span>Microsoft Copilot</span><span class="ps">Ask PlanSync</span></div>
-          <div class="qa"><div class="q">"Which plans have a committee meeting this quarter, and what's open on each?"</div><div class="a">Answered from every plan's record, with sources</div></div>
+        </div>
+        <div class="blk" style="--d:1.1s">
+          <div class="bh">Synced to your firm's wealth CRM</div>
+          <div class="crm">Structured plan data flows back to the firm's CRM, so compliance stays clean and data moves smoothly across the whole organization.</div>
         </div>
       </div>
     </div>
@@ -883,7 +887,8 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
   };
   [0, 1, 2, 3, 4].forEach(i => outWire('team-wires', 980, 450 + i * 30, 1070, 331 + i * 96, .3 + i * .1));
   outWire('ai-wires', 980, 470, 1070, 380, .3);
-  outWire('ai-wires', 980, 560, 1070, 640, .45);
+  outWire('ai-wires', 980, 540, 1070, 560, .45);
+  outWire('ai-wires', 980, 600, 1070, 700, .6);
 
   // Bridge: pipelines run straight to the record; recordkeeper and TPA go through the upload box first.
   const bridgeCurve = (x1, y1, x2, y2, cls, d) => {
