@@ -768,12 +768,12 @@ img.shane-av { object-position: 50% 22%; }
   };
   // [icon, title, detail, where it lived, stale note, scattered x, scattered y, connected y, how it gets in]
   const SOURCES = [
-    ['search', 'Form 5500 data', 'Plan size, providers, filing history', 'DOL website', 'A year behind', 90, 290, 280, 'pipe'],
-    ['db', 'Recordkeeper data', 'Holdings, plan details, disclosures', '7 portals, 7 logins', 'Pulled last quarter', 1130, 290, 372, 'upload'],
-    ['link', 'TPA data', 'Plan documents, testing, compliance', 'Email and PDFs', 'Waiting on reply', 60, 560, 464, 'upload'],
-    ['people', 'Participant data', 'Payroll, census, hires and exits', 'Payroll provider', 'Census from March', 1160, 560, 556, 'pipe'],
-    ['chart', 'Investment data', 'Fund data and scores from fi360', 'Separate analytics tool', 'Copied by hand', 610, 730, 648, 'pipe'],
-    ['mail', 'Email', 'Sponsor, provider and TPA threads', 'Outlook and Gmail', 'Buried in inboxes', 1110, 740, 740, 'upload'],
+    ['search', 'Form 5500 data', 'Plan size, providers, filing history', 'DOL website', 'A year behind', 90, 300, 280, 'pipe'],
+    ['db', 'Recordkeeper data', 'Holdings, plan details, disclosures', '7 portals, 7 logins', 'Pulled last quarter', 1130, 300, 372, 'upload'],
+    ['link', 'TPA data', 'Plan documents, testing, compliance', 'Email and PDFs', 'Waiting on reply', 90, 495, 464, 'upload'],
+    ['people', 'Participant data', 'Payroll, census, hires and exits', 'Payroll provider', 'Census from March', 1130, 495, 556, 'pipe'],
+    ['chart', 'Investment data', 'Fund data and scores from fi360', 'Separate analytics tool', 'Copied by hand', 90, 690, 648, 'pipe'],
+    ['mail', 'Email', 'Sponsor, provider and TPA threads', 'Outlook and Gmail', 'Buried in inboxes', 1130, 690, 740, 'upload'],
   ];
   const cards = SOURCES.map(([ic, t, s, where, stale, , , , how], i) => {
     const el = document.createElement('div');
