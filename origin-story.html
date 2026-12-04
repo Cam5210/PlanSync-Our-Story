@@ -88,8 +88,8 @@ body.phone #m { display: block; max-width: 560px; margin: 0 auto; padding: 64px 
 .ms-title .acq-h { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.15; margin: 22px 0 14px; }
 #m .blk, #m .record, #m .sh-info, #m .sh-stat, #m .sh-col, #m .sh-it, #m .facts span, #m .acq-logos, #m .acq-h, #m .acq-date { position: static !important; opacity: 1 !important; transform: none !important; width: auto !important; height: auto !important; left: auto !important; top: auto !important; }
 /* faces */
-.mfaces { display: flex; flex-wrap: wrap; gap: 14px 18px; }
-.mf { margin: 0; width: 100px; text-align: center; position: relative; }
+.mfaces { display: flex; flex-wrap: wrap; gap: 14px 12px; }
+.mf { margin: 0; width: 96px; text-align: center; position: relative; }
 .mf img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal-line); }
 .mf b { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; }
 .mf span { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.3; margin-top: 2px; }
@@ -99,28 +99,28 @@ body.phone #m { display: block; max-width: 560px; margin: 0 auto; padding: 64px 
 .msrc > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; font-weight: 600; }
 .msrc span { font-size: 12px; font-weight: 600; color: var(--warn); text-align: right; }
 /* bars */
-.mb { display: flex; gap: 10px; align-items: flex-end; height: 190px; border-bottom: 2px solid var(--line); }
-.mb .c { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
-.mb .f { height: 85%; background: var(--ok); border-radius: 8px 8px 0 0; }
-.mb .f.q { background: none; border: 2px dashed var(--ink-3); border-bottom: 0; box-sizing: border-box; display: grid; place-items: center; font-family: var(--display); font-size: 30px; color: var(--ink-3); }
-.mbl { display: flex; gap: 10px; margin-top: 8px; } .mbl b { flex: 1; text-align: center; font-size: 13px; font-weight: 600; }
+.mbars { display: flex; gap: 10px; align-items: flex-end; height: 190px; border-bottom: 2px solid var(--line); }
+.mbars .col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+.mbars .bar { height: 85%; background: var(--ok); border-radius: 8px 8px 0 0; }
+.mbars .bar.q { background: none; border: 2px dashed var(--ink-3); border-bottom: 0; box-sizing: border-box; display: grid; place-items: center; font-family: var(--display); font-size: 30px; color: var(--ink-3); }
+.mbars-l { display: flex; gap: 10px; margin-top: 8px; } .mbars-l b { flex: 1; text-align: center; font-size: 13px; font-weight: 600; }
 .mtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .mtags span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
 .mtags.bad span { background: var(--warn-soft); color: var(--warn); }
-.in .mb.trade .c:nth-child(1) .f { animation: m-saw-a 5s ease-in-out infinite; }
-.in .mb.trade .c:nth-child(2) .f { animation: m-saw-b 5s ease-in-out infinite; }
+.in .mbars.trade .col:nth-child(1) .bar { animation: m-saw-a 5s ease-in-out infinite; }
+.in .mbars.trade .col:nth-child(2) .bar { animation: m-saw-b 5s ease-in-out infinite; }
 @keyframes m-saw-a { 0%,100% { height: 85%; background: var(--ok); } 50% { height: 20%; background: var(--warn); } }
 @keyframes m-saw-b { 0%,100% { height: 20%; background: var(--warn); } 50% { height: 85%; background: var(--ok); } }
-.in .mb.both .c:nth-child(1) .f { animation: m-brk-a 2.4s ease-in-out .3s both; }
-.in .mb.both .c:nth-child(2) .f { animation: m-brk-b 2.4s ease-in-out .3s both; }
+.in .mbars.both .col:nth-child(1) .bar { animation: m-brk-a 2.4s ease-in-out .3s both; }
+.in .mbars.both .col:nth-child(2) .bar { animation: m-brk-b 2.4s ease-in-out .3s both; }
 @keyframes m-brk-a { 0% { height: 85%; background: var(--ok); } 40% { height: 20%; background: var(--warn); } 100% { height: 85%; background: var(--ok); } }
 @keyframes m-brk-b { 0% { height: 20%; background: var(--warn); } 40%, 100% { height: 85%; background: var(--ok); } }
-.mb .drop { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink-3); opacity: 0; }
-.in .mb .drop { animation: m-drop 2.6s cubic-bezier(.45,0,.9,.6) infinite; animation-delay: var(--d); }
+.mbars .drop { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink-3); opacity: 0; }
+.in .mbars .drop { animation: m-drop 2.6s cubic-bezier(.45,0,.9,.6) infinite; animation-delay: var(--d); }
 @keyframes m-drop { 0% { transform: translateY(-30px); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(210px); opacity: 0; background: var(--warn); } }
-.in .mb.fill4 .c:nth-child(4) .f { animation: m-rise 1.2s ease-out .4s both; }
+.in .mbars.fill4 .col:nth-child(4) .bar { animation: m-rise 1.2s ease-out .4s both; }
 @keyframes m-rise { from { height: 0; } to { height: 85%; } }
-@media (prefers-reduced-motion: reduce) { .in .mb .f, .in .mb .drop { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .in .mbars .bar, .in .mbars .drop { animation: none !important; } }
 /* engine fields */
 .mx > div { padding: 10px 14px; margin-top: 8px; border-radius: 10px; background: var(--sand); }
 .mx span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
@@ -1648,9 +1648,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       return f;
     };
     const bars = (n, cls, empty) => {
-      const box = mk('div'), mb = mk('div', 'mb ' + cls), names = ['High quality', 'Efficient', 'Secure', 'Profitable'];
-      for (let k = 0; k < n; k++) { const c = mk('div', 'c'); c.append(mk('div', 'f' + (empty && k === n - 1 ? ' q' : ''), empty && k === n - 1 ? '?' : null)); mb.append(c); }
-      const l = mk('div', 'mbl'); names.slice(0, n).forEach(t => l.append(mk('b', '', t)));
+      const box = mk('div'), mb = mk('div', 'mbars ' + cls), names = ['High quality', 'Efficient', 'Secure', 'Profitable'];
+      for (let k = 0; k < n; k++) { const c = mk('div', 'col'); c.append(mk('div', 'bar' + (empty && k === n - 1 ? ' q' : ''), empty && k === n - 1 ? '?' : null)); mb.append(c); }
+      const l = mk('div', 'mbars-l'); names.slice(0, n).forEach(t => l.append(mk('b', '', t)));
       box.append(mb, l); return box;
     };
     const tags = (list, bad) => { const t = mk('div', 'mtags' + (bad ? ' bad' : '')); list.forEach(x => t.append(mk('span', '', x))); return t; };
@@ -1678,7 +1678,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         if (st.bars === 'sec') { const g = bars(3, ''); g.append(tags(['SOC 2 Type II', 'ISO 27001'])); return g; }
         if (st.bars === 'gap') return bars(4, '', true);
         if (st.bars === 'fall') {
-          const g = bars(4, 'fall', true), last = g.querySelector('.c:last-child');
+          const g = bars(4, 'fall', true), last = g.querySelector('.col:last-child');
           for (let k = 0; k < 6; k++) { const d = mk('i', 'drop'); d.style.left = (20 + k * 12) + '%'; d.style.setProperty('--d', (k * 0.4) + 's'); last.append(d); }
           g.append(tags(['Rollovers that slipped away'], true)); return g;
         }
