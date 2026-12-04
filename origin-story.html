@@ -562,9 +562,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .seal span { font-size: 15px; color: var(--ink-2); }
 
 /* Participants flowing from the dot grid into the Profitable bar. */
-.pflow i { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ok); opacity: 0; offset-rotate: 0deg; }
-#bars.t-three .pflow i { animation: pflow 2.6s ease-in infinite; animation-delay: var(--d); }
-@keyframes pflow { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.pflow i { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #D7EEDD; box-shadow: 0 0 0 2px rgba(255,255,255,.35); opacity: 0; offset-rotate: 0deg; }
+#bars.t-three .pflow i { animation: pflow 3.4s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes pflow { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #bars.t-three .pflow i { animation: none; } }
 
 /* ---------- Modular ---------- */
@@ -1154,7 +1154,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   const STARTS = [470, 505, 540, 575, 610];
   for (let k = 0; k < 10; k++) {
     const y = STARTS[k % STARTS.length], d = document.createElement('i');
-    d.style.offsetPath = `path('M 1050 ${y} C 960 ${y}, 900 440, 830 432')`;
+    d.style.offsetPath = `path('M 1050 ${y} C 960 ${y}, 880 430, 830 470 S ${790 + (k % 4) * 20} 560, ${780 + (k % 4) * 25} ${600 + (k % 5) * 25}')`;
     d.style.setProperty('--d', (1.8 + k * 0.26) + 's');
     $('bars').querySelector('.pflow').appendChild(d);
   }
