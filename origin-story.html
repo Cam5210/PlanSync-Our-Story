@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap">
 <style>
-/* Layout: one 1600x900 stage scaled to fit. Story line across the top; below it one of three layers: the people, the data, or Ed's quote. */
+/* Layout: one 1600x900 stage scaled to fit. Story line across the top; below it one of three layers: the people, the data, or a section card. */
 :root {
   --bg: #F7F6F2;
   --surface: #FFFFFF;
@@ -778,16 +778,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
 /* Column tags sit inside each card so they never overlap the card above. */
 .src .how, .src .locked { top: 9px; right: 12px; }
-/* ---------- Ed's quote ---------- */
-.q-photo { position: absolute; left: 150px; top: 330px; width: 250px; height: 250px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--bg), 0 0 0 9px var(--teal), var(--shadow); }
-.q-mark { position: absolute; left: 470px; top: 200px; font-family: var(--display); font-size: 200px; line-height: 1; color: var(--teal); opacity: .25; }
-.q-text { position: absolute; left: 480px; top: 300px; width: 980px; font-family: var(--display); font-weight: 500; font-size: 58px; line-height: 1.18; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
-.q-who { position: absolute; left: 480px; top: 610px; font-size: 20px; color: var(--ink-2); }
-.q-who b { color: var(--teal); font-weight: 600; }
-.q-title { position: absolute; left: 90px; top: 98px; margin: 0; font-family: var(--display); font-weight: 500; font-size: 54px; line-height: 1.1; letter-spacing: -0.015em; }
-.q-ctx { position: absolute; left: 90px; top: 176px; font-size: 21px; color: var(--ink-2); }
-.layer.quote .q-text, .layer.quote .q-who { opacity: 0; transform: translateY(14px); transition: opacity .6s ease .25s, transform .7s ease .25s; }
-.layer.quote.on .q-text, .layer.quote.on .q-who { opacity: 1; transform: none; }
 
 /* ---------- Finale ---------- */
 .finale { background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
@@ -1226,15 +1216,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="rm-more">The more we add, the better it gets. And the next idea usually comes from you: we build alongside our users, so we're always listening.</div>
     </div>
 
-    <!-- Ed's reaction -->
-    <div class="layer quote" id="quote">
-      <h1 class="q-title">The moment of realization.</h1>
-      <div class="q-ctx">When Ed saw it all come together:</div>
-      <img class="q-photo" src="img/advisor.png" alt="Ed">
-      <div class="q-mark" aria-hidden="true">“</div>
-      <p class="q-text">I've been in this space for 30 years, and I've never seen this problem properly solved.</p>
-      <div class="q-who"><b>Ed</b> · retirement plan advisor for 30+ years</div>
-    </div>
 
     <!-- Finale -->
     <div class="layer finale" id="finale">
@@ -1421,7 +1402,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   ];
   const TEAM = 44;
   const caps = [...document.querySelectorAll('.cap')];
-  const layers = ['title', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
+  const layers = ['title', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'finale'];
 
   // Dots that flow from the participant grid into the Profitable bar (starts at different rows).
   const STARTS = [470, 505, 540, 575, 610];
