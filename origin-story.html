@@ -418,6 +418,14 @@ img.shane-av { object-position: 50% 22%; }
 .mod.soon .mb { opacity: 1; }
 .mfoot { position: absolute; left: 90px; top: 730px; font-size: 16px; font-weight: 600; color: var(--teal); }
 
+/* Breaking the tradeoff: replay the seesaw once, then both bars rise and stay green. */
+#bars.t-both #b1 .fill { animation: break-a 3.4s ease-in-out forwards; }
+#bars.t-both #b2 .fill { animation: break-b 3.4s ease-in-out forwards; }
+@keyframes break-a { 0% { height: 340px; background: var(--ok); } 25% { height: 80px; background: var(--warn); } 50% { height: 340px; background: var(--ok); } 65% { height: 300px; background: var(--ok); } 100% { height: 340px; background: var(--ok); } }
+@keyframes break-b { 0% { height: 80px; background: var(--warn); } 25% { height: 340px; background: var(--ok); } 50% { height: 80px; background: var(--warn); } 65% { height: 80px; background: var(--warn); } 100% { height: 340px; background: var(--ok); } }
+#bars.t-both .trade-note { animation: note-out 2.2s forwards; }
+@keyframes note-out { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+#bars.t-both .both-note { transition-delay: 2.6s; }
 /* ---------- Shipped + roadmap ---------- */
 .sh-stat { position: absolute; left: 90px; top: 280px; font-size: 18px; color: var(--ink-2); }
 .sh-stat b { font-family: var(--display); font-weight: 500; font-size: 44px; color: var(--teal); margin-right: 8px; }
