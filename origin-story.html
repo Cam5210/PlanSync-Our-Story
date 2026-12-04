@@ -482,6 +482,11 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 #extract.on .xok { opacity: 1; }
 .xok b { background: var(--teal); color: var(--teal-ink); padding: 7px 16px; border-radius: 8px; font-size: 14px; }
 
+/* Light / dark switch, top right, outside the slide. */
+.theme-btn { position: fixed; z-index: 20; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); font: 600 13px var(--body); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.theme-btn:hover { color: var(--ink); }
+.theme-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -557,6 +562,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 }
 </style>
 
+<button class="theme-btn" id="theme-btn" type="button" aria-label="Switch light and dark mode">Dark mode</button>
 <div class="viewport">
   <div class="stage" id="stage">
     <div class="eyebrow">How PlanSync started</div>
@@ -1066,6 +1072,18 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     document.querySelector('.eyebrow').style.opacity = step === 0 ? 0 : 1;
   }
   function go(n) { step = Math.max(0, Math.min(LAST, n)); render(); }
+  // Light/dark switch: remembers the choice in this browser when it can.
+  const root = document.documentElement, btn = $('theme-btn');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => { btn.textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  try { const t = localStorage.getItem('ps-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  label();
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('ps-theme', root.dataset.theme); } catch (err) {}
+    label();
+  });
   document.body.addEventListener('click', () => go(step + 1));
   addEventListener('keydown', (e) => {
     if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(step + 1); }
