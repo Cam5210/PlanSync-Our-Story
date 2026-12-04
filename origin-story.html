@@ -359,6 +359,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .flow span { padding: 7px 12px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); white-space: nowrap; }
 .flow i { font-style: normal; color: var(--ink-3); }
 svg.feed { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
+svg.feed path.span { stroke: var(--teal-soft); stroke-width: 18; }
 svg.feed path { fill: none; stroke: var(--teal-line); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1s ease .9s; }
 .t-three svg.feed path { stroke-dashoffset: 0; }
 
@@ -890,7 +891,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="pflow" aria-hidden="true"></div>
       <div class="seal" style="top:400px; --d:1.2s"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>SOC 2 Type II</b><span>Independently audited</span></div></div>
       <div class="seal" style="top:560px; --d:1.5s"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>ISO/IEC 27001</b><span>Certified</span></div></div>
-      <svg class="feed" viewBox="0 0 1600 900" aria-hidden="true"><path d="M 1030 600 C 900 600, 860 430, 820 420"/></svg>
+      <svg class="feed" viewBox="0 0 1600 900" aria-hidden="true"><path class="span" d="M 1035 530 C 1005 360, 860 340, 820 418"/><path d="M 1035 530 C 1005 360, 860 340, 820 418"/></svg>
       <div class="field">
         <div class="flow"><span>Live participant data</span><i>→</i><span>Education at scale</span><i>+</i><span>Opportunities surfaced first</span></div>
         <div class="dots" id="dots"></div>
@@ -1154,7 +1155,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   const STARTS = [470, 505, 540, 575, 610];
   for (let k = 0; k < 10; k++) {
     const y = STARTS[k % STARTS.length], d = document.createElement('i');
-    d.style.offsetPath = `path('M 1050 ${y} C 960 ${y}, 880 430, 830 470 S ${790 + (k % 4) * 20} 560, ${780 + (k % 4) * 25} ${600 + (k % 5) * 25}')`;
+    d.style.offsetPath = `path('M 1035 530 C 1005 360, 860 340, 820 418 L ${775 + (k % 5) * 22} ${560 + (k % 4) * 40}')`;
     d.style.setProperty('--d', (1.8 + k * 0.26) + 's');
     $('bars').querySelector('.pflow').appendChild(d);
   }
