@@ -261,8 +261,8 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .pw path.hand { stroke: var(--ink-3); stroke-dasharray: 6 8; stroke-dashoffset: 0; opacity: 0; transition: opacity .5s ease; }
 .m-pipes .pw path.auto { stroke-dashoffset: 0; transition-delay: var(--d); }
 .m-pipes .pw path.hand { opacity: 1; transition-delay: var(--d); }
-.hand-ed { position: absolute; left: 545px; top: 600px; width: 130px; text-align: center; opacity: 0; transition: opacity .5s ease 1s; }
-.m-pipes .hand-ed { opacity: 1; }
+.hand-ed { position: absolute; left: 545px; top: 600px; width: 130px; text-align: center; opacity: 0; transition: opacity .15s ease; }  /* leaves at once */
+.m-pipes .hand-ed { opacity: 1; transition: opacity .5s ease 1s; }  /* arrives after the pipes draw */
 /* Bridge, played slowly: Ed is the manual link (0-1.6s), his hand lines fade and he steps out (1.6-3s),
    Tahmid's engine drops into his spot (3s+), the files flow through it, then Ed reacts. */
 .m-bridge .hand-ed { opacity: 1; transition: none; animation: ed-out 2.2s ease both; }
