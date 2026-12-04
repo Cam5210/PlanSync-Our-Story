@@ -399,6 +399,11 @@ img.shane-av { object-position: 50% 22%; }
 .me { position: absolute; left: 50%; top: -46px; width: 72px; height: 72px; margin-left: -36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--teal); }
 .sheet .bar { padding-top: 32px; }
 
+.team-logo { position: absolute; right: 90px; top: 64px; width: 220px; opacity: 0; transition: opacity .6s ease .9s; }
+.four .team-logo { opacity: 1; }
+.team-logo .logo-l { display: var(--logo-light); width: 100%; }
+.team-logo .logo-d { display: var(--logo-dark); width: 100%; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -499,7 +504,7 @@ img.shane-av { object-position: 50% 22%; }
       <div class="cap" data-step="21"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
       <div class="cap" data-step="18"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
       <div class="cap" data-step="19"><h1>And here's what's next.</h1><p>Three new pieces on the roadmap, landing over the next three months.</p></div>
-      <div class="cap" data-step="22"><h1>The team behind it.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
+      <div class="cap" data-step="22"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
     <!-- People -->
@@ -528,6 +533,7 @@ img.shane-av { object-position: 50% 22%; }
         <div class="nm">Shane</div>
         <div class="rl"><span class="first">Viserly founder</span><span class="later">Vision &amp; advisor strategy</span></div>
       </div>
+      <div class="team-logo"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync"></div>
       <div class="bd" id="bd">
         <div class="bd-h">Sales &amp; distribution</div>
         <div class="bd-row">
@@ -864,7 +870,6 @@ img.shane-av { object-position: 50% 22%; }
     { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'start' },
     { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'later' },
     { layer: 'people', data: 'joined', bars: 'four', shane: 'combine' },
-    { layer: 'finale', data: 'joined', bars: 'four', shane: 'combine' },
   ];
   const TEAM = 22;
   const LAST = STEPS.length - 1;
