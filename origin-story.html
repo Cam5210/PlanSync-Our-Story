@@ -1074,16 +1074,15 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   const curve = (x1, y1, x2, y2, d) => { const mx = (x1 + x2) / 2; addPath($('joined'), `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, d); };
   SOURCES.forEach((s, i) => curve(470, s[7] + 41, 650, 430 + i * 40, .7 + i * .08));
 
-  // Scatter little person icons in each org row (fixed positions so it looks the same every time).
+  
   const PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg>';
-  const SPOTS = [[4,6,1],[34,0,.75],[58,14,.9],[18,32,.6],[48,36,.8],[66,40,.5],[2,40,.45]];
-  document.querySelectorAll('.org .av').forEach((av, r) => {
-    SPOTS.forEach(([x, y, o], k) => {
-      if ((k + r) % 3 === 2 && k > 2) return;  // vary the count a little per row
+  // A neat 3 x 2 grid of people in each row.
+  document.querySelectorAll('.org .av').forEach(av => {
+    for (let k = 0; k < 6; k++) {
       av.insertAdjacentHTML('beforeend', PERSON);
       const el = av.lastChild;
-      el.style.left = ((x + r * 7) % 66) + 'px'; el.style.top = ((y + r * 5) % 40) + 'px'; el.style.opacity = o;
-    });
+      el.style.left = (k % 3) * 26 + 'px'; el.style.top = (k < 3 ? 6 : 32) + 'px';
+    }
   });
   // Outputs: one wire per org row for the team view, two for reports and AI.
   const outWire = (g, x1, y1, x2, y2, d) => {
