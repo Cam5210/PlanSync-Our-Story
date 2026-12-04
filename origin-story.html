@@ -415,6 +415,22 @@ img.shane-av { object-position: 50% 22%; }
 .t-s { margin: 0; font-size: 22px; color: var(--ink-2); max-width: 760px; }
 .eyebrow { transition: opacity .5s ease; }
 
+/* Trio: the three founders in a circle, each with their expertise. */
+.person .rl .xp { display: none; }
+.trio .person .rl .first, .trio .person .rl .later { display: none; }
+.trio .person .rl .xp { display: block; color: var(--teal); font-weight: 600; }
+.trio .person .ph { width: 150px; height: 150px; }
+.trio #p-cam { left: 800px; top: 230px; }
+.trio #p-ed { left: 590px; top: 500px; opacity: 1; filter: none; }
+.trio #p-tah { left: 1010px; top: 500px; }
+.trio svg.links { opacity: 0; }
+svg.tri { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
+svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dasharray: 1360; stroke-dashoffset: 1360; transition: stroke-dashoffset 1.2s ease .6s; }
+.trio svg.tri circle { stroke-dashoffset: 0; }
+.tri-c { position: absolute; left: 700px; top: 470px; width: 200px; text-align: center; font-family: var(--display); font-size: 40px; color: var(--teal); opacity: 0; transition: opacity .5s ease 1.6s; }
+.trio .tri-c { opacity: 1; }
+.person { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1.15), filter .6s ease, left .9s cubic-bezier(.6,0,.2,1), top .9s cubic-bezier(.6,0,.2,1); }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -499,23 +515,24 @@ img.shane-av { object-position: 50% 22%; }
       <div class="cap" data-step="4"><h1>So I started building my own system.</h1><p>Something simple, just for us: tie every plan's data into one place and automate the work I was doing by hand.</p></div>
       <div class="cap" data-step="6"><h1>We built pipelines for the data that was out there.</h1><p>Fund data from fi360, Form 5500 filings, payroll and census. But there was no connection for recordkeeper and TPA data, or for what came in by email. It lived in PDFs like adoption agreements and in inbox threads.</p></div>
       <div class="cap" data-step="7"><h1>So I called my best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI. I asked: what if we use your AI background to build a data ingestion system that understands all that unstructured data and adds it correctly to our system of record?</p></div>
-      <div class="cap" data-step="8"><h1>Then the link worked.</h1><p>Upload everything at once. AI reads it, pulls out the data and adds it to the record, so recordkeeper, TPA and email information flows in next to everything else.</p></div>
-      <div class="cap" data-step="9"><h1>That became PlanSync.</h1><p>Every source feeds one live record for each plan. AI reads the documents and keeps it current.</p></div>
-      <div class="cap" data-step="10"><h1>Shared across the whole firm.</h1><p>Advisors, service, compliance and investment teams all work from the same live record, not their own copies. Add an office or a new book of plans and they're on it from day one.</p></div>
-      <div class="cap" data-step="11"><h1>Then put it to work: reports and AI.</h1><p>Reports build straight from the record, and the same data connects to the AI tools your team already uses: ChatGPT, Claude, Microsoft Copilot, or Ask PlanSync.</p></div>
+      <div class="cap" data-step="8"><h1>Industry, tech and AI expertise, together.</h1><p>Ed's 30+ years in the industry, my tech background and Tahmid's AI research, working as one team.</p></div>
+      <div class="cap" data-step="9"><h1>Then the link worked.</h1><p>Upload everything at once. AI reads it, pulls out the data and adds it to the record, so recordkeeper, TPA and email information flows in next to everything else.</p></div>
+      <div class="cap" data-step="10"><h1>That became PlanSync.</h1><p>Every source feeds one live record for each plan. AI reads the documents and keeps it current.</p></div>
+      <div class="cap" data-step="11"><h1>Shared across the whole firm.</h1><p>Advisors, service, compliance and investment teams all work from the same live record, not their own copies. Add an office or a new book of plans and they're on it from day one.</p></div>
+      <div class="cap" data-step="12"><h1>Then put it to work: reports and AI.</h1><p>Reports build straight from the record, and the same data connects to the AI tools your team already uses: ChatGPT, Claude, Microsoft Copilot, or Ask PlanSync.</p></div>
       <div class="cap" data-step="3"><h1>This meant we faced a tradeoff.</h1><p>One that advisors know all too well: custom, high-quality service on every plan, or more plans per advisor. Raise one and the other drops.</p></div>
-      <div class="cap" data-step="12"><h1>PlanSync breaks the tradeoff.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
-      <div class="cap" data-step="13"><h1>But the plan was only half the opportunity.</h1><p>Participant data showed up weeks or months after a new job, a raise or a retirement. By the time the report arrived, the moment to help had passed.</p></div>
-      <div class="cap" data-step="14"><h1>Then I met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA. It connects to payroll and sees participant changes as they happen.</p></div>
-      <div class="cap" data-step="15"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
-      <div class="cap" data-step="16"><h1>What if we put these together?</h1><p>After Shane's demo, I left thinking, "I wish I'd come up with that." I turned to Tahmid and Ed: we have to make Viserly part of PlanSync.</p></div>
-      <div class="cap" data-step="17"><h1>Efficient. High quality. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
-      <div class="cap" data-step="18"><h1>Efficient. High quality. Profitable. Secure.</h1><p>All of this is plan and participant data, so it has to be protected. PlanSync is SOC 2 Type II and ISO 27001 certified, independently audited. The advisor, the sponsor and every participant come out ahead.</p></div>
-      <div class="cap" data-step="21"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
-      <div class="cap" data-step="22"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
-      <div class="cap" data-step="19"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
-      <div class="cap" data-step="20"><h1>And here's what's next.</h1><p>Three new pieces on the roadmap, landing over the next three months.</p></div>
-      <div class="cap" data-step="23"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
+      <div class="cap" data-step="13"><h1>PlanSync breaks the tradeoff.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
+      <div class="cap" data-step="14"><h1>But the plan was only half the opportunity.</h1><p>Participant data showed up weeks or months after a new job, a raise or a retirement. By the time the report arrived, the moment to help had passed.</p></div>
+      <div class="cap" data-step="15"><h1>Then I met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA. It connects to payroll and sees participant changes as they happen.</p></div>
+      <div class="cap" data-step="16"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
+      <div class="cap" data-step="17"><h1>What if we put these together?</h1><p>After Shane's demo, I left thinking, "I wish I'd come up with that." I turned to Tahmid and Ed: we have to make Viserly part of PlanSync.</p></div>
+      <div class="cap" data-step="18"><h1>Efficient. High quality. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
+      <div class="cap" data-step="19"><h1>Efficient. High quality. Profitable. Secure.</h1><p>All of this is plan and participant data, so it has to be protected. PlanSync is SOC 2 Type II and ISO 27001 certified, independently audited. The advisor, the sponsor and every participant come out ahead.</p></div>
+      <div class="cap" data-step="22"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
+      <div class="cap" data-step="23"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
+      <div class="cap" data-step="20"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
+      <div class="cap" data-step="21"><h1>And here's what's next.</h1><p>Three new pieces on the roadmap, landing over the next three months.</p></div>
+      <div class="cap" data-step="24"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
     <!-- Title -->
@@ -528,6 +545,8 @@ img.shane-av { object-position: 50% 22%; }
 
     <!-- People -->
     <div class="layer" id="people">
+      <svg class="tri" viewBox="0 0 1600 900" aria-hidden="true"><circle cx="800" cy="500" r="215"/></svg>
+      <div class="tri-c">PlanSync</div>
       <svg class="links" viewBox="0 0 1600 900" aria-hidden="true">
         <path id="link-ed" d="M 620 415 Q 660 390 700 415"/>
         <path id="link-tah" d="M 900 415 Q 940 390 980 415"/>
@@ -535,17 +554,17 @@ img.shane-av { object-position: 50% 22%; }
       <div class="person" id="p-ed">
         <div class="ph"><img src="img/advisor.png" alt="Ed"><div class="tag">Founding team</div></div>
         <div class="nm">Ed</div>
-        <div class="rl"><span class="first">My mentor · 30+ years advising plans</span><span class="later">Co-Founder &amp; CFO</span></div>
+        <div class="rl"><span class="first">My mentor · 30+ years advising plans</span><span class="xp">30+ years of industry expertise</span><span class="later">Co-Founder &amp; CFO</span></div>
       </div>
       <div class="person" id="p-cam">
         <div class="ph"><img src="img/intern.png" alt="Cameron"><div class="tag">Founding team</div></div>
         <div class="nm">Cameron</div>
-        <div class="rl"><span class="first">The intern</span><span class="later">Co-founder &amp; CEO</span></div>
+        <div class="rl"><span class="first">The intern</span><span class="xp">Tech expertise</span><span class="later">Co-founder &amp; CEO</span></div>
       </div>
       <div class="person" id="p-tah">
         <div class="ph"><img src="img/cto.webp" alt="Tahmid"><div class="tag">Founding team</div></div>
         <div class="nm">Tahmid</div>
-        <div class="rl"><span class="first">Best friend · AI PhD candidate</span><span class="later">Co-founder &amp; CTO</span></div>
+        <div class="rl"><span class="first">Best friend · AI PhD candidate</span><span class="xp">AI expertise</span><span class="later">Co-founder &amp; CTO</span></div>
       </div>
       <div class="person" id="p-shane">
         <div class="ph"><img class="shane-av" src="img/shane.webp" alt="Shane"><div class="tag">Viserly founder</div></div>
@@ -873,6 +892,7 @@ img.shane-av { object-position: 50% 22%; }
     { layer: 'quote', data: 'tool' },
     { layer: 'data', data: 'pipes' },
     { layer: 'people', data: 'pipes' },
+    { layer: 'people', data: 'pipes', trio: true },
     { layer: 'data', data: 'bridge' },
     { layer: 'data', data: 'joined' },
     { layer: 'data', data: 'joined', out: 'team' },
@@ -890,7 +910,7 @@ img.shane-av { object-position: 50% 22%; }
     { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'later' },
     { layer: 'people', data: 'joined', bars: 'four', shane: 'combine' },
   ];
-  const TEAM = 23;
+  const TEAM = 24;
   const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
   const layers = ['title', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
@@ -950,6 +970,7 @@ img.shane-av { object-position: 50% 22%; }
     ['p-ed', 'p-cam', 'p-tah'].forEach(id => $(id).classList.toggle('founder', step >= TEAM));
     $('p-shane').classList.toggle('founder', step >= TEAM);
     $('ask').classList.toggle('on', step === 7);
+    $('people').classList.toggle('trio', !!s.trio);
 
     dots.forEach((d, i) => d.classList.toggle('on', i === step));
     $('hint').style.opacity = step === 0 ? 1 : 0;
