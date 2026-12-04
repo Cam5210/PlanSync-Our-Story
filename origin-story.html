@@ -614,20 +614,27 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .vchip .logo-l { display: var(--logo-light); } .vchip .logo-d { display: var(--logo-dark); }
 
 /* Direct line to the founders vs a support queue. */
-.dr { position: absolute; left: 90px; width: 1410px; box-sizing: border-box; padding: 26px 30px; border-radius: 16px; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
-#direct.on .dr { opacity: 1; transform: none; transition-delay: var(--d); }
-.dr.slow { top: 320px; border: 2px dashed var(--line); }
-.dr.fast { top: 520px; background: var(--teal); color: var(--teal-ink); box-shadow: var(--glow); }
-.dr-h { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-bottom: 16px; }
-.dr-flow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 20px; font-weight: 600; }
-.dr-flow > span { padding: 10px 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); }
-.dr.fast .dr-flow > span { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.25); color: var(--teal-ink); }
-.dr-flow i { font-style: normal; opacity: .6; }
-.dr-flow .bad { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
-.dr.fast .dr-flow .good { background: var(--teal-ink); color: var(--teal); }
-.dr-flow .faces { display: flex; padding: 0; background: none !important; border: 0 !important; }
-.dr-flow .faces img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; margin-left: -14px; box-shadow: 0 0 0 3px var(--teal); }
-.dr-flow .faces img:first-child { margin-left: 0; }
+.dv { position: absolute; top: 310px; height: 440px; box-sizing: border-box; padding: 26px 30px; border-radius: 16px; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+#direct.on .dv { opacity: 1; transform: none; transition-delay: var(--d); }
+.dv.slow { left: 90px; width: 560px; border: 2px dashed var(--line); }
+.dv.fast { left: 690px; width: 810px; background: var(--teal); color: var(--teal-ink); box-shadow: var(--glow); display: flex; flex-direction: column; }
+.dv-h { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-bottom: 18px; }
+.ladder { display: flex; flex-direction: column; gap: 10px; }
+.ladder span { align-self: flex-start; font-size: 17px; font-weight: 600; padding: 9px 14px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); position: relative; opacity: 0; transition: opacity .35s ease; }
+.ladder span:nth-child(n+2) { margin-left: calc((var(--i, 1)) * 0px); }
+.ladder span:nth-child(2) { margin-left: 30px; } .ladder span:nth-child(3) { margin-left: 60px; } .ladder span:nth-child(4) { margin-left: 90px; } .ladder span:nth-child(5) { margin-left: 120px; } .ladder span:nth-child(6) { margin-left: 150px; }
+#direct.on .ladder span { opacity: 1; transition-delay: var(--d, .3s); }
+.ladder .bad { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+.you { font-size: 17px; font-weight: 600; padding: 9px 14px; border-radius: 9px; }
+.fast .you { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); }
+.direct-line { display: flex; align-items: center; gap: 0; margin-top: 30px; }
+.dl { display: block; width: 90px; height: 3px; background: var(--teal-ink); opacity: .85; margin: 0 18px; }
+.fdr { display: flex; gap: 22px; }
+.fdr figure { margin: 0; text-align: center; }
+.fdr img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px rgba(255,255,255,.85); }
+.fdr figcaption { margin-top: 10px; font-weight: 600; font-size: 17px; }
+.dv-note { margin-top: 28px; font-family: var(--display); font-size: 28px; line-height: 1.2; }
+.fast .good { margin-top: auto; align-self: flex-start; font-size: 17px; font-weight: 700; padding: 9px 16px; border-radius: 9px; background: var(--teal-ink); color: var(--teal); }
 
 #section .t-s.pop { animation: subpop .6s ease; }
 @keyframes subpop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -827,11 +834,26 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     <!-- Working with a startup: straight to the founders -->
     <div class="layer" id="direct">
-      <div class="dr slow" style="--d:.3s"><div class="dr-h">A typical vendor</div>
-        <div class="dr-flow"><span>You</span><i>→</i><span>Support ticket</span><i>→</i><span>Queue</span><i>→</i><span>Escalation</span><i>→</i><span class="bad">Months later</span></div>
+      <div class="dv slow" style="--d:.2s">
+        <div class="dv-h">A typical vendor</div>
+        <div class="ladder">
+          <span class="you">You</span>
+          <span style="--d:.5s">Support ticket</span>
+          <span style="--d:.75s">Tier 1 rep</span>
+          <span style="--d:1s">Escalation</span>
+          <span style="--d:1.25s">Product team</span>
+          <span class="bad" style="--d:1.6s">Weeks or months later</span>
+        </div>
       </div>
-      <div class="dr fast" style="--d:1s"><div class="dr-h">PlanSync</div>
-        <div class="dr-flow"><span>You</span><i>→</i><span class="faces"><img src="img/intern.png" alt="Cam"><img src="img/cto.webp" alt="Tahmid"><img src="img/advisor.png" alt="Ed"></span><span>The founding team</span><i>→</i><span class="good">Fixed fast</span></div>
+      <div class="dv fast" style="--d:1.9s">
+        <div class="dv-h">PlanSync</div>
+        <div class="direct-line">
+          <span class="you">You</span>
+          <i class="dl"></i>
+          <div class="fdr"><figure><img src="img/intern.png" alt=""><figcaption>Cam</figcaption></figure><figure><img src="img/cto.webp" alt=""><figcaption>Tahmid</figcaption></figure><figure><img src="img/advisor.png" alt=""><figcaption>Ed</figcaption></figure></div>
+        </div>
+        <div class="dv-note">The people who built it, on the call with you.</div>
+        <span class="good">Fixed fast</span>
       </div>
     </div>
 
