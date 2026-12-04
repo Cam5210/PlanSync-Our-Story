@@ -374,7 +374,7 @@ img.shane-av { object-position: 50% 22%; }
 .cam-photo { left: 150px; opacity: 0; }
 .s-combine .sh-photo { left: 980px; top: 300px; }
 .s-combine .cam-photo { left: 380px; top: 300px; opacity: 1; }
-.sh-info { position: absolute; left: 420px; top: 320px; width: 1000px; transition: opacity .5s ease; }
+.sh-info { position: absolute; left: 420px; top: 290px; width: 1000px; transition: opacity .5s ease; }
 .s-combine .sh-info { opacity: 0; }
 .sh-info .nm { font-family: var(--display); font-weight: 500; font-size: 44px; }
 .sh-info .rl { font-size: 18px; color: var(--ink-2); margin-top: 6px; }
@@ -594,6 +594,15 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
 #bars.t-gap .field { opacity: 0; }
 #bars.t-gap #b3 .lab span { visibility: hidden; }  /* empty Profitable bar, before participants come in */
+
+/* Viserly logo: sits on a white chip so the black wordmark reads in dark mode too. */
+.vlogo-wrap { display: inline-block; background: #fff; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.vlogo { display: block; height: 64px; width: auto; }
+.clogo { display: flex; justify-content: center; align-items: center; height: 56px; margin-bottom: 4px; }
+.clogo .logo-l, .clogo .logo-d { height: 34px; width: auto; }
+.clogo .logo-l { display: var(--logo-light); } .clogo .logo-d { display: var(--logo-dark); }
+.vchip { display: inline-block; background: #fff; border-radius: 10px; padding: 6px 10px; }
+.vchip img { display: block; height: 44px; width: auto; }
 
 /* ---------- Modular ---------- */
 .mod {
@@ -943,6 +952,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="team3"><svg viewBox="0 0 360 330" aria-hidden="true"><circle cx="180" cy="178" r="125"/></svg><img src="img/intern.png" alt="Cameron" style="left:125px; top:0"><img src="img/advisor.png" alt="Ed" style="left:18px; top:190px"><img src="img/cto.webp" alt="Tahmid" style="left:232px; top:190px"></div>
       <img class="sh-photo avatar shane-av" src="img/shane.webp" alt="Shane Hanson">
       <div class="sh-info">
+        <div class="vlogo-wrap"><img class="vlogo" src="img/viserly.webp" alt="Viserly"></div>
         <div class="nm">Shane Hanson</div>
         <div class="rl">Founder of Viserly · President &amp; CEO of Freedom Fiduciaries</div>
         <div class="facts">
@@ -953,8 +963,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <div class="sh-quote">"The right message at the right time. Authenticity at scale."<small>Shane, on what Viserly does</small></div>
       </div>
       <div class="plus" aria-hidden="true">+</div>
-      <div class="combo" id="combo-ps"><div class="t">PlanSync</div><div class="s">Runs the plan: data, documents, deadlines, one record</div></div>
-      <div class="combo" id="combo-vs"><div class="t">Viserly</div><div class="s">Reaches the people in it: live payroll data and the right message</div></div>
+      <div class="combo" id="combo-ps"><div class="t clogo"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt=""></div><div class="s">Runs the plan: data, documents, deadlines, one record</div></div>
+      <div class="combo" id="combo-vs"><div class="t clogo"><span class="vchip"><img src="img/viserly.webp" alt="Viserly"></span></div><div class="s">Reaches the people in it: live payroll data and the right message</div></div>
       <div class="date-chip"><span>April 2026 · Viserly joins PlanSync</span></div>
     </div>
 
