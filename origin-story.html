@@ -447,7 +447,7 @@ img.shane-av { object-position: 50% 22%; }
 .team-logo .logo-d { display: var(--logo-dark); width: 100%; }
 
 /* ---------- Title ---------- */
-#title, #section { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+#title, #section, #acq { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
 .t-logo { width: 200px; margin-top: 28px; }
 .t-logo.logo-l { display: var(--logo-light); }
 .t-logo.logo-d { display: var(--logo-dark); }
@@ -640,6 +640,19 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .wonder { position: absolute; right: -34px; top: 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 5px 11px; border-radius: 999px; background: #FFD24A; color: #4A3B00; rotate: 8deg; box-shadow: 0 4px 12px rgba(0,0,0,.15); opacity: 0; transform: scale(.6); transition: opacity .3s ease, transform .4s cubic-bezier(.3,1.6,.5,1); }
 .wondering .wonder { opacity: 1; transform: none; transition-delay: 1.1s; }
 
+/* Acquisition slide */
+.acq-logos { display: flex; align-items: center; gap: 40px; }
+.al img { display: block; width: auto; }
+.al.ps img { height: 64px; } .al.vs img { height: 110px; }
+.al .logo-l { display: var(--logo-light); } .al .logo-d { display: var(--logo-dark); }
+.acq-plus { font-family: var(--display); font-size: 64px; color: var(--teal); }
+.acq-h { font-size: 64px; max-width: 1100px; text-wrap: balance; }
+.acq-date { font-size: 18px; font-weight: 600; padding: 9px 20px; border-radius: 999px; background: var(--teal); color: var(--teal-ink); }
+#acq .acq-logos, #acq .acq-h, #acq .acq-date { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+#acq.on .acq-logos { opacity: 1; transform: none; transition-delay: .2s; }
+#acq.on .acq-h { opacity: 1; transform: none; transition-delay: .6s; }
+#acq.on .acq-date { opacity: 1; transform: none; transition-delay: 1s; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -746,14 +759,14 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="28"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
       <div class="cap" data-step="29"><h1>The effect.</h1><p>More captured rollover assets and better personalized education at scale, in a way that's fully compliant.</p></div>
       <div class="cap" data-step="30"><h1>What if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
-      <div class="cap" data-step="31"><h1>High quality. Efficient. Secure. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
-      <div class="cap" data-step="38"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
-      <div class="cap" data-step="39"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
-      <div class="cap" data-step="33"><h1>Being bootstrapped turned out to be an advantage.</h1><p>A lot of people told us it would hold us back. It did the opposite.</p></div>
-      <div class="cap" data-step="34"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
-      <div class="cap" data-step="35"><h1>You work directly with the founding team.</h1><p>Run into an issue and there's no three-month wait in a support queue. This is our baby, so we're extremely motivated to see you, and it, succeed.</p></div>
-      <div class="cap" data-step="36"><h1>And here's what's next.</h1><p>Three new pieces landing over the next three months. Every one runs on the same record, so the more we add, the better it gets.</p></div>
-      <div class="cap" data-step="40"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
+      <div class="cap" data-step="32"><h1>High quality. Efficient. Secure. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
+      <div class="cap" data-step="39"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
+      <div class="cap" data-step="40"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
+      <div class="cap" data-step="34"><h1>Being bootstrapped turned out to be an advantage.</h1><p>A lot of people told us it would hold us back. It did the opposite.</p></div>
+      <div class="cap" data-step="35"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
+      <div class="cap" data-step="36"><h1>You work directly with the founding team.</h1><p>Run into an issue and there's no three-month wait in a support queue. This is our baby, so we're extremely motivated to see you, and it, succeed.</p></div>
+      <div class="cap" data-step="37"><h1>And here's what's next.</h1><p>Three new pieces landing over the next three months. Every one runs on the same record, so the more we add, the better it gets.</p></div>
+      <div class="cap" data-step="41"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
     <!-- Title -->
@@ -819,6 +832,17 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="dr fast" style="--d:1s"><div class="dr-h">PlanSync</div>
         <div class="dr-flow"><span>You</span><i>→</i><span class="faces"><img src="img/intern.png" alt="Cam"><img src="img/cto.webp" alt="Tahmid"><img src="img/advisor.png" alt="Ed"></span><span>The founding team</span><i>→</i><span class="good">Fixed fast</span></div>
       </div>
+    </div>
+
+    <!-- Acquisition -->
+    <div class="layer" id="acq">
+      <div class="acq-logos">
+        <span class="al ps"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt=""></span>
+        <span class="acq-plus">+</span>
+        <span class="al vs"><img class="logo-l" src="img/viserly-light.png" alt="Viserly"><img class="logo-d" src="img/viserly-dark.png" alt=""></span>
+      </div>
+      <h1 class="t-h acq-h">So PlanSync acquired Viserly and built it into the platform.</h1>
+      <div class="acq-date">April 2026</div>
     </div>
 
     <!-- People -->
@@ -1017,7 +1041,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="plus" aria-hidden="true">+</div>
       <div class="combo" id="combo-ps"><div class="t clogo"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt=""></div><div class="s">Runs the plan: data, documents, deadlines, one record</div></div>
       <div class="combo" id="combo-vs"><div class="t clogo"><span class="vchip"><img class="logo-l" src="img/viserly-light.png" alt="Viserly"><img class="logo-d" src="img/viserly-dark.png" alt=""></span></div><div class="s">Reaches the people in it: live payroll data and the right message</div></div>
-      <div class="date-chip"><span>April 2026 · Viserly joins PlanSync</span></div>
     </div>
 
     <!-- What Viserly does -->
@@ -1245,6 +1268,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'viserly', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'effect', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'shane', data: 'joined', bars: 'half', shane: 'combine' },
+    { layer: 'acq', data: 'joined', bars: 'half', shane: 'combine' },
     { layer: 'bars', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'But how could a startup realistically compete with the big players?', sp: 'They have bigger teams, bigger budgets and years of head start.' },
     { layer: 'boot', data: 'joined', bars: 'three', shane: 'combine' },
@@ -1256,10 +1280,10 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later' },
     { layer: 'people', data: 'joined', bars: 'three', shane: 'combine' },
   ];
-  const TEAM = 40;
+  const TEAM = 41;
   const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
-  const layers = ['title', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
+  const layers = ['title', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
 
   // Dots that flow from the participant grid into the Profitable bar (starts at different rows).
   const STARTS = [470, 505, 540, 575, 610];
@@ -1342,7 +1366,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     dots.forEach((d, i) => d.classList.toggle('on', i === step));
     $('hint').style.opacity = step === 0 ? 1 : 0;
-    document.querySelector('.eyebrow').style.opacity = (s.layer === 'title' || s.layer === 'section') ? 0 : 1;
+    document.querySelector('.eyebrow').style.opacity = (s.layer === 'title' || s.layer === 'section' || s.layer === 'acq') ? 0 : 1;
   }
   function go(n) { step = Math.max(0, Math.min(LAST, n)); render(); }
   // Light/dark switch: remembers the choice in this browser when it can.
