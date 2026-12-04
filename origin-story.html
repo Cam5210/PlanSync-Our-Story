@@ -390,13 +390,13 @@ img.shane-av { object-position: 50% 22%; }
 .cam-photo { left: 150px; opacity: 0; }
 .s-combine .sh-photo { left: 980px; top: 300px; }
 .s-combine .cam-photo { left: 380px; top: 300px; opacity: 1; }
-.sh-info { position: absolute; left: 420px; top: 330px; width: 1000px; transition: opacity .5s ease; }
+.sh-info { position: absolute; left: 400px; top: 440px; transform: translateY(-50%); width: 1000px; transition: opacity .5s ease; }
 .s-combine .sh-info { opacity: 0; }
 .sh-info .nm { font-family: var(--display); font-weight: 500; font-size: 44px; }
-.sh-info .rl { font-size: 18px; color: var(--ink-2); margin-top: 6px; }
-.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.sh-info .rl { font-size: 18px; color: var(--ink-2); margin-top: 10px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .facts span { font-size: 16px; font-weight: 500; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
-.sh-quote { margin-top: 34px; font-family: var(--display); font-style: italic; font-size: 34px; color: var(--teal); }
+.sh-quote { margin-top: 26px; font-family: var(--display); font-style: italic; font-size: 30px; line-height: 1.25; color: var(--teal); }
 .sh-quote small { display: block; font-family: var(--body); font-style: normal; font-size: 15px; color: var(--ink-2); margin-top: 8px; }
 .combo { position: absolute; top: 600px; width: 360px; text-align: center; opacity: 0; transform: translateY(12px); transition: opacity .5s ease .9s, transform .5s ease .9s; }
 .s-combine .combo { opacity: 1; transform: none; }
@@ -613,9 +613,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 #bars.t-gap #b3 .lab span { visibility: hidden; }  /* empty Profitable bar, before participants come in */
 
 /* Viserly logo: sits on a white chip so the black wordmark reads in dark mode too. */
-.nm-row { display: flex; align-items: center; gap: 22px; }
-.nm-sep { width: 1px; height: 44px; background: var(--line); }
-.vlogo { height: 56px; width: auto; }
+.nm-row { display: flex; align-items: center; gap: 18px; }
+.nm-sep { width: 1px; height: 40px; background: var(--line); }
+.vlogo { height: 46px; width: auto; }
 .vlogo.logo-l { display: var(--logo-light); } .vlogo.logo-d { display: var(--logo-dark); }
 .clogo { display: flex; justify-content: center; align-items: center; height: 56px; margin-bottom: 4px; }
 .clogo .logo-l, .clogo .logo-d { height: 34px; width: auto; }
@@ -809,7 +809,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="39"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
       <div class="cap" data-step="34"><h1>It allowed us to ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released since August.</p></div>
       <div class="cap" data-step="35"><h1>It allowed us to work directly with our users.</h1><p>Run into an issue and there's no three-month wait in a support queue. This is our baby, so we're extremely motivated to see you, and it, succeed.</p></div>
-      <div class="cap" data-step="36"><h1>And it meant that we could never stop building.</h1><p>Each of these is scheduled: the RFP system on January 1, investment analytics on February 1 and benchmarking on March 1. Every one runs on the same record, so the more we add, the better it gets.</p></div>
+      <div class="cap" data-step="36"><h1>And it meant that we could never stop building.</h1><p>Each of these is scheduled: the RFP system on January 1, investment analytics on February 1 and benchmarking on March 1. Every one runs on the same record, so the more we add, the better it gets. And because we work alongside our users every day, we're always looking for their next idea.</p></div>
       <div class="cap" data-step="41"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
@@ -1154,7 +1154,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="rm" style="left:90px; --d:.2s"><div class="rd">January 1, 2027</div><div class="rt">RFP system</div><div class="rb">Run plan RFPs and provider communication from the plan record: requests out, responses compared side by side.</div></div>
       <div class="rm" style="left:570px; --d:.45s"><div class="rd">February 1, 2027</div><div class="rt">Investment analytics</div><div class="rb">Fund monitoring, scoring, watchlists and IPS alignment, with every investment decision documented.</div></div>
       <div class="rm" style="left:1050px; --d:.7s"><div class="rd">March 1, 2027</div><div class="rt">Benchmarking data</div><div class="rb">See how each plan compares to its peers, built from the data already in the record.</div></div>
-      <div class="rm-more">The more we add, the better it gets. Each new piece makes everything already in your record more useful.</div>
+      <div class="rm-more">The more we add, the better it gets. And the next idea usually comes from you: we build alongside our users, so we're always listening.</div>
     </div>
 
     <!-- Ed's reaction -->
@@ -1323,7 +1323,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'bars', data: 'joined', bars: 'both' },
     { layer: 'quote', data: 'joined', bars: 'both' },
     { layer: 'section', data: 'joined', bars: 'both', sh: 'We knew we had something special.', sp: '' },
-    { layer: 'section', data: 'joined', bars: 'both', sh: 'We knew we had something special.', sp: 'So we started showing it to other advisors.' },
+    { layer: 'section', data: 'joined', bars: 'both', sh: 'So we started bringing it to other advisors.', sp: '' },
     { layer: 'firms', data: 'joined', bars: 'both' },
     { layer: 'bars', data: 'joined', bars: 'sec' },
     { layer: 'section', data: 'joined', bars: 'sec', sh: 'But something was still missing.', sp: 'To be a great startup, you have to be a no-brainer. Being organized and efficient is valuable. Being organized, efficient and growing revenue is the no-brainer.' },
@@ -1345,6 +1345,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later' },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Meet the team.', sp: "The people you'll actually work with: the founders building it, and the team that helps you get started." },
     { layer: 'people', data: 'joined', bars: 'three', shane: 'combine' },
+    { layer: 'section', sh: 'Let\'s start with your plans.', sp: 'Send us a few plans and we\'ll build their records with you, so you can see PlanSync on your own book before you decide.' },
   ];
   const TEAM = 41;
   const LAST = STEPS.length - 1;
