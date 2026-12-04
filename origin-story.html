@@ -405,6 +405,11 @@ img.shane-av { object-position: 50% 22%; }
 .team-logo .logo-l { display: var(--logo-light); width: 100%; }
 .team-logo .logo-d { display: var(--logo-dark); width: 100%; }
 
+/* Logo on every step: top right, on the eyebrow's line, above any headline. */
+.deck-logo { position: absolute; right: 90px; top: 56px; width: 150px; translate: 0 calc(var(--extra, 0px) * .2); }
+.deck-logo .logo-l { display: var(--logo-light); width: 100%; }
+.deck-logo .logo-d { display: var(--logo-dark); width: 100%; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -483,6 +488,7 @@ img.shane-av { object-position: 50% 22%; }
 <div class="viewport">
   <div class="stage" id="stage">
     <div class="eyebrow">How PlanSync started</div>
+    <div class="deck-logo"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt=""></div>
     <div class="caption">
       <div class="cap" data-step="0"><h1>It started with an internship.</h1><p>I spent my internship working under Ed, one of my closest family friends and mentors, and a retirement plan advisor with more than 30 years in the business.</p></div>
       <div class="cap" data-step="1"><h1>Every plan's data lived somewhere else, so I became the connection.</h1></div>
@@ -534,7 +540,6 @@ img.shane-av { object-position: 50% 22%; }
         <div class="nm">Shane</div>
         <div class="rl"><span class="first">Viserly founder</span><span class="later">Vision &amp; advisor strategy</span></div>
       </div>
-      <div class="team-logo"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync"></div>
       <div class="bd" id="bd">
         <div class="bd-h">Sales &amp; distribution</div>
         <div class="bd-row">
