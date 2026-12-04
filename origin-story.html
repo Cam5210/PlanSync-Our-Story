@@ -690,7 +690,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .q-text { position: absolute; left: 480px; top: 300px; width: 980px; font-family: var(--display); font-weight: 500; font-size: 58px; line-height: 1.18; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
 .q-who { position: absolute; left: 480px; top: 610px; font-size: 20px; color: var(--ink-2); }
 .q-who b { color: var(--teal); font-weight: 600; }
-.q-ctx { position: absolute; left: 90px; top: 98px; font-size: 21px; color: var(--ink-2); }
+.q-title { position: absolute; left: 90px; top: 98px; margin: 0; font-family: var(--display); font-weight: 500; font-size: 54px; line-height: 1.1; letter-spacing: -0.015em; }
+.q-ctx { position: absolute; left: 90px; top: 176px; font-size: 21px; color: var(--ink-2); }
 .layer.quote .q-text, .layer.quote .q-who { opacity: 0; transform: translateY(14px); transition: opacity .6s ease .25s, transform .7s ease .25s; }
 .layer.quote.on .q-text, .layer.quote.on .q-who { opacity: 1; transform: none; }
 
@@ -1077,6 +1078,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     <!-- Ed's reaction -->
     <div class="layer quote" id="quote">
+      <h1 class="q-title">The moment of realization.</h1>
       <div class="q-ctx">When Ed saw it all come together:</div>
       <img class="q-photo" src="img/advisor.png" alt="Ed">
       <div class="q-mark" aria-hidden="true">“</div>
