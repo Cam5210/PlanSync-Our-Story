@@ -607,24 +607,16 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 #bars.t-three .pflow i { animation: pflow 3.4s ease-in-out infinite; animation-delay: var(--d); }
 @keyframes pflow { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #bars.t-three .pflow i { animation: none; } }
+/* The old way: participants drop off before they reach the Profitable bar. */
+.pfall i { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--ink-3); opacity: 0; offset-rotate: 0deg; }
+#bars.t-fall .pfall i { animation: pfall 3.2s cubic-bezier(.45,0,.9,.6) infinite; animation-delay: var(--d); }
+@keyframes pfall { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 45% { opacity: 1; background: var(--ink-3); } 100% { offset-distance: 100%; opacity: 0; background: var(--warn); } }
+@media (prefers-reduced-motion: reduce) { #bars.t-fall .pfall i { animation: none; } }
+.fall-note { position: absolute; left: 860px; top: 800px; font-size: 15px; font-weight: 600; color: var(--warn); opacity: 0; transition: opacity .5s ease 1.6s; }
+#bars.t-fall .fall-note { opacity: 1; }
+#bars.t-fall .pstat { opacity: 0; }
 
 /* The effect: three outcome cards. */
-/* Why it didn't work: a timeline where the advisor arrives last. */
-.lt-line { position: absolute; left: 90px; top: 400px; width: 1410px; height: 3px; background: var(--line); }
-.lt-fill { position: absolute; left: 90px; top: 400px; width: 0; height: 3px; background: var(--warn); transition: width 2.2s linear .3s; }
-#late.on .lt-fill { width: 1310px; }
-.lt { position: absolute; top: 330px; width: 300px; opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
-#late.on .lt { opacity: 1; transform: none; transition-delay: var(--d); }
-.lt em { display: block; font-style: normal; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); height: 50px; }
-.lt i { position: absolute; left: 0; top: 60px; width: 20px; height: 20px; margin-top: -1px; border-radius: 50%; background: var(--bg); border: 3px solid var(--ink-3); box-sizing: border-box; }
-.lt.bad i { border-color: var(--warn); background: var(--warn); }
-.lt b { display: block; margin-top: 48px; font-family: var(--display); font-weight: 500; font-size: 28px; line-height: 1.2; }
-.lt.bad b { color: var(--warn); }
-.lt p { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
-.lt-why { position: absolute; left: 90px; top: 640px; display: flex; gap: 12px; opacity: 0; transition: opacity .5s ease 2.8s; }
-#late.on .lt-why { opacity: 1; }
-.lt-why span { font-size: 17px; font-weight: 600; padding: 9px 16px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
-
 .ef { position: absolute; top: 330px; width: 450px; height: 330px; box-sizing: border-box; padding: 32px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .6s ease; }
 .ef:first-child { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); box-shadow: var(--glow); }
 #effect.on .ef { opacity: 1; transform: none; transition-delay: var(--d); }
@@ -834,7 +826,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="23"><h1>So Boy Wonder made it very secure.</h1><p>Now that we had a real product, we knew that taking it to larger firms meant it had to be compliant and secure. So Tahmid led us through SOC 2 Type II and ISO 27001 certification, independently audited.</p></div>
       <div class="cap" data-step="25"><h1>One bar was still empty: profitable.</h1><p>High quality, efficient and secure makes a great practice. A great business also has to grow. And the biggest growth was already sitting inside the plans advisors serve.</p></div>
       <div class="cap" data-step="26"><h1>The participants are worth 5–7x the plan itself.</h1><p>Rollovers, IRAs and planning relationships inside a plan are worth far more than the plan fee. Capturing them is the hard part: participant data shows up weeks after a new job, a raise or a retirement, and the recordkeeper gets there first.</p></div>
-      <div class="cap" data-step="28"><h1>Why the old way didn't work.</h1><p>Participant data arrived weeks late, so advisors reacted instead of getting ahead of it, and the recordkeeper or another provider reached the participant first.</p></div>
+      <div class="cap" data-step="28"><h1>The problem: the data wasn't live, and nobody could act on it in time.</h1><p>Participant updates arrived weeks late, so there was no way to reach people proactively, let alone automatically. The rollovers slipped away before they ever reached the advisor.</p></div>
       <div class="cap" data-step="29"><h1>Then we met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA, Freedom Fiduciaries, which he scaled to $800M AUM in just 3 years. Viserly was a big part of that: it connects to payroll and sees participant changes as they happen.</p></div>
       <div class="cap" data-step="30"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
       <div class="cap" data-step="31"><h1>The effect.</h1><p>More captured rollover assets and better personalized education at scale, with every conversation fully archivable.</p></div>
@@ -898,16 +890,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     </div>
 
     <!-- The effect of Viserly -->
-    <!-- Why rollovers slipped away: late data, a late advisor, and someone else first. -->
-    <div class="layer" id="late">
-      <div class="lt-line"></div><div class="lt-fill"></div>
-      <div class="lt" style="left:90px; --d:.3s"><i></i><em>Day 1</em><b>A participant changes jobs</b><p>A rollover decision is coming.</p></div>
-      <div class="lt bad" style="left:460px; --d:.9s"><i></i><em>Week 1</em><b>The recordkeeper calls first</b><p>Or another provider. They see the change right away.</p></div>
-      <div class="lt" style="left:830px; --d:1.5s"><i></i><em>Week 6</em><b>The data reaches the advisor</b><p>Old by the time it lands in a report.</p></div>
-      <div class="lt bad" style="left:1200px; --d:2.1s"><i></i><em>Week 7</em><b>The advisor reaches out</b><p>The money has already moved.</p></div>
-      <div class="lt-why"><span>Old data</span><span>Reactive, not proactive</span><span>Someone else gets there first</span></div>
-    </div>
-
     <div class="layer" id="effect">
       <div class="ef" style="left:90px; --d:0.30s"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><b>More captured rollover assets</b><p>Savers who change jobs or retire stay with the advisor who already knows their plan.</p></div>
       <div class="ef" style="left:570px; --d:0.65s"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6M8 11h6"/></svg><b>Personalized education, at scale</b><p>Every participant gets guidance that fits their situation, small balances included.</p></div>
@@ -1131,6 +1113,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       </div>
       <div class="wins"><span>Everybody wins.</span></div>
       <div class="pflow" aria-hidden="true"></div>
+      <div class="pfall" aria-hidden="true"></div>
+      <div class="fall-note">Rollovers that slipped away</div>
       <div class="seal" style="top:400px; --d:1.2s"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>SOC 2 Type II</b><span>Independently audited</span></div></div>
       <div class="seal" style="top:560px; --d:1.5s"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>ISO/IEC 27001</b><span>Certified</span></div></div>
       <svg class="feed" viewBox="0 0 1600 900" aria-hidden="true"><path class="span" d="M 1035 530 C 1005 360, 860 340, 820 418"/><path d="M 1035 530 C 1005 360, 860 340, 820 418"/></svg>
@@ -1394,7 +1378,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'bars', data: 'joined', bars: 'gap' },
     { layer: 'bars', data: 'joined', bars: 'half' },
     { layer: 'section', data: 'joined', bars: 'half', sh: 'But there was no way to effectively capture rollover assets.', sp: '' },
-    { layer: 'late', data: 'joined', bars: 'half' },
+    { layer: 'bars', data: 'joined', bars: 'fall' },
     { layer: 'shane', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'viserly', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'effect', data: 'joined', bars: 'half', shane: 'intro' },
@@ -1417,7 +1401,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   const TEAM = 45;
   const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
-  const layers = ['title', 'late', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
+  const layers = ['title', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
 
   // Dots that flow from the participant grid into the Profitable bar (starts at different rows).
   const STARTS = [470, 505, 540, 575, 610];
@@ -1426,6 +1410,15 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     d.style.offsetPath = `path('M 1035 530 C 1005 360, 860 340, 820 418 L ${780 + (k % 5) * 20} 422')`;
     d.style.setProperty('--d', (1.8 + k * 0.26) + 's');
     $('bars').querySelector('.pflow').appendChild(d);
+  }
+
+  // Dots that head for the Profitable bar but fall away before reaching it (the old way).
+  const fall = $('bars').querySelector('.pfall');
+  for (let k = 0; k < 10; k++) {
+    const y = 470 + (k % 5) * 35, x = 930 - (k % 3) * 14, d = document.createElement('i');
+    d.style.offsetPath = `path('M 1035 ${y} C 1000 ${y - 70}, 960 ${y - 80}, ${x} ${y - 30} L ${x - 6} 880')`;
+    d.style.setProperty('--d', (0.6 + k * 0.32) + 's');
+    fall.appendChild(d);
   }
 
   // Participants: a grid of dots, a few marked as life events.
@@ -1465,7 +1458,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     });
 
     ['trade', 'both'].forEach(b => $('bars').classList.toggle('t-' + b, s.bars === b));
-    $('bars').classList.toggle('t-half', s.bars === 'half' || s.bars === 'gap');
+    $('bars').classList.toggle('t-half', s.bars === 'half' || s.bars === 'gap' || s.bars === 'fall');
+    $('bars').classList.toggle('t-fall', s.bars === 'fall');
     $('bars').classList.toggle('t-gap', s.bars === 'gap');
     $('bars').classList.toggle('t-three', s.bars === 'three');
     $('bars').classList.toggle('t-sec', s.bars === 'sec');
