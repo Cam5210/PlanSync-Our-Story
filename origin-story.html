@@ -158,6 +158,16 @@ body.phone #m { display: block; max-width: 560px; margin: 0 auto; padding: 64px 
 .mmods b { grid-column: 1; font-family: var(--display); font-weight: 500; font-size: 21px; }
 .mmods em { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--line); color: var(--ink-2); white-space: nowrap; }
 .mmods .on em { background: var(--teal); color: var(--teal-ink); }
+#m .flat, #m .flat * { position: static !important; left: auto !important; top: auto !important; right: auto !important; opacity: 1 !important; transform: none !important; }
+#m .flat > * { width: auto !important; height: auto !important; max-width: 100%; box-sizing: border-box; margin-top: 10px; }
+#m .flat svg.vw { display: none; }
+#m .flat .ask-arrow { display: none; }
+#m .flat .ef { padding: 18px; gap: 8px; } #m .flat .ef b { font-size: 22px; } #m .flat .ef p { font-size: 15px; } #m .flat .ef svg { width: 32px; height: 32px; }
+#m .flat .firm p { font-size: 18px; }
+#m .flat .rm { padding: 18px; } #m .flat .rt { font-size: 22px; }
+#m .flat .tool-t { height: 96px; }
+.mplus { align-self: center; font-family: var(--display); font-size: 34px; color: var(--teal); }
+.mstat { text-align: center; margin-bottom: 14px; } .mstat b { display: block; font-family: var(--display); font-weight: 500; font-size: 48px; line-height: 1; color: var(--teal); } .mstat span { font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .mbd b { font-size: 13px; font-weight: 600; } .mbd i { font-style: normal; font-size: 11.5px; color: var(--teal); }
 
 /* ---------- Story line ---------- */
@@ -1543,7 +1553,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   // ?short plays only the steps marked short (true or an object of rewrites); step stays the full-deck index so render() is unchanged.
   const QS = new URLSearchParams(location.search);
   const PHONE = QS.has('phone') || (!QS.has('deck') && matchMedia('(max-width: 760px)').matches);  // ?deck forces the click-through
-  const ORDER = STEPS.map((_, i) => i).filter(i => !(PHONE || QS.has('short')) || STEPS[i].short);
+  const ORDER = STEPS.map((_, i) => i).filter(i => !QS.has('short') || STEPS[i].short);
   let pos = 0;
   // A step's short value can be an object of rewrites so the shorter story still flows: h/p for captions, sh/sp for section slides.
   if (ORDER.length < STEPS.length) STEPS.forEach((st, i) => {
@@ -1664,6 +1674,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     };
     const tags = (list, bad) => { const t = mk('div', 'mtags' + (bad ? ' bad' : '')); list.forEach(x => t.append(mk('span', '', x))); return t; };
     const graphic = (st, i) => {
+      if (st.layer === 'shane' && st.shane === 'combine') { const g = mk('div', 'mfaces'); ['p-cam', 'p-tah', 'p-ed'].forEach(id => g.append(face(id, 'later'))); g.append(mk('div', 'mplus', '+'), face('p-shane', 'first')); return g; }
       if (st.layer === 'people' && st.shane === 'combine') {
         const g = mk('div'), t = mk('div', 'mteam');
         ['p-cam', 'p-tah', 'p-ed', 'p-shane'].forEach(id => t.append(face(id, 'later')));
@@ -1672,6 +1683,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       }
       if (st.layer === 'people') {
         const g = mk('div', 'mfaces');
+        if (st.think) { const w = mk('div'); w.append(g); g.append(face('p-ed', 'first'), face('p-cam', 'first')); document.querySelectorAll('#people .thought').forEach(t => w.append(mk('div', 'mbub', t.textContent))); return w; }
+        if (st.trio) { ['p-ed', 'p-cam', 'p-tah'].forEach(id => g.append(face(id, 'xp'))); return g; }
         if (st.data === 'pipes') { g.append(face('p-ed', 'first'), face('p-cam', 'first')); const t = face('p-tah', 'first'); t.append(mk('span', 'wd', 'Boy Wonder')); g.append(t); }
         else g.append(face('p-ed', 'first'), face('p-cam', 'first'));
         return g;
@@ -1686,6 +1699,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         if (st.bars === 'both') { const g = bars(2, 'both'); g.append(tags(['With PlanSync, both stay up'])); return g; }
         if (st.bars === 'sec') { const g = bars(3, ''); g.append(tags(['SOC 2 Type II', 'ISO 27001'])); return g; }
         if (st.bars === 'gap') return bars(4, '', true);
+        if (st.bars === 'half') { const g = bars(4, '', true), stat = $('bars').querySelector('.pstat').cloneNode(true); stat.className = 'mstat'; g.prepend(stat); return g; }
         if (st.bars === 'fall') {
           const g = bars(4, 'fall', true), last = g.querySelector('.col:last-child');
           for (let k = 0; k < 6; k++) { const d = mk('i', 'drop'); d.style.left = (20 + k * 12) + '%'; d.style.setProperty('--d', (k * 0.4) + 's'); last.append(d); }
@@ -1698,6 +1712,15 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         document.querySelectorAll('#extract .xf').forEach(x => { const r = mk('div', x.classList.contains('warn') ? 'warn' : ''); r.append(mk('span', '', x.querySelector('span').textContent), mk('b', '', x.querySelector('b').textContent), mk('em', '', x.querySelector('em').textContent)); g.append(r); });
         return g;
       }
+      const flat = (...sels) => { const g = mk('div', 'flat'); sels.forEach(sel => document.querySelectorAll(sel).forEach(n => { const c = n.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); g.append(c); })); return g; };
+      if (st.layer === 'data' && st.data === 'tool') return flat('#data .box.tool');
+      if (st.layer === 'data' && st.data === 'pipes') { const g = mk('div'), ed = face('p-ed', 'first'); ed.querySelector('span').textContent = 'Typing it in by hand'; g.append(ed, flat('#data .rep-out')); return g; }
+      if (st.layer === 'data' && ['team', 'crm', 'tools'].includes(st.out)) return flat('#' + st.out + '-panel');
+      if (st.layer === 'firms') return flat('#firms .firm');
+      if (st.layer === 'viserly') return flat('#viserly .vpay', '#viserly .veng', '#viserly .vmail2', '#viserly .vwin');
+      if (st.layer === 'effect') return flat('#effect .ef');
+      if (st.layer === 'roadmap') return flat('#roadmap .rm', '#roadmap .rm-more');
+      if (st.layer === 'direct') return flat('#direct .ask-q', '#direct .ask-after');
       if (st.layer === 'data' && st.data === 'bridge') {
         const g = mk('div'), ed = face('p-ed', 'first'); ed.querySelector('span').textContent = 'Uploads the files';
         const box = take('#data .upload-box'); box.classList.add('mup');
@@ -1705,7 +1728,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       }
       if (st.layer === 'modules') {
         const g = mk('div', 'mmods');
-        document.querySelectorAll('#modules .mod').forEach(md => { const r = mk('div', md.classList.contains('start') ? 'on' : ''); r.append(mk('span', '', md.querySelector('.mk').textContent), mk('b', '', md.querySelector('.mt').textContent), mk('em', '', md.querySelector('.mb').textContent)); g.append(r); });
+        document.querySelectorAll('#modules .mod').forEach(md => { const r = mk('div', md.classList.contains('start') || (st.mods === 'later' && md.classList.contains('later')) ? 'on' : ''); r.append(mk('span', '', md.querySelector('.mk').textContent), mk('b', '', md.querySelector('.mt').textContent), mk('em', '', md.querySelector('.mb').textContent)); g.append(r); });
         return g;
       }
       if (st.layer === 'data' && st.out) return take('#' + st.out + '-panel .blk');
