@@ -1358,54 +1358,53 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   // ---------- Steps ----------
   // layer: which layer shows; data: the data layer's mode.
   const STEPS = [
-    { layer: 'title' },
-    { layer: 'people' },
-    { layer: 'data', data: 'strain' },
-    { layer: 'bars', data: 'strain', bars: 'trade' },
+    { layer: 'title', short: true },
+    { layer: 'people', short: true },
+    { layer: 'data', data: 'strain', short: true },
+    { layer: 'bars', data: 'strain', bars: 'trade', short: true },
     { layer: 'data', data: 'tool' },
     { layer: 'data', data: 'pipes' },
     { layer: 'people', data: 'pipes', think: true },
-    { layer: 'people', data: 'pipes' },
+    { layer: 'people', data: 'pipes', short: true },
     { layer: 'people', data: 'pipes', trio: true },
-    { layer: 'extract', data: 'pipes' },
+    { layer: 'extract', data: 'pipes', short: true },
     { layer: 'data', data: 'bridge' },
-    { layer: 'data', data: 'joined' },
+    { layer: 'data', data: 'joined', short: true },
     { layer: 'section', data: 'joined', sh: 'PlanSync unlocked a lot of benefits.', sp: 'Here\'s what changes when every plan lives in one record.' },
     { layer: 'data', data: 'joined', out: 'team' },
-    { layer: 'data', data: 'joined', out: 'query' },
-    { layer: 'data', data: 'joined', out: 'ai' },
+    { layer: 'data', data: 'joined', out: 'query', short: true },
+    { layer: 'data', data: 'joined', out: 'ai', short: true },
     { layer: 'data', data: 'joined', out: 'crm' },
     { layer: 'data', data: 'joined', out: 'tools' },
-    { layer: 'bars', data: 'joined', bars: 'both' },
+    { layer: 'bars', data: 'joined', bars: 'both', short: true },
     { layer: 'section', data: 'joined', bars: 'both', sh: 'We knew we had something special.', sp: '' },
     { layer: 'section', data: 'joined', bars: 'both', sh: 'So we started bringing it to other advisors.', sp: '' },
     { layer: 'firms', data: 'joined', bars: 'both' },
-    { layer: 'bars', data: 'joined', bars: 'sec' },
+    { layer: 'bars', data: 'joined', bars: 'sec', short: true },
     { layer: 'section', data: 'joined', bars: 'sec', sh: 'But something was still missing.', sp: 'To be a great startup, you have to be a no-brainer. Being organized and efficient is valuable. Being organized, efficient and growing revenue is the no-brainer.' },
-    { layer: 'bars', data: 'joined', bars: 'gap' },
+    { layer: 'bars', data: 'joined', bars: 'gap', short: true },
     { layer: 'bars', data: 'joined', bars: 'half' },
     { layer: 'section', data: 'joined', bars: 'half', sh: 'But there was no way to effectively capture rollover assets.', sp: '' },
-    { layer: 'bars', data: 'joined', bars: 'fall' },
-    { layer: 'shane', data: 'joined', bars: 'half', shane: 'intro' },
+    { layer: 'bars', data: 'joined', bars: 'fall', short: true },
+    { layer: 'shane', data: 'joined', bars: 'half', shane: 'intro', short: true },
     { layer: 'viserly', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'effect', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'shane', data: 'joined', bars: 'half', shane: 'combine' },
-    { layer: 'acq', data: 'joined', bars: 'half', shane: 'combine' },
-    { layer: 'bars', data: 'joined', bars: 'three', shane: 'combine' },
+    { layer: 'acq', data: 'joined', bars: 'half', shane: 'combine', short: true },
+    { layer: 'bars', data: 'joined', bars: 'three', shane: 'combine', short: true },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'But how could a startup realistically compete with the big players?', sp: 'They have bigger teams, bigger budgets and years of head start.' },
-    { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Our secret weapon was staying bootstrapped.', sp: '' },
-    { layer: 'shipped', data: 'joined', bars: 'three', shane: 'combine' },
+    { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Our secret weapon was staying bootstrapped.', sp: '', short: true },
+    { layer: 'shipped', data: 'joined', bars: 'three', shane: 'combine', short: true },
     { layer: 'direct', data: 'joined', bars: 'three', shane: 'combine', after: true },
     { layer: 'roadmap', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'You\'re probably thinking: this is all great,\nbut we already have a process in place.', sp: '' },
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'start' },
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later' },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Meet the team.', sp: "The people you'll actually work with: the founders building it, and the team that helps you get started." },
-    { layer: 'people', data: 'joined', bars: 'three', shane: 'combine' },
-    { layer: 'section', sh: 'We\'re genuinely excited to work with you.', sp: 'We built PlanSync to end the tradeoff between high-quality service and efficiency, and we\'d love to show you what that looks like for your firm.' },
+    { layer: 'people', data: 'joined', bars: 'three', shane: 'combine', short: true },
+    { layer: 'section', sh: 'We\'re genuinely excited to work with you.', sp: 'We built PlanSync to end the tradeoff between high-quality service and efficiency, and we\'d love to show you what that looks like for your firm.', short: true },
   ];
   const TEAM = 43;
-  const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
   const layers = ['title', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
 
@@ -1438,10 +1437,13 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   const MODES = ['scatter', 'broken', 'strain', 'tool', 'pipes', 'bridge', 'joined'];
   let step = 0;
 
-  const dots = STEPS.map((_, i) => {
+  // ?short plays only the steps marked short: true; step stays the full-deck index so render() is unchanged.
+  const ORDER = STEPS.map((_, i) => i).filter(i => !new URLSearchParams(location.search).has('short') || STEPS[i].short);
+  let pos = 0;
+  const dots = ORDER.map((_, k) => {
     const d = document.createElement('button');
-    d.className = 'dot'; d.setAttribute('aria-label', 'Go to part ' + (i + 1));
-    d.addEventListener('click', (e) => { e.stopPropagation(); go(i); });
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to part ' + (k + 1));
+    d.addEventListener('click', (e) => { e.stopPropagation(); go(k); });
     $('progress').insertBefore(d, $('hint'));
     return d;
   });
@@ -1502,11 +1504,11 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     $('people').classList.toggle('trio', !!s.trio);
     $('direct').classList.toggle('after', !!s.after);
 
-    dots.forEach((d, i) => d.classList.toggle('on', i === step));
+    dots.forEach((d, k) => d.classList.toggle('on', k === pos));
     $('hint').style.opacity = step === 0 ? 1 : 0;
     document.querySelector('.eyebrow').style.opacity = (s.layer === 'title' || s.layer === 'section' || s.layer === 'acq') ? 0 : 1;
   }
-  function go(n) { step = Math.max(0, Math.min(LAST, n)); render(); }
+  function go(n) { pos = Math.max(0, Math.min(ORDER.length - 1, n)); step = ORDER[pos]; render(); }
   // Light/dark switch: remembers the choice in this browser when it can.
   const root = document.documentElement, btn = $('theme-btn');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1519,12 +1521,12 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     try { localStorage.setItem('ps-theme', root.dataset.theme); } catch (err) {}
     label();
   });
-  document.body.addEventListener('click', () => go(step + 1));
+  document.body.addEventListener('click', () => go(pos + 1));
   addEventListener('keydown', (e) => {
-    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(step + 1); }
-    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(step - 1); }
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(pos + 1); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(pos - 1); }
     if (e.key === 'Home') go(0);
-    if (e.key === 'End') go(LAST);
+    if (e.key === 'End') go(ORDER.length - 1);
   });
   render();
 })();
