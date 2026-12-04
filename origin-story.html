@@ -543,6 +543,17 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .firm span { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .firm p { margin: 6px 0 0; padding: 16px 22px; border-radius: 4px 20px 20px 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font-family: var(--display); font-size: 25px; line-height: 1.3; font-style: italic; }
 
+/* Bootstrapped: what people told us vs what we found. */
+.bt { position: absolute; top: 320px; width: 640px; box-sizing: border-box; padding: 26px 30px; border-radius: 16px; display: flex; flex-direction: column; gap: 16px; }
+.bt.told { left: 90px; border: 2px dashed var(--line); }
+.bt.found { left: 770px; background: var(--teal); color: var(--teal-ink); box-shadow: var(--glow); }
+.bt-h { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.bt-i { font-size: 21px; line-height: 1.4; opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+#boot.on .bt-i { opacity: 1; transform: none; transition-delay: var(--d); }
+.told .bt-i { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--warn); }
+.found .bt-i { padding-left: 34px; position: relative; }
+.found .bt-i::before { content: "✓"; position: absolute; left: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -646,11 +657,12 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="23"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
       <div class="cap" data-step="24"><h1>What if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
       <div class="cap" data-step="25"><h1>High quality. Efficient. Secure. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
-      <div class="cap" data-step="28"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
-      <div class="cap" data-step="29"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
-      <div class="cap" data-step="26"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
-      <div class="cap" data-step="27"><h1>And here's what's next.</h1><p>Three new pieces on the roadmap, landing over the next three months.</p></div>
-      <div class="cap" data-step="30"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
+      <div class="cap" data-step="29"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
+      <div class="cap" data-step="30"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
+      <div class="cap" data-step="26"><h1>Being bootstrapped turned out to be an advantage.</h1><p>A lot of people told us it would hold us back. It did the opposite.</p></div>
+      <div class="cap" data-step="27"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
+      <div class="cap" data-step="28"><h1>And here's what's next.</h1><p>Three new pieces on the roadmap, landing over the next three months.</p></div>
+      <div class="cap" data-step="31"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
     <!-- Title -->
@@ -685,6 +697,20 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="firm" style="top:300px; --d:0.5s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><span>Enterprise RIA</span><p>"This is great. It's exactly what our advisors need."</p></div></div>
       <div class="firm" style="top:460px; --d:1.4s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><span>National broker-dealer</span><p>"But if we're going to bring it into our firm, it has to be secure."</p></div></div>
       <div class="firm" style="top:620px; --d:2.3s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><span>Multi-office advisory firm</span><p>"We can't take on any risk with plan and participant data."</p></div></div>
+    </div>
+
+    <!-- Bootstrapped advantage -->
+    <div class="layer" id="boot">
+      <div class="bt told"><div class="bt-h">What people told us</div>
+        <div class="bt-i" style="--d:.3s">You need venture funding to grow.</div>
+        <div class="bt-i" style="--d:.5s">Bootstrapping will slow you down.</div>
+        <div class="bt-i" style="--d:.7s">You'll never keep up without investors.</div>
+      </div>
+      <div class="bt found"><div class="bt-h">What we found</div>
+        <div class="bt-i" style="--d:1.2s"><b>We're autonomous.</b> No board members pushing profit over the product.</div>
+        <div class="bt-i" style="--d:1.5s"><b>We build directly for advisors.</b> Their feedback sets the roadmap.</div>
+        <div class="bt-i" style="--d:1.8s"><b>We move as fast as we want.</b> No one to wait on for a yes.</div>
+      </div>
     </div>
 
     <!-- People -->
@@ -1096,16 +1122,17 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'viserly', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'shane', data: 'joined', bars: 'half', shane: 'combine' },
     { layer: 'bars', data: 'joined', bars: 'three', shane: 'combine' },
+    { layer: 'boot', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'shipped', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'roadmap', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'start' },
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later' },
     { layer: 'people', data: 'joined', bars: 'three', shane: 'combine' },
   ];
-  const TEAM = 30;
+  const TEAM = 31;
   const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
-  const layers = ['title', 'section', 'firms', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
+  const layers = ['title', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
 
   // Participants: a grid of dots, a few marked as life events.
   const EVENTS = new Set([3, 14, 22, 27, 35, 41, 48]);
