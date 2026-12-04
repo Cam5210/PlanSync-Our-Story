@@ -1,6 +1,6 @@
 # PlanSync Our Story
 
-Click-through sales graphics in the current PlanSync brand. Open a file in a browser and click (or press →) to advance, ← to go back.
+Click-through sales graphics in the current PlanSync brand. `index.html` is the home screen: pick a version there; every deck has an "All versions" button back to it. Open a file in a browser and click (or press →) to advance, ← to go back.
 
 - `origin-story.html`: the full PlanSync story deck (internship, disconnected data, Ed, Tahmid and AI, the record, firm-wide sharing, reports and AI, the tradeoff, Shane and Viserly, secure, modular, the team).
 - Versions of the same deck, for what the buyer cares about (each also works as a phone scroll):
