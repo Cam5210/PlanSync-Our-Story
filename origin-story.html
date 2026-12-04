@@ -198,10 +198,10 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .o-team #team-panel .org, .o-ai #ai-panel .blk { opacity: 1; transform: none; transition-delay: var(--d); }
 .org { height: 82px; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 18px; background: var(--sand); border-radius: 12px; }
 .org.new { background: transparent; border: 2px dashed var(--teal-line); }
-.org .av { flex: none; display: flex; width: 54px; }
-.org .av i { width: 24px; height: 24px; border-radius: 50%; background: var(--teal); border: 2px solid var(--sand); margin-right: -9px; opacity: .9; }
-.org .av i:nth-child(2) { opacity: .7; } .org .av i:nth-child(3) { opacity: .5; }
-.org.new .av i { border-color: var(--bg); }
+.org .av { flex: none; position: relative; width: 84px; height: 60px; }
+/* People scattered at loose positions, not stacked, to show many people sharing one record. */
+.org .av svg { position: absolute; width: 22px; height: 22px; fill: var(--teal); }
+
 .org .t { font-weight: 600; font-size: 18px; }
 .org .s { font-size: 14.5px; color: var(--ink-2); margin-top: 3px; }
 .blk { background: var(--sand); border-radius: 12px; padding: 16px 18px; }
@@ -647,11 +647,11 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
         <p>Plan design, health, documents, providers, participants and investments. AI reads the documents and keeps it current.</p>
       </div>
       <div class="panel" id="team-panel">
-        <div class="org" style="--d:.5s"><div class="av"><i></i><i></i><i></i></div><div><div class="t">Advisors</div><div class="s">Every plan in the firm, not just their own book</div></div></div>
-        <div class="org" style="--d:.62s"><div class="av"><i></i><i></i><i></i></div><div><div class="t">Service team</div><div class="s">Tasks, deadlines and documents in one place</div></div></div>
-        <div class="org" style="--d:.74s"><div class="av"><i></i><i></i></div><div><div class="t">Compliance</div><div class="s">A record of every change and where it came from</div></div></div>
-        <div class="org" style="--d:.86s"><div class="av"><i></i><i></i></div><div><div class="t">Investment committee</div><div class="s">Lineups, scores and reviews on every plan</div></div></div>
-        <div class="org new" style="--d:.98s"><div class="av"><i></i><i></i><i></i></div><div><div class="t">A new office or acquired book</div><div class="s">On the same record from day one</div></div></div>
+        <div class="org" style="--d:.5s"><div class="av"></div><div><div class="t">Advisors</div><div class="s">Every plan in the firm, not just their own book</div></div></div>
+        <div class="org" style="--d:.62s"><div class="av"></div><div><div class="t">Service team</div><div class="s">Tasks, deadlines and documents in one place</div></div></div>
+        <div class="org" style="--d:.74s"><div class="av"></div><div><div class="t">Compliance</div><div class="s">A record of every change and where it came from</div></div></div>
+        <div class="org" style="--d:.86s"><div class="av"></div><div><div class="t">Investment committee</div><div class="s">Lineups, scores and reviews on every plan</div></div></div>
+        <div class="org new" style="--d:.98s"><div class="av"></div><div><div class="t">A new office or acquired book</div><div class="s">On the same record from day one</div></div></div>
       </div>
       <div class="panel" id="ai-panel">
         <div class="blk" style="--d:.5s">
@@ -863,6 +863,18 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
   });
   const curve = (x1, y1, x2, y2, d) => { const mx = (x1 + x2) / 2; addPath($('joined'), `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, d); };
   SOURCES.forEach((s, i) => curve(470, s[7] + 41, 650, 430 + i * 40, .7 + i * .08));
+
+  // Scatter little person icons in each org row (fixed positions so it looks the same every time).
+  const PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg>';
+  const SPOTS = [[4,6,1],[34,0,.75],[58,14,.9],[18,32,.6],[48,36,.8],[66,40,.5],[2,40,.45]];
+  document.querySelectorAll('.org .av').forEach((av, r) => {
+    SPOTS.forEach(([x, y, o], k) => {
+      if ((k + r) % 3 === 2 && k > 2) return;  // vary the count a little per row
+      av.insertAdjacentHTML('beforeend', PERSON);
+      const el = av.lastChild;
+      el.style.left = ((x + r * 7) % 66) + 'px'; el.style.top = ((y + r * 5) % 40) + 'px'; el.style.opacity = o;
+    });
+  });
   // Outputs: one wire per org row for the team view, two for reports and AI.
   const outWire = (g, x1, y1, x2, y2, d) => {
     const p = document.createElementNS(NS, 'path'), mx = (x1 + x2) / 2;
