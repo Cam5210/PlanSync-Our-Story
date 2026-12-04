@@ -612,9 +612,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 #bars.t-fall .pfall i { animation: pfall 3.2s cubic-bezier(.45,0,.9,.6) infinite; animation-delay: var(--d); }
 @keyframes pfall { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 45% { opacity: 1; background: var(--ink-3); } 100% { offset-distance: 100%; opacity: 0; background: var(--warn); } }
 @media (prefers-reduced-motion: reduce) { #bars.t-fall .pfall i { animation: none; } }
-.fall-note { position: absolute; left: 860px; top: 800px; font-size: 15px; font-weight: 600; color: var(--warn); opacity: 0; transition: opacity .5s ease 1.6s; }
+.fall-note { position: absolute; left: 945px; top: 800px; font-size: 15px; font-weight: 600; color: var(--warn); opacity: 0; transition: opacity .5s ease 1.6s; }
 #bars.t-fall .fall-note { opacity: 1; }
-#bars.t-fall .pstat { opacity: 0; }
+#bars.t-fall:not(.t-gap) .pstat { opacity: 0; }
 
 /* The effect: three outcome cards. */
 .ef { position: absolute; top: 330px; width: 450px; height: 330px; box-sizing: border-box; padding: 32px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .6s ease; }
@@ -1415,8 +1415,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   // Dots that head for the Profitable bar but fall away before reaching it (the old way).
   const fall = $('bars').querySelector('.pfall');
   for (let k = 0; k < 10; k++) {
-    const y = 470 + (k % 5) * 35, x = 930 - (k % 3) * 14, d = document.createElement('i');
-    d.style.offsetPath = `path('M 1035 ${y} C 1000 ${y - 70}, 960 ${y - 80}, ${x} ${y - 30} L ${x - 6} 880')`;
+    const y = 470 + (k % 5) * 35, x = 985 - (k % 3) * 14, d = document.createElement('i');
+    d.style.offsetPath = `path('M 1035 ${y} C 1015 ${y - 60}, 995 ${y - 70}, ${x} ${y - 30} L ${x - 4} 790')`;
     d.style.setProperty('--d', (0.6 + k * 0.32) + 's');
     fall.appendChild(d);
   }
