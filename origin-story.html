@@ -606,6 +606,22 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .vchip img { height: 50px; width: auto; }
 .vchip .logo-l { display: var(--logo-light); } .vchip .logo-d { display: var(--logo-dark); }
 
+/* Direct line to the founders vs a support queue. */
+.dr { position: absolute; left: 90px; width: 1410px; box-sizing: border-box; padding: 26px 30px; border-radius: 16px; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+#direct.on .dr { opacity: 1; transform: none; transition-delay: var(--d); }
+.dr.slow { top: 320px; border: 2px dashed var(--line); }
+.dr.fast { top: 520px; background: var(--teal); color: var(--teal-ink); box-shadow: var(--glow); }
+.dr-h { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-bottom: 16px; }
+.dr-flow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 20px; font-weight: 600; }
+.dr-flow > span { padding: 10px 16px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); }
+.dr.fast .dr-flow > span { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.25); color: var(--teal-ink); }
+.dr-flow i { font-style: normal; opacity: .6; }
+.dr-flow .bad { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+.dr.fast .dr-flow .good { background: var(--teal-ink); color: var(--teal); }
+.dr-flow .faces { display: flex; padding: 0; background: none !important; border: 0 !important; }
+.dr-flow .faces img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; margin-left: -14px; box-shadow: 0 0 0 3px var(--teal); }
+.dr-flow .faces img:first-child { margin-left: 0; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -711,12 +727,13 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="27"><h1>The effect.</h1><p>More captured rollover assets and better personalized education at scale, in a way that's fully compliant.</p></div>
       <div class="cap" data-step="28"><h1>What if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
       <div class="cap" data-step="29"><h1>High quality. Efficient. Secure. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
-      <div class="cap" data-step="35"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
-      <div class="cap" data-step="36"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
+      <div class="cap" data-step="36"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
+      <div class="cap" data-step="37"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
       <div class="cap" data-step="31"><h1>Being bootstrapped turned out to be an advantage.</h1><p>A lot of people told us it would hold us back. It did the opposite.</p></div>
       <div class="cap" data-step="32"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
-      <div class="cap" data-step="33"><h1>And here's what's next.</h1><p>Three new pieces landing over the next three months. Every one runs on the same record, so the more we add, the better it gets.</p></div>
-      <div class="cap" data-step="37"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
+      <div class="cap" data-step="33"><h1>You work directly with the founding team.</h1><p>Run into an issue and there's no three-month wait in a support queue. This is our baby, so we're extremely motivated to see you, and it, succeed.</p></div>
+      <div class="cap" data-step="34"><h1>And here's what's next.</h1><p>Three new pieces landing over the next three months. Every one runs on the same record, so the more we add, the better it gets.</p></div>
+      <div class="cap" data-step="38"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
     <!-- Title -->
@@ -772,6 +789,16 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="ef" style="left:90px; --d:0.30s"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><b>More captured rollover assets</b><p>Savers who change jobs or retire stay with the advisor who already knows their plan.</p></div>
       <div class="ef" style="left:570px; --d:0.65s"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6M8 11h6"/></svg><b>Personalized education, at scale</b><p>Every participant gets guidance that fits their situation, small balances included.</p></div>
       <div class="ef" style="left:1050px; --d:1.00s"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg><b>Fully compliant</b><p>Review-first sends, every message logged, on a SOC 2 Type II and ISO 27001 certified platform.</p></div>
+    </div>
+
+    <!-- Working with a startup: straight to the founders -->
+    <div class="layer" id="direct">
+      <div class="dr slow" style="--d:.3s"><div class="dr-h">A typical vendor</div>
+        <div class="dr-flow"><span>You</span><i>→</i><span>Support ticket</span><i>→</i><span>Queue</span><i>→</i><span>Escalation</span><i>→</i><span class="bad">Months later</span></div>
+      </div>
+      <div class="dr fast" style="--d:1s"><div class="dr-h">PlanSync</div>
+        <div class="dr-flow"><span>You</span><i>→</i><span class="faces"><img src="img/intern.png" alt="Cam"><img src="img/cto.webp" alt="Tahmid"><img src="img/advisor.png" alt="Ed"></span><span>The founding team</span><i>→</i><span class="good">Fixed fast</span></div>
+      </div>
     </div>
 
     <!-- People -->
@@ -1196,16 +1223,17 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'But how could a startup realistically compete with the big players?', sp: 'They have bigger teams, bigger budgets and years of head start.' },
     { layer: 'boot', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'shipped', data: 'joined', bars: 'three', shane: 'combine' },
+    { layer: 'direct', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'roadmap', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Every firm works differently.', sp: "You've spent years perfecting your practice, so who are we to tell you how to run it? You don't need the whole PlanSync ecosystem. Choose the pieces that fit the way you work." },
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'start' },
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later' },
     { layer: 'people', data: 'joined', bars: 'three', shane: 'combine' },
   ];
-  const TEAM = 37;
+  const TEAM = 38;
   const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
-  const layers = ['title', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
+  const layers = ['title', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
 
   // Dots that flow from the participant grid into the Profitable bar (starts at different rows).
   const STARTS = [470, 505, 540, 575, 610];
