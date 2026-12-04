@@ -650,6 +650,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 #direct.on .ask-q, #direct.on .ask > .ask-arrow, #direct.on .ask-before { opacity: 1; transform: none; transition-delay: var(--d); }
 /* Before: where the message goes at a typical vendor. After: what happened here; the old path shrinks below, struck out. */
 .ask-path { position: relative; flex: 1; height: 150px; }
+.who-a, #direct.after .who-b { display: none; } #direct.after .who-a { display: inline; }
 .ask-before { position: absolute; left: 0; top: 50%; margin-top: -21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; transform-origin: 0 50%; }
 .ask-before span { font-size: 16px; font-weight: 600; padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); }
 .ask-before span.slow { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
@@ -883,7 +884,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     <!-- Working with a startup: straight to the founders -->
     <div class="layer" id="direct">
-      <div class="ask-who"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>An advisor on PlanSync</div>
+      <div class="ask-who"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span class="who-b">An advisor on most platforms</span><span class="who-a">An advisor on PlanSync</span></div>
       <div class="ask" style="top:380px">
         <div class="ask-q" style="--d:0.1s"><em>Feature request</em><p>"I'd love it if PlanSync could repeat a plan review every 18 months, not just every year."</p></div>
         <i class="ask-arrow" style="--d:0.35s"></i>
