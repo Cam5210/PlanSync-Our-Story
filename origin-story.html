@@ -1049,11 +1049,11 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   const NS = 'http://www.w3.org/2000/svg';
   const BOX = { x: 600, y: 440, w: 400, h: 190 };
   const anchor = (x, y) => {
-    const cx = x + 190, cy = y + 41;
-    const tx = Math.max(BOX.x, Math.min(BOX.x + BOX.w, cx)), ty = Math.max(BOX.y, Math.min(BOX.y + BOX.h, cy));
-    const sx = cx < BOX.x ? x + 380 : cx > BOX.x + BOX.w ? x : cx;
-    const sy = cy < BOX.y ? y + 82 : cy > BOX.y + BOX.h ? y : cy;
-    return [sx, sy, tx, ty];
+    // Middle of the card's inner edge to the facing side of the center box.
+    const left = x + 190 < BOX.x + BOX.w / 2, cy = y + 41;
+    const sx = left ? x + 380 : x, tx = left ? BOX.x : BOX.x + BOX.w;
+    const ty = Math.max(BOX.y + 30, Math.min(BOX.y + BOX.h - 30, cy));
+    return [sx, cy, tx, ty];
   };
   const addPath = (g, d, delay) => {
     const p = document.createElementNS(NS, 'path');
