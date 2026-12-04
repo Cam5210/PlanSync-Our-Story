@@ -411,6 +411,20 @@ img.shane-av { object-position: 50% 22%; }
 .mod.soon .mb { opacity: 1; }
 .mfoot { position: absolute; left: 90px; top: 730px; font-size: 16px; font-weight: 600; color: var(--teal); }
 
+/* ---------- Shipped + roadmap ---------- */
+.sh-stat { position: absolute; left: 90px; top: 280px; font-size: 18px; color: var(--ink-2); }
+.sh-stat b { font-family: var(--display); font-weight: 500; font-size: 44px; color: var(--teal); margin-right: 8px; }
+.sh-col { position: absolute; top: 360px; width: 270px; display: flex; flex-direction: column; gap: 8px; }
+.sh-m { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); padding-bottom: 8px; border-bottom: 2px solid var(--teal-line); margin-bottom: 4px; }
+.sh-it { font-size: 15px; font-weight: 500; padding: 9px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+#shipped.on .sh-it { opacity: 1; transform: none; transition-delay: var(--d); }
+.rm { position: absolute; top: 320px; width: 450px; height: 330px; box-sizing: border-box; padding: 28px; border-radius: 14px; border: 2px dashed var(--teal-line); background: var(--surface);
+  display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s ease; }
+#roadmap.on .rm { opacity: 1; transform: none; transition-delay: var(--d); }
+.rd { align-self: flex-start; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: var(--teal); color: var(--teal-ink); }
+.rt { font-family: var(--display); font-weight: 500; font-size: 38px; }
+.rb { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+
 /* ---------- Ed's quote ---------- */
 .q-photo { position: absolute; left: 150px; top: 330px; width: 250px; height: 250px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--bg), 0 0 0 9px var(--teal), var(--shadow); }
 .q-mark { position: absolute; left: 470px; top: 200px; font-family: var(--display); font-size: 200px; line-height: 1; color: var(--teal); opacity: .25; }
@@ -464,7 +478,9 @@ img.shane-av { object-position: 50% 22%; }
       <div class="cap" data-step="16"><h1>Efficient. High quality. Profitable. Secure.</h1><p>All of this is plan and participant data, so it has to be protected. PlanSync is SOC 2 Type II and ISO 27001 certified, independently audited. The advisor, the sponsor and every participant come out ahead.</p></div>
       <div class="cap" data-step="17"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm. PlanSync 360, Reports and AI come with every plan.</p></div>
       <div class="cap" data-step="18"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
-      <div class="cap" data-step="19"><h1>The team behind it.</h1><p>Advisors with decades on their own books, building alongside AI researchers.</p></div>
+      <div class="cap" data-step="19"><h1>We ship fast.</h1><p>As a startup, we iterate and grow quickly. Here's what we've released in the last six months.</p></div>
+      <div class="cap" data-step="20"><h1>And here's what's next.</h1><p>Three new pieces on the roadmap, landing over the next three months.</p></div>
+      <div class="cap" data-step="21"><h1>The team behind it.</h1><p>Advisors with decades on their own books, building alongside AI researchers.</p></div>
     </div>
 
     <!-- People -->
@@ -669,6 +685,19 @@ img.shane-av { object-position: 50% 22%; }
       <div class="mfoot">Each piece works on its own · Keep the tools you already use · Add more anytime</div>
     </div>
 
+    <!-- Shipped in the last six months -->
+    <div class="layer" id="shipped">
+      <div class="sh-stat"><b>20</b> releases in 6 months</div>
+      <div class="sh-col" style="left:90px"><div class="sh-m">June 2026</div><div class="sh-it" style="--d:0.15s">Viserly payroll integrations</div><div class="sh-it" style="--d:0.21s">Search 360</div></div><div class="sh-col" style="left:380px"><div class="sh-m">August 2026</div><div class="sh-it" style="--d:0.27s">A redesigned PlanSync</div><div class="sh-it" style="--d:0.33s">Connectors for Claude, ChatGPT and Copilot</div><div class="sh-it" style="--d:0.39s">Document extraction with citations</div><div class="sh-it" style="--d:0.45s">Teams meeting minutes</div><div class="sh-it" style="--d:0.51s">MFA for every user</div></div><div class="sh-col" style="left:670px"><div class="sh-m">September 2026</div><div class="sh-it" style="--d:0.57s">Prospecting</div><div class="sh-it" style="--d:0.63s">Ask PlanSync</div><div class="sh-it" style="--d:0.69s">Rollover workflows with e-sign</div><div class="sh-it" style="--d:0.75s">Form 5500 verification</div><div class="sh-it" style="--d:0.81s">Automations</div></div><div class="sh-col" style="left:960px"><div class="sh-m">October 2026</div><div class="sh-it" style="--d:0.87s">Reports</div><div class="sh-it" style="--d:0.93s">Suggestions</div><div class="sh-it" style="--d:0.99s">Recent Funding</div><div class="sh-it" style="--d:1.05s">Box, Zoom and Adobe Sign</div><div class="sh-it" style="--d:1.11s">Onboarding checklists</div></div><div class="sh-col" style="left:1250px"><div class="sh-m">November 2026</div><div class="sh-it" style="--d:1.17s">Tasks</div><div class="sh-it" style="--d:1.23s">Requests to providers</div><div class="sh-it" style="--d:1.29s">Census imports from any recordkeeper</div></div>
+    </div>
+
+    <!-- Roadmap -->
+    <div class="layer" id="roadmap">
+      <div class="rm" style="left:90px; --d:.2s"><div class="rd">January 1, 2027</div><div class="rt">RFP system</div><div class="rb">Run plan RFPs and provider communication from the plan record: requests out, responses compared side by side.</div></div>
+      <div class="rm" style="left:570px; --d:.45s"><div class="rd">February 1, 2027</div><div class="rt">Investment analytics</div><div class="rb">Fund monitoring, scoring, watchlists and IPS alignment, with every investment decision documented.</div></div>
+      <div class="rm" style="left:1050px; --d:.7s"><div class="rd">March 1, 2027</div><div class="rt">Benchmarking data</div><div class="rb">See how each plan compares to its peers, built from the data already in the record.</div></div>
+    </div>
+
     <!-- Ed's reaction -->
     <div class="layer quote" id="quote">
       <div class="q-ctx">I showed Ed what I'd built.</div>
@@ -810,13 +839,15 @@ img.shane-av { object-position: 50% 22%; }
     { layer: 'bars', data: 'joined', bars: 'four', shane: 'combine' },
     { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'start' },
     { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'later' },
+    { layer: 'shipped', data: 'joined', bars: 'four', shane: 'combine', mods: 'later' },
+    { layer: 'roadmap', data: 'joined', bars: 'four', shane: 'combine', mods: 'later' },
     { layer: 'people', data: 'joined', bars: 'four', shane: 'combine' },
     { layer: 'finale', data: 'joined', bars: 'four', shane: 'combine' },
   ];
-  const TEAM = 19;
+  const TEAM = 21;
   const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
-  const layers = ['people', 'data', 'bars', 'shane', 'viserly', 'modules', 'quote', 'finale'];
+  const layers = ['people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
 
   // Participants: a grid of dots, a few marked as life events.
   const EVENTS = new Set([3, 14, 22, 27, 35, 41, 48]);
