@@ -656,6 +656,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 :root:not([data-theme="light"]) .dl { background: var(--teal-line); }
 :root:not([data-theme="light"]) .fdr img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal-line); }
 :root:not([data-theme="light"]) .fast .good { background: var(--teal); color: #fff; }
+:root:not([data-theme="light"]) .bt.found { background: var(--surface); color: var(--ink); border: 2px solid var(--teal-line); box-shadow: var(--shadow); }
+:root:not([data-theme="light"]) .bt.found .bt-h { color: var(--teal-line); opacity: 1; }
+:root:not([data-theme="light"]) .found .bt-i::before { background: var(--teal); color: #fff; }
 }
 :root[data-theme="dark"] .dv.fast { background: var(--surface); color: var(--ink); border: 2px solid var(--teal-line); box-shadow: var(--shadow); }
 :root[data-theme="dark"] .dv.fast .dv-h { color: var(--teal-line); opacity: 1; }
@@ -663,6 +666,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 :root[data-theme="dark"] .dl { background: var(--teal-line); }
 :root[data-theme="dark"] .fdr img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal-line); }
 :root[data-theme="dark"] .fast .good { background: var(--teal); color: #fff; }
+:root[data-theme="dark"] .bt.found { background: var(--surface); color: var(--ink); border: 2px solid var(--teal-line); box-shadow: var(--shadow); }
+:root[data-theme="dark"] .bt.found .bt-h { color: var(--teal-line); opacity: 1; }
+:root[data-theme="dark"] .found .bt-i::before { background: var(--teal); color: #fff; }
 
 #section .t-s.pop { animation: subpop .6s ease; }
 @keyframes subpop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
