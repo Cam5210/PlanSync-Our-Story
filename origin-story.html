@@ -639,48 +639,34 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .vchip img { height: 50px; width: auto; }
 .vchip .logo-l { display: var(--logo-light); } .vchip .logo-d { display: var(--logo-dark); }
 
-/* Direct line to the founders vs a support queue. */
-.dv { position: absolute; top: 310px; height: 440px; box-sizing: border-box; padding: 26px 30px; border-radius: 16px; opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .35s ease; }
-#direct.on .dv { opacity: 1; transform: none; transition-delay: var(--d); }
-.dv.slow { left: 90px; width: 560px; border: 2px dashed var(--line); }
-.dv.fast { left: 690px; width: 810px; background: var(--teal); color: var(--teal-ink); box-shadow: var(--glow); display: flex; flex-direction: column; }
-.dv-h { font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-bottom: 18px; }
-.ladder { display: flex; flex-direction: column; gap: 10px; }
-.ladder span { align-self: flex-start; font-size: 17px; font-weight: 600; padding: 9px 14px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); position: relative; opacity: 0; transition: opacity .25s ease; }
-.ladder span:nth-child(n+2) { margin-left: calc((var(--i, 1)) * 0px); }
-.ladder span:nth-child(2) { margin-left: 30px; } .ladder span:nth-child(3) { margin-left: 60px; } .ladder span:nth-child(4) { margin-left: 90px; } .ladder span:nth-child(5) { margin-left: 120px; } .ladder span:nth-child(6) { margin-left: 150px; }
-#direct.on .ladder span { opacity: 1; transition-delay: var(--d, .15s); }
-.ladder .bad { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
-.you { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; padding: 9px 14px; border-radius: 9px; }
-.you svg { width: 20px; height: 20px; flex: none; }
-.fast .you { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); }
-.direct-line { display: flex; align-items: center; gap: 0; margin-top: 30px; }
-.dl { display: block; width: 90px; height: 3px; background: var(--teal-ink); opacity: .85; margin: 0 18px; }
-.fdr { display: flex; gap: 22px; }
-.fdr figure { margin: 0; text-align: center; }
-.fdr img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px rgba(255,255,255,.85); }
-.fdr figcaption { margin-top: 10px; font-weight: 600; font-size: 17px; }
-.dv-note { margin-top: 28px; font-family: var(--display); font-size: 28px; line-height: 1.2; }
-.fast .good { margin-top: auto; align-self: flex-start; font-size: 17px; font-weight: 700; padding: 9px 16px; border-radius: 9px; background: var(--teal-ink); color: var(--teal); }
+/* Direct access: one advisor, a feature request and a bug, and what happened next. */
+.ask-who { position: absolute; left: 90px; top: 318px; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 600; color: var(--ink-2); }
+.ask-who i { width: 48px; height: 48px; border-radius: 50%; background: var(--sand); display: grid; place-items: center; }
+.ask-who svg { width: 24px; height: 24px; fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ask { position: absolute; left: 90px; width: 1410px; height: 150px; display: flex; align-items: center; }
+.ask > * { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+#direct.on .ask > * { opacity: 1; transform: none; transition-delay: var(--d); }
+.ask-q { flex: none; width: 560px; box-sizing: border-box; padding: 18px 22px; border-radius: 4px 18px 18px 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.ask-q em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; background: var(--teal-soft); color: var(--teal); }
+.ask-q.bug em { background: var(--warn-soft); color: var(--warn); }
+.ask-q p { margin: 0; font-family: var(--display); font-style: italic; font-size: 25px; line-height: 1.3; }
+.ask-arrow { flex: none; width: 64px; height: 2px; margin: 0 16px; background: var(--teal-line); position: relative; }
+.ask-arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 8px solid var(--teal-line); border-right: 0; }
+.ask-step { flex: none; width: 300px; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.ask-step img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal); }
+.ask-done { flex: none; padding: 16px 22px; border-radius: 14px; background: var(--ok); color: #fff; }
+.ask-done b { display: block; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.1; }
+.ask-done span { font-size: 14px; font-weight: 600; opacity: .9; }
+.ask-vs { position: absolute; left: 90px; top: 760px; font-size: 16px; color: var(--ink-3); opacity: 0; transition: opacity .4s ease; }
+.ask-vs b { color: var(--ink-2); font-weight: 600; }
+#direct.on .ask-vs { opacity: 1; transition-delay: 2.1s; }
 
 /* Dark mode: the solid teal card glared, so it becomes an outlined surface card. */
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]) .dv.fast { background: var(--surface); color: var(--ink); border: 2px solid var(--teal-line); box-shadow: var(--shadow); }
-:root:not([data-theme="light"]) .dv.fast .dv-h { color: var(--teal-line); opacity: 1; }
-:root:not([data-theme="light"]) .fast .you { background: var(--teal-soft); border-color: var(--teal-line); color: var(--ink); }
-:root:not([data-theme="light"]) .dl { background: var(--teal-line); }
-:root:not([data-theme="light"]) .fdr img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal-line); }
-:root:not([data-theme="light"]) .fast .good { background: var(--teal); color: #fff; }
 :root:not([data-theme="light"]) .bt.found { background: var(--surface); color: var(--ink); border: 2px solid var(--teal-line); box-shadow: var(--shadow); }
 :root:not([data-theme="light"]) .bt.found .bt-h { color: var(--teal-line); opacity: 1; }
 :root:not([data-theme="light"]) .found .bt-i::before { background: var(--teal); color: #fff; }
 }
-:root[data-theme="dark"] .dv.fast { background: var(--surface); color: var(--ink); border: 2px solid var(--teal-line); box-shadow: var(--shadow); }
-:root[data-theme="dark"] .dv.fast .dv-h { color: var(--teal-line); opacity: 1; }
-:root[data-theme="dark"] .fast .you { background: var(--teal-soft); border-color: var(--teal-line); color: var(--ink); }
-:root[data-theme="dark"] .dl { background: var(--teal-line); }
-:root[data-theme="dark"] .fdr img { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal-line); }
-:root[data-theme="dark"] .fast .good { background: var(--teal); color: #fff; }
 :root[data-theme="dark"] .bt.found { background: var(--surface); color: var(--ink); border: 2px solid var(--teal-line); box-shadow: var(--shadow); }
 :root[data-theme="dark"] .bt.found .bt-h { color: var(--teal-line); opacity: 1; }
 :root[data-theme="dark"] .found .bt-i::before { background: var(--teal); color: #fff; }
@@ -825,7 +811,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="40"><h1>That's why we made PlanSync modular.</h1><p>Pick and choose the pieces that make sense for your firm, starting with PlanSync 360, the system of record for your plans. Everything else plugs into it.</p></div>
       <div class="cap" data-step="41"><h1>Add more when or if it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
       <div class="cap" data-step="36"><h1>It allowed us to ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released since August.</p></div>
-      <div class="cap" data-step="37"><h1>It allowed us to work directly with our users.</h1><p>Run into an issue and there's no three-month wait in a support queue. This is our baby, so we're extremely motivated to see you, and it, succeed.</p></div>
+      <div class="cap" data-step="37"><h1>It allowed us to work directly with our users.</h1><p>One advisor, two messages, and what happened next.</p></div>
       <div class="cap" data-step="38"><h1>And it meant that we could never stop building.</h1><p>Each of these is scheduled: the RFP system on January 1, investment analytics on February 1 and benchmarking on March 1. Every one runs on the same record, so the more we add, the better it gets. And because we work alongside our users every day, we're always looking for their next idea.</p></div>
       <div class="cap" data-step="43"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
@@ -887,27 +873,22 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     <!-- Working with a startup: straight to the founders -->
     <div class="layer" id="direct">
-      <div class="dv slow" style="--d:.1s">
-        <div class="dv-h">A typical vendor</div>
-        <div class="ladder">
-          <span class="you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</span>
-          <span style="--d:.25s">Support ticket</span>
-          <span style="--d:.4s">Tier 1 rep</span>
-          <span style="--d:.55s">Escalation</span>
-          <span style="--d:.7s">Product team</span>
-          <span class="bad" style="--d:.9s">Weeks or months later</span>
-        </div>
+      <div class="ask-who"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i>An advisor on PlanSync</div>
+      <div class="ask" style="top:380px">
+        <div class="ask-q" style="--d:.1s"><em>Feature request</em><p>"I'd love it if PlanSync could repeat a plan review every 18 months, not just every year."</p></div>
+        <i class="ask-arrow" style="--d:.45s"></i>
+        <div class="ask-step" style="--d:.45s"><img src="img/intern.png" alt="Cam">Cam got on a call with them that afternoon</div>
+        <i class="ask-arrow" style="--d:.8s"></i>
+        <div class="ask-done" style="--d:.8s"><b>Live in 4 days</b><span>Built for them, now in every account</span></div>
       </div>
-      <div class="dv fast" style="--d:1.05s">
-        <div class="dv-h">PlanSync</div>
-        <div class="direct-line">
-          <span class="you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</span>
-          <i class="dl"></i>
-          <div class="fdr"><figure><img src="img/intern.png" alt=""><figcaption>Cam</figcaption></figure><figure><img src="img/cto.webp" alt=""><figcaption>Tahmid</figcaption></figure><figure><img src="img/advisor.png" alt=""><figcaption>Ed</figcaption></figure></div>
-        </div>
-        <div class="dv-note">The people who built it, on the call with you.</div>
-        <span class="good">Fixed fast</span>
+      <div class="ask" style="top:575px">
+        <div class="ask-q bug" style="--d:1.1s"><em>Bug report</em><p>"I had a problem with a census import that stopped halfway through."</p></div>
+        <i class="ask-arrow" style="--d:1.45s"></i>
+        <div class="ask-step" style="--d:1.45s"><img src="img/cto.webp" alt="Tahmid">Tahmid was on it within the hour</div>
+        <i class="ask-arrow" style="--d:1.8s"></i>
+        <div class="ask-done" style="--d:1.8s"><b>Fixed the same day</b><span>And a test so it can't come back</span></div>
       </div>
+      <div class="ask-vs"><b>Most vendors:</b> a support ticket and a spot on someone else's roadmap.</div>
     </div>
 
     <!-- Acquisition -->
