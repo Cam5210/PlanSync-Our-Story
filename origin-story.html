@@ -431,6 +431,12 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
 .trio .tri-c { opacity: 1; }
 .person { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1.15), filter .6s ease, left .9s cubic-bezier(.6,0,.2,1), top .9s cubic-bezier(.6,0,.2,1); }
 
+/* The PlanSync side of the Viserly combine: all three founders. */
+.team3 { position: absolute; left: 320px; top: 340px; display: flex; opacity: 0; transform: translateX(-30px); transition: opacity .6s ease .3s, transform .8s ease .3s; }
+.s-combine .team3 { opacity: 1; transform: none; }
+.team3 img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-left: -45px; box-shadow: 0 0 0 5px var(--bg), 0 0 0 8px var(--teal); }
+.team3 img:first-child { margin-left: 0; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -523,9 +529,9 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
       <div class="cap" data-step="3"><h1>This meant we faced a tradeoff.</h1><p>One that advisors know all too well: custom, high-quality service on every plan, or more plans per advisor. Raise one and the other drops.</p></div>
       <div class="cap" data-step="13"><h1>PlanSync breaks the tradeoff.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
       <div class="cap" data-step="14"><h1>But the plan was only half the opportunity.</h1><p>Participant data showed up weeks or months after a new job, a raise or a retirement. By the time the report arrived, the moment to help had passed.</p></div>
-      <div class="cap" data-step="15"><h1>Then I met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA. It connects to payroll and sees participant changes as they happen.</p></div>
+      <div class="cap" data-step="15"><h1>Then we met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA. It connects to payroll and sees participant changes as they happen.</p></div>
       <div class="cap" data-step="16"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
-      <div class="cap" data-step="17"><h1>What if we put these together?</h1><p>After Shane's demo, I left thinking, "I wish I'd come up with that." I turned to Tahmid and Ed: we have to make Viserly part of PlanSync.</p></div>
+      <div class="cap" data-step="17"><h1>What if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
       <div class="cap" data-step="18"><h1>Efficient. High quality. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
       <div class="cap" data-step="19"><h1>Efficient. High quality. Profitable. Secure.</h1><p>All of this is plan and participant data, so it has to be protected. PlanSync is SOC 2 Type II and ISO 27001 certified, independently audited. The advisor, the sponsor and every participant come out ahead.</p></div>
       <div class="cap" data-step="22"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
@@ -687,7 +693,7 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
 
     <!-- Shane -->
     <div class="layer" id="shane">
-      <img class="cam-photo avatar" src="img/intern.png" alt="Cameron">
+      <div class="team3"><img src="img/intern.png" alt="Cameron"><img src="img/cto.webp" alt="Tahmid"><img src="img/advisor.png" alt="Ed"></div>
       <img class="sh-photo avatar shane-av" src="img/shane.webp" alt="Shane Hanson">
       <div class="sh-info">
         <div class="nm">Shane Hanson</div>
