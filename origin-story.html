@@ -587,6 +587,11 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .rm-more { position: absolute; left: 90px; top: 680px; width: 1410px; box-sizing: border-box; padding: 18px 24px; border-radius: 12px; background: var(--teal-soft); color: var(--teal); font-size: 19px; font-weight: 600; opacity: 0; transition: opacity .5s ease 1.2s; }
 #roadmap.on .rm-more { opacity: 1; }
 
+/* Cam's speech bubble on the spreadsheet step. */
+.ouch { position: absolute; left: 250px; top: -96px; white-space: nowrap; padding: 10px 16px; border-radius: 16px 16px 16px 4px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font-family: var(--display); font-style: italic; font-size: 22px; color: var(--ink); opacity: 0; transform: scale(.6); transform-origin: 0 100%; transition: opacity .3s ease, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.m-strain .ouch { opacity: 1; transform: none; transition-delay: 1s; animation: wobble 2.4s ease-in-out 1.6s infinite; }
+@keyframes wobble { 0%,100% { rotate: 0deg; } 25% { rotate: -2deg; } 75% { rotate: 2deg; } }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -847,7 +852,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <ul class="rec-list"><li>Plan design</li><li>Plan health</li><li>Service providers</li><li>Investments</li><li>Documents, with sources</li></ul>
       </div>
       <div class="box sheet">
-        <img class="me" src="img/intern.png" alt="Cameron">
+        <img class="me" src="img/intern.png" alt="Cameron"><div class="ouch">This is painful…</div>
         <div class="bar"><i>XLS</i>Plan tracker_FINAL_v12.xlsx<span>Edited by hand</span></div>
         <div class="grid">
           <div class="h">Plan</div><div class="h">Assets</div><div class="h">Participants</div><div class="h">Fee review</div>
