@@ -380,7 +380,7 @@ img.shane-av { object-position: 50% 22%; }
 .cam-photo { left: 150px; opacity: 0; }
 .s-combine .sh-photo { left: 980px; top: 300px; }
 .s-combine .cam-photo { left: 380px; top: 300px; opacity: 1; }
-.sh-info { position: absolute; left: 420px; top: 290px; width: 1000px; transition: opacity .5s ease; }
+.sh-info { position: absolute; left: 420px; top: 330px; width: 1000px; transition: opacity .5s ease; }
 .s-combine .sh-info { opacity: 0; }
 .sh-info .nm { font-family: var(--display); font-weight: 500; font-size: 44px; }
 .sh-info .rl { font-size: 18px; color: var(--ink-2); margin-top: 6px; }
@@ -602,8 +602,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 #bars.t-gap #b3 .lab span { visibility: hidden; }  /* empty Profitable bar, before participants come in */
 
 /* Viserly logo: sits on a white chip so the black wordmark reads in dark mode too. */
-.vlogo-wrap { margin-bottom: 14px; }
-.vlogo { height: 72px; width: auto; }
+.nm-row { display: flex; align-items: center; gap: 22px; }
+.nm-sep { width: 1px; height: 44px; background: var(--line); }
+.vlogo { height: 56px; width: auto; }
 .vlogo.logo-l { display: var(--logo-light); } .vlogo.logo-d { display: var(--logo-dark); }
 .clogo { display: flex; justify-content: center; align-items: center; height: 56px; margin-bottom: 4px; }
 .clogo .logo-l, .clogo .logo-d { height: 34px; width: auto; }
@@ -1028,8 +1029,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="team3"><svg viewBox="0 0 360 330" aria-hidden="true"><circle cx="180" cy="178" r="125"/></svg><img src="img/intern.png" alt="Cameron" style="left:125px; top:0"><img src="img/advisor.png" alt="Ed" style="left:18px; top:190px"><img src="img/cto.webp" alt="Tahmid" style="left:232px; top:190px"></div>
       <img class="sh-photo avatar shane-av" src="img/shane.webp" alt="Shane Hanson">
       <div class="sh-info">
-        <div class="vlogo-wrap"><img class="vlogo logo-l" src="img/viserly-light.png" alt="Viserly"><img class="vlogo logo-d" src="img/viserly-dark.png" alt=""></div>
-        <div class="nm">Shane Hanson</div>
+        <div class="nm-row"><div class="nm">Shane Hanson</div><span class="nm-sep"></span><img class="vlogo logo-l" src="img/viserly-light.png" alt="Viserly"><img class="vlogo logo-d" src="img/viserly-dark.png" alt=""></div>
         <div class="rl">Founder of Viserly · President &amp; CEO of Freedom Fiduciaries</div>
         <div class="facts">
           <span>Built Viserly inside his own RIA</span>
