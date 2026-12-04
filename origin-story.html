@@ -596,13 +596,15 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 #bars.t-gap #b3 .lab span { visibility: hidden; }  /* empty Profitable bar, before participants come in */
 
 /* Viserly logo: sits on a white chip so the black wordmark reads in dark mode too. */
-.vlogo-wrap { display: inline-block; background: #fff; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
-.vlogo { display: block; height: 64px; width: auto; }
+.vlogo-wrap { margin-bottom: 14px; }
+.vlogo { height: 72px; width: auto; }
+.vlogo.logo-l { display: var(--logo-light); } .vlogo.logo-d { display: var(--logo-dark); }
 .clogo { display: flex; justify-content: center; align-items: center; height: 56px; margin-bottom: 4px; }
 .clogo .logo-l, .clogo .logo-d { height: 34px; width: auto; }
 .clogo .logo-l { display: var(--logo-light); } .clogo .logo-d { display: var(--logo-dark); }
-.vchip { display: inline-block; background: #fff; border-radius: 10px; padding: 6px 10px; }
-.vchip img { display: block; height: 44px; width: auto; }
+.vchip { display: inline-block; }
+.vchip img { height: 50px; width: auto; }
+.vchip .logo-l { display: var(--logo-light); } .vchip .logo-d { display: var(--logo-dark); }
 
 /* ---------- Modular ---------- */
 .mod {
@@ -952,7 +954,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="team3"><svg viewBox="0 0 360 330" aria-hidden="true"><circle cx="180" cy="178" r="125"/></svg><img src="img/intern.png" alt="Cameron" style="left:125px; top:0"><img src="img/advisor.png" alt="Ed" style="left:18px; top:190px"><img src="img/cto.webp" alt="Tahmid" style="left:232px; top:190px"></div>
       <img class="sh-photo avatar shane-av" src="img/shane.webp" alt="Shane Hanson">
       <div class="sh-info">
-        <div class="vlogo-wrap"><img class="vlogo" src="img/viserly.webp" alt="Viserly"></div>
+        <div class="vlogo-wrap"><img class="vlogo logo-l" src="img/viserly-light.png" alt="Viserly"><img class="vlogo logo-d" src="img/viserly-dark.png" alt=""></div>
         <div class="nm">Shane Hanson</div>
         <div class="rl">Founder of Viserly · President &amp; CEO of Freedom Fiduciaries</div>
         <div class="facts">
@@ -964,7 +966,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       </div>
       <div class="plus" aria-hidden="true">+</div>
       <div class="combo" id="combo-ps"><div class="t clogo"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt=""></div><div class="s">Runs the plan: data, documents, deadlines, one record</div></div>
-      <div class="combo" id="combo-vs"><div class="t clogo"><span class="vchip"><img src="img/viserly.webp" alt="Viserly"></span></div><div class="s">Reaches the people in it: live payroll data and the right message</div></div>
+      <div class="combo" id="combo-vs"><div class="t clogo"><span class="vchip"><img class="logo-l" src="img/viserly-light.png" alt="Viserly"><img class="logo-d" src="img/viserly-dark.png" alt=""></span></div><div class="s">Reaches the people in it: live payroll data and the right message</div></div>
       <div class="date-chip"><span>April 2026 · Viserly joins PlanSync</span></div>
     </div>
 
