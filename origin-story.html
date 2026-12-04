@@ -287,6 +287,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .t-four #b4 .fill { height: 340px; background: var(--ok); transition-delay: .9s; }
 .t-four .bargroup { transform: translateX(200px); }
 .t-four .baseline { width: 845px; }
+.t-trade .baseline, .t-both .baseline { width: 435px; }  /* only under the two bars */
 .baseline { transition: width .8s ease; }
 #bars.t-four .field, #bars.t-four svg.feed { opacity: 0; }
 .certs { position: absolute; left: 12px; right: 12px; top: 18px; display: flex; flex-direction: column; gap: 8px; opacity: 0; transition: opacity .5s ease 1.8s; }
@@ -298,9 +299,9 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .t-half #b3, .t-three #b3 { opacity: 1; }
 #b3 .ghost { position: absolute; left: 0; right: 0; bottom: 0; height: 340px; border: 2px dashed var(--ink-3); border-bottom: 0; border-radius: 12px 12px 0 0; box-sizing: border-box; display: grid; place-items: center; font-family: var(--display); font-size: 64px; color: var(--ink-3); transition: opacity .5s; }
 .t-three #b3 .ghost { opacity: 0; transition-delay: 1.6s; }
-.trade-note { position: absolute; left: 300px; top: 300px; width: 400px; text-align: center; font-size: 16px; font-weight: 600; color: var(--warn); opacity: 0; transition: opacity .5s; }
+.trade-note { position: absolute; left: 197px; top: 300px; width: 400px; text-align: center; font-size: 16px; font-weight: 600; color: var(--warn); opacity: 0; transition: opacity .5s; }
 .t-trade .trade-note { opacity: 1; }
-.both-note { position: absolute; left: 300px; top: 300px; width: 400px; text-align: center; font-size: 16px; font-weight: 600; color: var(--ok); opacity: 0; transition: opacity .5s .8s; }
+.both-note { position: absolute; left: 197px; top: 300px; width: 400px; text-align: center; font-size: 16px; font-weight: 600; color: var(--ok); opacity: 0; transition: opacity .5s .8s; }
 .t-both .both-note { opacity: 1; }
 
 .field { position: absolute; left: 980px; top: 430px; width: 500px; opacity: 0; transition: opacity .6s; }
@@ -502,7 +503,7 @@ img.shane-av { object-position: 50% 22%; }
       <div class="cap" data-step="9"><h1>That became PlanSync.</h1><p>Every source feeds one live record for each plan. AI reads the documents and keeps it current.</p></div>
       <div class="cap" data-step="10"><h1>Shared across the whole firm.</h1><p>Advisors, service, compliance and investment teams all work from the same live record, not their own copies. Add an office or a new book of plans and they're on it from day one.</p></div>
       <div class="cap" data-step="11"><h1>Then put it to work: reports and AI.</h1><p>Reports build straight from the record, and the same data connects to the AI tools your team already uses: ChatGPT, Claude, Microsoft Copilot, or Ask PlanSync.</p></div>
-      <div class="cap" data-step="3"><h1>So every practice faced a tradeoff.</h1><p>Custom, high-quality service on every plan, or more plans per advisor. Raise one and the other drops.</p></div>
+      <div class="cap" data-step="3"><h1>This meant we faced a tradeoff.</h1><p>One that advisors know all too well: custom, high-quality service on every plan, or more plans per advisor. Raise one and the other drops.</p></div>
       <div class="cap" data-step="12"><h1>PlanSync breaks the tradeoff.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
       <div class="cap" data-step="13"><h1>But the plan was only half the opportunity.</h1><p>Participant data showed up weeks or months after a new job, a raise or a retirement. By the time the report arrived, the moment to help had passed.</p></div>
       <div class="cap" data-step="14"><h1>Then I met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA. It connects to payroll and sees participant changes as they happen.</p></div>
