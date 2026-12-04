@@ -625,6 +625,12 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 #section .t-s.pop { animation: subpop .6s ease; }
 @keyframes subpop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
+/* Joke note pinned beside Tahmid's photo. */
+.kid { position: absolute; left: 900px; top: 340px; width: 330px; padding: 16px 20px; background: #FFF3C4; color: #4A3B00; border-radius: 4px; box-shadow: 0 10px 24px rgba(0,0,0,.12); rotate: 3deg; opacity: 0; transform: translateY(10px) scale(.95); transition: opacity .4s ease, transform .5s cubic-bezier(.3,1.5,.5,1); }
+.kid.on { opacity: 1; transform: none; transition-delay: 1.4s; }
+.kid b { display: block; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.25; }
+.kid span { display: block; margin-top: 6px; font-size: 14px; font-style: italic; opacity: .75; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -847,6 +853,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       </div>
       <div class="thought t1">All of this data lives in PDFs. What if AI did the reading and the typing for us?</div>
       <div class="thought t2">But that's a really hard problem. We need someone with serious AI expertise.</div>
+      <div class="kid" id="kid"><b>Because every startup needs a kid wonder.</b><span>(He hates it when we call him this.)</span></div>
       <div class="ask" id="ask">
         <span class="lead">What if AI could</span>
         <span class="chip" style="transition-delay:.5s">understand unstructured PDFs</span>
@@ -1311,6 +1318,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     ['p-ed', 'p-cam', 'p-tah'].forEach(id => $(id).classList.toggle('founder', step >= TEAM));
     $('p-shane').classList.toggle('founder', step >= TEAM);
     $('ask').classList.toggle('on', step === 8);
+    $('kid').classList.toggle('on', step === 8);
     $('people').classList.toggle('think', !!s.think);
     $('people').classList.toggle('duo', !!s.duo);
     $('people').classList.toggle('trio', !!s.trio);
