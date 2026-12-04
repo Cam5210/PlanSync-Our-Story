@@ -608,7 +608,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .ef:first-child p { color: var(--teal-ink); opacity: .92; }
 
 /* What each green bar means, shown once the tradeoff is broken. */
-.t-both .btags { opacity: 1; transition-delay: 4.6s; }
+.t-both .btags { opacity: 1; transition-delay: 2.4s; }
 #b3 .ptags { opacity: 0; }
 .t-three #b3 .ptags { opacity: 1; transition-delay: 2.4s; }
 .btags span { font-size: 12.5px; line-height: 1.25; padding: 7px 6px; }
@@ -731,13 +731,14 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .mfoot { position: absolute; left: 90px; top: 730px; font-size: 16px; font-weight: 600; color: var(--teal); }
 
 /* Breaking the tradeoff: replay the seesaw once, then both bars rise and stay green. */
-#bars.t-both #b1 .fill { animation: break-a 5.6s ease-in-out forwards; }
-#bars.t-both #b2 .fill { animation: break-b 5.6s ease-in-out forwards; }
-@keyframes break-a { 0% { height: 340px; background: var(--ok); } 25% { height: 80px; background: var(--warn); } 50% { height: 340px; background: var(--ok); } 65% { height: 300px; background: var(--ok); } 100% { height: 340px; background: var(--ok); } }
-@keyframes break-b { 0% { height: 80px; background: var(--warn); } 25% { height: 340px; background: var(--ok); } 50% { height: 80px; background: var(--warn); } 65% { height: 80px; background: var(--warn); } 100% { height: 340px; background: var(--ok); } }
-#bars.t-both .trade-note { animation: note-out 3.6s forwards; }
-@keyframes note-out { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
-#bars.t-both .both-note { transition-delay: 4.2s; }
+#bars.t-both #b1 .fill { animation: break-a 2.4s ease-in-out forwards; }
+#bars.t-both #b2 .fill { animation: break-b 2.4s ease-in-out forwards; }
+/* One last seesaw swing, then both bars rise and stay up. */
+@keyframes break-a { 0% { height: 340px; background: var(--ok); } 40% { height: 80px; background: var(--warn); } 100% { height: 340px; background: var(--ok); } }
+@keyframes break-b { 0% { height: 80px; background: var(--warn); } 40%, 100% { height: 340px; background: var(--ok); } }
+#bars.t-both .trade-note { animation: note-out 1.2s forwards; }
+@keyframes note-out { 0%, 50% { opacity: 1; } 100% { opacity: 0; } }
+#bars.t-both .both-note { transition-delay: 1.8s; }
 /* ---------- Shipped + roadmap ---------- */
 .boot { margin-left: 18px; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); vertical-align: 8px; }
 .sh-stat { position: absolute; left: 90px; top: 280px; font-size: 18px; color: var(--ink-2); }
