@@ -431,29 +431,40 @@ img.shane-av { object-position: 50% 22%; }
 .date-chip span { display: inline-block; font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 999px; background: var(--teal); color: var(--teal-ink); }
 .s-combine .date-chip { opacity: 1; }
 
-/* ---------- What Viserly does ---------- */
-.vstep {
-  position: absolute; top: 310px; width: 320px; height: 410px; box-sizing: border-box; padding: 22px 22px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
-  display: flex; flex-direction: column; gap: 10px;
-  opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s ease;
-}
-#viserly.on .vstep { opacity: 1; transform: none; transition-delay: var(--d); }
-.vstep.win-step { background: var(--teal); border-color: var(--teal); color: var(--teal-ink); }
-.vn { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
-.win-step .vn { color: var(--teal-ink); opacity: .8; }
-.vt { font-family: var(--display); font-weight: 500; font-size: 27px; line-height: 1.15; }
-.vb { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
-.win-step .vb { color: var(--teal-ink); opacity: .92; }
-.vx { margin-top: auto; display: flex; flex-wrap: wrap; gap: 7px; }
-.vx span { font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
-.win-step .vx span { background: rgba(255,255,255,.18); color: var(--teal-ink); }
-.vmail { margin-top: auto; font-size: 13.5px; line-height: 1.45; padding: 12px 14px; border-radius: 10px; background: var(--sand); color: var(--ink); }
-.varrow { position: absolute; top: 490px; width: 30px; text-align: center; font-size: 26px; color: var(--teal); opacity: 0; transition: opacity .4s ease .9s; }
-#viserly.on .varrow { opacity: 1; }
-.vfoot { position: absolute; left: 90px; top: 748px; display: flex; gap: 10px; opacity: 0; transition: opacity .5s ease 1.3s; }
-#viserly.on .vfoot { opacity: 1; }
-.vfoot span { font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
+/* ---------- What Viserly does: the machine and the data working together ---------- */
+#viserly .vpay, #viserly .veng, #viserly .vmail2, #viserly .vwin { position: absolute; box-sizing: border-box; border-radius: 14px; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .6s ease; }
+#viserly.on .vpay { opacity: 1; transform: none; transition-delay: .2s; }
+#viserly.on .veng { opacity: 1; transform: none; transition-delay: 1.3s; }
+#viserly.on .vmail2 { opacity: 1; transform: none; transition-delay: 3.3s; }
+#viserly.on .vwin { opacity: 1; transform: none; transition-delay: 4.6s; }
+.vh { font-weight: 600; font-size: 17px; }
+.vh span { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+.vpay { left: 90px; top: 330px; width: 360px; height: 360px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.vrow { position: absolute; left: 14px; right: 14px; height: 46px; box-sizing: border-box; padding: 0 12px; border-radius: 9px; display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; background: var(--bg); transition: background .4s ease, box-shadow .4s ease; }
+.vrow b { font-weight: 600; } .vrow span { font-size: 13px; color: var(--ink-3); }
+#viserly.on .vrow.hit { background: var(--teal-soft); box-shadow: inset 0 0 0 1.5px var(--teal-line); transition-delay: var(--d); }
+#viserly.on .vrow.hit span { color: var(--teal); font-weight: 600; }
+.veng { left: 580px; top: 360px; width: 420px; height: 300px; padding: 20px 22px; background: var(--teal); color: var(--teal-ink); box-shadow: var(--glow); display: flex; flex-direction: column; gap: 12px; }
+.veng .vh { font-family: var(--display); font-weight: 500; font-size: 30px; }
+.veng .vh span { color: var(--teal-ink); opacity: .75; margin: 2px 0 0; }
+.vst { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.35; opacity: .35; transition: opacity .4s ease; }
+.vst b { display: block; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.vst i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.2); }
+#viserly.on .vst { opacity: 1; transition-delay: var(--d); }
+.vmail2 { left: 1130px; top: 330px; width: 380px; height: 195px; padding: 16px 18px; background: var(--sand); }
+.vmail2 .vh { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.vmail2 p { margin: 8px 0 12px; font-size: 15px; line-height: 1.45; }
+.vtags { display: flex; gap: 6px; flex-wrap: wrap; }
+.vtags span { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--surface); color: var(--ink-2); }
+.vtags span.ok { color: var(--ok); }
+.vwin { left: 1130px; top: 565px; width: 380px; padding: 18px 20px; background: var(--ok); color: #fff; }
+.vwin b { display: block; font-family: var(--display); font-weight: 500; font-size: 25px; line-height: 1.15; }
+.vwin span { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; opacity: .92; }
+svg.vw { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
+svg.vw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 9; opacity: 0; transition: opacity .4s ease; }
+#viserly.on svg.vw path { opacity: 1; transition-delay: var(--d); animation: vflow 1.1s linear infinite; }
+@keyframes vflow { to { stroke-dashoffset: -30; } }
+@media (prefers-reduced-motion: reduce) { #viserly.on svg.vw path { animation: none; } }
 
 /* ---------- Sales & distribution row ---------- */
 .four .person { top: 290px; }
@@ -1162,34 +1173,34 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     <!-- What Viserly does -->
     <div class="layer" id="viserly">
-      <div class="vstep" style="left:90px; --d:.2s">
-        <div class="vn">1 · Connect</div>
-        <div class="vt">Payroll data, synced daily</div>
-        <div class="vb">Connect payroll or upload a census. The employer approves once, and participant data stays current.</div>
-        <div class="vx"><span>Payroll</span><span>Census</span><span>Daily sync</span></div>
+      <!-- The machine and the data working together: payroll rows feed the engine, the engine reaches Maria, Maria converts. -->
+      <svg class="vw" viewBox="0 0 1600 900" aria-hidden="true">
+        <path style="--d:1.0s" d="M 450 419 C 515 419, 515 450, 580 450"/>
+        <path style="--d:1.15s" d="M 450 531 C 515 531, 515 510, 580 510"/>
+        <path style="--d:1.3s" d="M 450 643 C 515 643, 515 570, 580 570"/>
+        <path style="--d:3.0s" d="M 1000 450 C 1065 450, 1065 425, 1130 425"/>
+        <path style="--d:4.3s" d="M 1320 525 L 1320 565"/>
+      </svg>
+      <div class="vpay">
+        <div class="vh"><span>1 · Connect</span>Payroll, synced daily</div>
+        <div class="vrow hit" style="top:66px; --d:.9s"><b>Maria L.</b><span>Left the company · today</span></div>
+        <div class="vrow" style="top:122px"><b>James C.</b><span>No change</span></div>
+        <div class="vrow hit" style="top:178px; --d:1.05s"><b>Priya R.</b><span>Turned 59½</span></div>
+        <div class="vrow" style="top:234px"><b>Dan O.</b><span>No change</span></div>
+        <div class="vrow hit" style="top:290px; --d:1.2s"><b>Alex K.</b><span>Catch-up at 50</span></div>
       </div>
-      <div class="varrow" style="left:410px">→</div>
-      <div class="vstep" style="left:440px; --d:.45s">
-        <div class="vn">2 · Detect</div>
-        <div class="vt">Life events, spotted as they happen</div>
-        <div class="vb">Viserly flags each participant when something changes, and the advisor confirms before anything goes out.</div>
-        <div class="vx"><span>Left the company</span><span>Turned 59½</span><span>RMD age</span><span>New hire</span><span>Catch-up at 50</span></div>
+      <div class="veng">
+        <div class="vh">Viserly <span>AI + live participant data</span></div>
+        <div class="vst" style="--d:1.7s"><i>✓</i><div><b>2 · Detect</b>Spots life events the day they happen</div></div>
+        <div class="vst" style="--d:2.2s"><i>✓</i><div><b>3 · Reach</b>Drafts education in the advisor's voice</div></div>
+        <div class="vst" style="--d:2.7s"><i>✓</i><div><b>4 · Convert</b>Builds plan vs. IRA, collects the e-signature</div></div>
       </div>
-      <div class="varrow" style="left:760px">→</div>
-      <div class="vstep" style="left:790px; --d:.7s">
-        <div class="vn">3 · Reach</div>
-        <div class="vt">The right message to every saver</div>
-        <div class="vb">Personalized education for each participant, small balances too. AI drafts it in the advisor's voice, sent from their own Outlook or Gmail.</div>
-        <div class="vmail"><b>Hi Maria,</b> congrats on the new role. Here's what to do with your 401(k) before you go…</div>
+      <div class="vmail2">
+        <div class="vh">From the advisor's own Outlook</div>
+        <p><b>Hi Maria,</b> congrats on the new role. Here's what to do with your 401(k) before you go…</p>
+        <div class="vtags"><span class="ok">Advisor approved ✓</span><span>Opened</span><span>Replied</span></div>
       </div>
-      <div class="varrow" style="left:1110px">→</div>
-      <div class="vstep win-step" style="left:1140px; --d:.95s">
-        <div class="vn">4 · Convert</div>
-        <div class="vt">The advisor takes the call</div>
-        <div class="vb">When a saver is ready, Viserly builds the plan-vs-IRA comparison and collects the e-signature, so they stay with the advisor who knows their plan.</div>
-        <div class="vx"><span>Plan vs. IRA</span><span>E-signed ✓</span></div>
-      </div>
-      <div class="vfoot"><span>Review-first: nothing sends without the advisor's OK</span><span>Opens and replies tracked</span></div>
+      <div class="vwin"><b>Maria's rollover stays with the advisor</b><span>Plan vs. IRA · E-signed ✓</span></div>
     </div>
 
     <!-- Modular: pick the pieces -->
