@@ -237,7 +237,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 /* Workarounds the CRM no longer needs, struck through above the integrations. */
 .wk { opacity: 0; transform: translateX(-14px); transition: opacity .45s ease, transform .5s ease; padding: 0 2px 2px; }
 .o-crm #crm-panel .wk { opacity: 1; transform: none; transition-delay: var(--d); }
-.wk b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.wk b { align-self: center; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .wk-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .wk-row span { font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--line); color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--warn); }
 .ig-row span { display: flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 8px; background: var(--surface); font-size: 14px; font-weight: 600; }
@@ -1065,7 +1065,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <div class="tool-ps" style="--d:1.2s">Plus <b>Ask PlanSync</b>, built into the app</div>
       </div>
       <div class="panel" id="crm-panel">
-        <div class="wk" style="--d:.2s"><b>Not needed anymore</b><div class="wk-row"><span>Custom plan objects</span><span>Compliance fields in the CRM</span><span>Side spreadsheets</span></div></div>
+        <div class="wk" style="--d:.2s"><div class="wk-row"><b>No more</b><span>Custom plan objects</span><span>Compliance fields in the CRM</span><span>Side spreadsheets</span></div></div>
         <div class="ig" style="--d:0.40s"><div class="bh">CRMs</div><div class="ig-row"><span><img src="img/logos/salesforce.svg" alt="">Salesforce</span><span><img src="img/logos/wealthbox.svg" alt="">Wealthbox</span><span><img src="img/logos/hubspot.svg" alt="">HubSpot</span><span><img src="img/logos/dynamics365.svg" alt="">Dynamics 365</span></div></div>
         <div class="ig" style="--d:0.65s"><div class="bh">Email & meetings</div><div class="ig-row"><span><img src="img/logos/outlook.svg" alt="">Outlook</span><span><img src="img/logos/gmail.svg" alt="">Gmail</span><span><img src="img/logos/teams.svg" alt="">Teams</span><span><img src="img/logos/zoom.svg" alt="">Zoom</span></div></div>
         <div class="ig" style="--d:0.90s"><div class="bh">Documents & e-sign</div><div class="ig-row"><span><img src="img/logos/box.svg" alt="">Box</span><span><img src="img/logos/sharepoint.svg" alt="">SharePoint</span><span><img src="img/logos/googledrive.svg" alt="">Google Drive</span><span><img src="img/logos/egnyte.png" alt="">Egnyte</span><span><img src="img/logos/docusign.svg" alt="">DocuSign</span><span><img src="img/logos/zapier.svg" alt="">Zapier</span></div></div>
