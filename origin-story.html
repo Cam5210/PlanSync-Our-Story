@@ -682,7 +682,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 :root[data-theme="dark"] .bt.found .bt-h { color: var(--teal-line); opacity: 1; }
 :root[data-theme="dark"] .found .bt-i::before { background: var(--teal); color: #fff; }
 
-#section .t-s.pop { animation: subpop .6s ease; }
+#section .t-s.pop, #section .sec-h.pop { animation: subpop .6s ease; }
 @keyframes subpop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* Joke note pinned beside Tahmid's photo. */
@@ -1440,9 +1440,10 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     on('p-tah', step >= 7);
     on('p-shane', step >= TEAM);
     if (s.sh) {
-      $('section').querySelector('.sec-h').textContent = s.sh;
-      const sub = $('section').querySelector('.t-s');
-      if (sub.textContent !== s.sp) { sub.textContent = s.sp; sub.classList.remove('pop'); void sub.offsetWidth; sub.classList.add('pop'); }
+      // Back-to-back section slides keep the layer on, so fade in whatever text changed.
+      const pop = (el, txt) => { if (el.textContent !== txt) { el.textContent = txt; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } };
+      pop($('section').querySelector('.sec-h'), s.sh);
+      pop($('section').querySelector('.t-s'), s.sp);
     }
     $('people').classList.toggle('four', step >= TEAM);
     $('bd').classList.toggle('on', step >= TEAM);
