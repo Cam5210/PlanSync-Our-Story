@@ -192,10 +192,10 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 
 /* ---------- Hub outputs: firm-wide team, reports + AI ---------- */
 .owires path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset .8s ease; }
-.o-team #team-wires path, .o-query #query-wires path, .o-nocrm #nocrm-wires path, .o-ai #ai-wires path, .o-crm #crm-wires path, .o-tools #tools-wires path { stroke-dashoffset: 0; transition-delay: var(--d); }
+.o-team #team-wires path, .o-query #query-wires path, .o-ai #ai-wires path, .o-crm #crm-wires path, .o-tools #tools-wires path { stroke-dashoffset: 0; transition-delay: var(--d); }
 .panel { position: absolute; left: 1070px; top: 290px; width: 450px; display: flex; flex-direction: column; gap: 14px; pointer-events: none; }
 .org, .blk { opacity: 0; transform: translateX(-14px); transition: opacity .45s ease, transform .5s ease; }
-.o-team #team-panel .org, .o-query #query-panel .blk, .o-nocrm #nocrm-panel .blk, .o-ai #ai-panel .blk, .o-crm #crm-panel .ig, .o-tools #tools-panel > div { opacity: 1; transform: none; transition-delay: var(--d); }
+.o-team #team-panel .org, .o-query #query-panel .blk, .o-ai #ai-panel .blk, .o-crm #crm-panel .ig, .o-tools #tools-panel > div { opacity: 1; transform: none; transition-delay: var(--d); }
 .org { height: 82px; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 18px; background: var(--sand); border-radius: 12px; }
 .org.new { background: transparent; border: 2px dashed var(--teal-line); }
 .org .av { flex: none; position: relative; width: 84px; height: 60px; }
@@ -214,7 +214,6 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .qbox svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; }
 #query-panel .rep span { color: var(--ink-2); font-weight: 500; }
 .rep b.x { text-decoration: line-through; text-decoration-color: var(--warn); color: var(--ink-2); }
-#nocrm-panel .rep span { color: var(--ink-3); font-weight: 600; }
 .qfoot { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--teal); }
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tools span { text-align: center; padding: 11px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; font-size: 15px; }
@@ -235,6 +234,12 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 /* Integrations panel: logos grouped by kind. */
 .ig { opacity: 0; transform: translateX(-14px); transition: opacity .45s ease, transform .5s ease; background: var(--sand); border-radius: 12px; padding: 14px 16px; }
 .ig-row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Workarounds the CRM no longer needs, struck through above the integrations. */
+.wk { opacity: 0; transform: translateX(-14px); transition: opacity .45s ease, transform .5s ease; padding: 0 2px 2px; }
+.o-crm #crm-panel .wk { opacity: 1; transform: none; transition-delay: var(--d); }
+.wk b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.wk-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.wk-row span { font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--line); color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--warn); }
 .ig-row span { display: flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 8px; background: var(--surface); font-size: 14px; font-weight: 600; }
 .ig-row img { width: 22px; height: 22px; object-fit: contain; }
 
@@ -540,8 +545,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .hub-logo { position: absolute; left: 1150px; top: 482px; width: 300px; opacity: 0; transition: opacity .5s ease; }
 .hub-logo .logo-l { display: var(--logo-light); width: 100%; } .hub-logo .logo-d { display: var(--logo-dark); width: 100%; }
 .hubw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-dasharray: 200; stroke-dashoffset: 200; transition: stroke-dashoffset .7s ease; }
-.m-joined:not(.o-team):not(.o-query):not(.o-nocrm):not(.o-ai):not(.o-crm):not(.o-tools) .hub-logo { opacity: 1; transition-delay: 1.6s; }
-.m-joined:not(.o-team):not(.o-query):not(.o-nocrm):not(.o-ai):not(.o-crm):not(.o-tools) .hubw path { stroke-dashoffset: 0; transition-delay: 1.2s; }
+.m-joined:not(.o-team):not(.o-query):not(.o-ai):not(.o-crm):not(.o-tools) .hub-logo { opacity: 1; transition-delay: 1.6s; }
+.m-joined:not(.o-team):not(.o-query):not(.o-ai):not(.o-crm):not(.o-tools) .hubw path { stroke-dashoffset: 0; transition-delay: 1.2s; }
 
 /* "There had to be a better way": Cameron watching Ed key data in. */
 .ed-work { position: absolute; left: 90px; top: 640px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 700px; opacity: 0; transition: opacity .5s ease .4s; }
@@ -804,27 +809,26 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="13"><h1>Everyone works from the same data.</h1><p>Advisors, service, compliance and investment teams all work from the same live record, not their own copies. Add an office or a new book of plans and they're on it from day one.</p></div>
       <div class="cap" data-step="14"><h1>All of your planning data became instantly queryable.</h1><p>Ask one question across every plan you serve, like which plans have a low match and no auto-enroll, and get the answer in seconds instead of digging through files.</p></div>
       <div class="cap" data-step="15"><h1>Reports become ready in minutes.</h1><p>Reports build straight from the record for every plan, with no copying and pasting between systems.</p></div>
-      <div class="cap" data-step="16"><h1>No more converting your wealth CRM into a retirement CRM.</h1><p>Wealth CRMs are built for households, not plans. Your plans get a system built for them.</p></div>
-      <div class="cap" data-step="17"><h1>Your CRM and other apps stay in sync.</h1><p>Because the data is structured, it flows to your CRM and other platforms through APIs and integrations, keeping compliance clean and data moving across the organization.</p></div>
-      <div class="cap" data-step="18"><h1>Your AI tools know every plan.</h1><p>Ask questions across every plan in ChatGPT, Claude or Microsoft Copilot, or build presentations in Gamma, all from the same live record.</p></div>
+      <div class="cap" data-step="16"><h1>Your CRM stays a wealth CRM, and stays in sync.</h1><p>No custom plan objects or side spreadsheets. Plans live in PlanSync, and the right data flows to your CRM and other apps.</p></div>
+      <div class="cap" data-step="17"><h1>Your AI tools know every plan.</h1><p>Ask questions across every plan in ChatGPT, Claude or Microsoft Copilot, or build presentations in Gamma, all from the same live record.</p></div>
       <div class="cap" data-step="3"><h1>This meant we faced a tradeoff: high-quality service <span class="hl bad">OR</span> efficiency.</h1><p>One that advisors know all too well: custom, high-quality service on every plan, or more plans per advisor. Raise one and the other drops.</p></div>
-      <div class="cap" data-step="19"><h1>All of a sudden: high-quality service <span class="hl good">AND</span> efficiency.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
-      <div class="cap" data-step="23"><h1>Then larger firms started asking about security and compliance.</h1><p>They liked what they saw, but before bringing it into their firm, it had to meet their security and compliance standards.</p></div>
-      <div class="cap" data-step="24"><h1>So Boy Wonder made it very secure.</h1><p>Now that we had a real product, we knew that taking it to larger firms meant it had to be compliant and secure. So Tahmid led us through SOC 2 Type II and ISO 27001 certification, independently audited.</p></div>
-      <div class="cap" data-step="26"><h1>One bar was still empty: profitable.</h1><p>High quality, efficient and secure makes a great practice. A great business also has to grow. And the biggest growth was already sitting inside the plans advisors serve.</p></div>
-      <div class="cap" data-step="27"><h1>The participants are worth 5–7x the plan itself.</h1><p>Rollovers, IRAs and planning relationships inside a plan are worth far more than the plan fee. Capturing them is the hard part: participant data shows up weeks after a new job, a raise or a retirement, and the recordkeeper gets there first.</p></div>
-      <div class="cap" data-step="29"><h1>Then we met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA, Freedom Fiduciaries, which he scaled to $800M AUM in just 3 years. Viserly was a big part of that: it connects to payroll and sees participant changes as they happen.</p></div>
-      <div class="cap" data-step="30"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
-      <div class="cap" data-step="31"><h1>The effect.</h1><p>More captured rollover assets and better personalized education at scale, with every conversation fully archivable.</p></div>
-      <div class="cap" data-step="32"><h1>What if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
-      <div class="cap" data-step="34"><h1>High quality. Efficient. Secure. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
-      <div class="cap" data-step="42"><h1>That's why we made PlanSync modular.</h1><p>Pick and choose the pieces that make sense for your firm, starting with PlanSync 360, the system of record for your plans. Everything else plugs into it.</p></div>
-      <div class="cap" data-step="43"><h1>Add more when or if it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
-      <div class="cap" data-step="37"><h1>It allowed us to ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released since August.</p></div>
-      <div class="cap" data-step="38"><h1>It allowed us to work directly with our users.</h1><p>One advisor sent us two messages. At a typical vendor, here's where they would go.</p></div>
-      <div class="cap" data-step="39"><h1>It allowed us to work directly with our users.</h1><p>Here's what actually happened at PlanSync.</p></div>
-      <div class="cap" data-step="40"><h1>And it meant that we could never stop building.</h1><p>Each of these is scheduled: the RFP system on January 1, investment analytics on February 1 and benchmarking on March 1. Every one runs on the same record, so the more we add, the better it gets. And because we work alongside our users every day, we're always looking for their next idea.</p></div>
-      <div class="cap" data-step="45"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
+      <div class="cap" data-step="18"><h1>All of a sudden: high-quality service <span class="hl good">AND</span> efficiency.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
+      <div class="cap" data-step="22"><h1>Then larger firms started asking about security and compliance.</h1><p>They liked what they saw, but before bringing it into their firm, it had to meet their security and compliance standards.</p></div>
+      <div class="cap" data-step="23"><h1>So Boy Wonder made it very secure.</h1><p>Now that we had a real product, we knew that taking it to larger firms meant it had to be compliant and secure. So Tahmid led us through SOC 2 Type II and ISO 27001 certification, independently audited.</p></div>
+      <div class="cap" data-step="25"><h1>One bar was still empty: profitable.</h1><p>High quality, efficient and secure makes a great practice. A great business also has to grow. And the biggest growth was already sitting inside the plans advisors serve.</p></div>
+      <div class="cap" data-step="26"><h1>The participants are worth 5–7x the plan itself.</h1><p>Rollovers, IRAs and planning relationships inside a plan are worth far more than the plan fee. Capturing them is the hard part: participant data shows up weeks after a new job, a raise or a retirement, and the recordkeeper gets there first.</p></div>
+      <div class="cap" data-step="28"><h1>Then we met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA, Freedom Fiduciaries, which he scaled to $800M AUM in just 3 years. Viserly was a big part of that: it connects to payroll and sees participant changes as they happen.</p></div>
+      <div class="cap" data-step="29"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
+      <div class="cap" data-step="30"><h1>The effect.</h1><p>More captured rollover assets and better personalized education at scale, with every conversation fully archivable.</p></div>
+      <div class="cap" data-step="31"><h1>What if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
+      <div class="cap" data-step="33"><h1>High quality. Efficient. Secure. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
+      <div class="cap" data-step="41"><h1>That's why we made PlanSync modular.</h1><p>Pick and choose the pieces that make sense for your firm, starting with PlanSync 360, the system of record for your plans. Everything else plugs into it.</p></div>
+      <div class="cap" data-step="42"><h1>Add more when or if it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
+      <div class="cap" data-step="36"><h1>It allowed us to ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released since August.</p></div>
+      <div class="cap" data-step="37"><h1>It allowed us to work directly with our users.</h1><p>One advisor sent us two messages. At a typical vendor, here's where they would go.</p></div>
+      <div class="cap" data-step="38"><h1>It allowed us to work directly with our users.</h1><p>Here's what actually happened at PlanSync.</p></div>
+      <div class="cap" data-step="39"><h1>And it meant that we could never stop building.</h1><p>Each of these is scheduled: the RFP system on January 1, investment analytics on February 1 and benchmarking on March 1. Every one runs on the same record, so the more we add, the better it gets. And because we work alongside our users every day, we're always looking for their next idea.</p></div>
+      <div class="cap" data-step="44"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
     <!-- Title -->
@@ -992,7 +996,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <g id="hub-wire" class="hubw"><path d="M 980 510 C 1060 510, 1060 510, 1140 510"/></g>
         <g id="team-wires" class="owires"></g>
         <g id="query-wires" class="owires"></g>
-        <g id="nocrm-wires" class="owires"></g>
         <g id="ai-wires" class="owires"></g>
         <g id="crm-wires" class="owires"></g>
         <g id="tools-wires" class="owires"></g>
@@ -1062,6 +1065,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <div class="tool-ps" style="--d:1.2s">Plus <b>Ask PlanSync</b>, built into the app</div>
       </div>
       <div class="panel" id="crm-panel">
+        <div class="wk" style="--d:.2s"><b>Not needed anymore</b><div class="wk-row"><span>Custom plan objects</span><span>Compliance fields in the CRM</span><span>Side spreadsheets</span></div></div>
         <div class="ig" style="--d:0.40s"><div class="bh">CRMs</div><div class="ig-row"><span><img src="img/logos/salesforce.svg" alt="">Salesforce</span><span><img src="img/logos/wealthbox.svg" alt="">Wealthbox</span><span><img src="img/logos/hubspot.svg" alt="">HubSpot</span><span><img src="img/logos/dynamics365.svg" alt="">Dynamics 365</span></div></div>
         <div class="ig" style="--d:0.65s"><div class="bh">Email & meetings</div><div class="ig-row"><span><img src="img/logos/outlook.svg" alt="">Outlook</span><span><img src="img/logos/gmail.svg" alt="">Gmail</span><span><img src="img/logos/teams.svg" alt="">Teams</span><span><img src="img/logos/zoom.svg" alt="">Zoom</span></div></div>
         <div class="ig" style="--d:0.90s"><div class="bh">Documents & e-sign</div><div class="ig-row"><span><img src="img/logos/box.svg" alt="">Box</span><span><img src="img/logos/sharepoint.svg" alt="">SharePoint</span><span><img src="img/logos/googledrive.svg" alt="">Google Drive</span><span><img src="img/logos/egnyte.png" alt="">Egnyte</span><span><img src="img/logos/docusign.svg" alt="">DocuSign</span><span><img src="img/logos/zapier.svg" alt="">Zapier</span></div></div>
@@ -1074,15 +1078,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
           <div class="rep"><b>Northline Logistics</b><span>2% match · opt-in</span></div>
           <div class="rep"><b>Cedar Ridge Clinics</b><span>3.5% match · opt-in</span></div>
           <div class="qfoot">3 plans found across the whole book, in seconds</div>
-        </div>
-      </div>
-      <div class="panel" id="nocrm-panel">
-        <div class="blk" style="--d:.5s">
-          <div class="bh">The workarounds advisors used to build</div>
-          <div class="rep"><b class="x">Custom plan objects in the CRM</b><span>Not needed</span></div>
-          <div class="rep"><b class="x">Deadline and compliance fields</b><span>Not needed</span></div>
-          <div class="rep"><b class="x">Provider and fee spreadsheets</b><span>Not needed</span></div>
-          <div class="qfoot">PlanSync is built for plans. Your wealth CRM stays a wealth CRM.</div>
         </div>
       </div>
       <div class="panel" id="ai-panel">
@@ -1323,7 +1318,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     $(wires).replaceChildren();
     ys.forEach((y, i) => outWire(wires, 980, 510 + (i - (ys.length - 1) / 2) * 40, 1070, el.offsetTop + y, .3 + i * .15));
   };
-  const centerAll = () => { centerPanel('query-panel', 'query-wires', '.blk'); centerPanel('nocrm-panel', 'nocrm-wires', '.blk'); centerPanel('ai-panel', 'ai-wires', '.blk'); centerPanel('crm-panel', 'crm-wires', '.ig'); centerPanel('tools-panel', 'tools-wires', '.tool-t'); };
+  const centerAll = () => { centerPanel('query-panel', 'query-wires', '.blk'); centerPanel('ai-panel', 'ai-wires', '.blk'); centerPanel('crm-panel', 'crm-wires', '.ig'); centerPanel('tools-panel', 'tools-wires', '.tool-t'); };
   centerAll();
   if (document.fonts) document.fonts.ready.then(centerAll);
 
@@ -1359,7 +1354,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'data', data: 'joined', out: 'team' },
     { layer: 'data', data: 'joined', out: 'query' },
     { layer: 'data', data: 'joined', out: 'ai' },
-    { layer: 'data', data: 'joined', out: 'nocrm' },
     { layer: 'data', data: 'joined', out: 'crm' },
     { layer: 'data', data: 'joined', out: 'tools' },
     { layer: 'bars', data: 'joined', bars: 'both' },
@@ -1391,7 +1385,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'people', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'section', sh: 'We\'re genuinely excited to work with you.', sp: 'We built PlanSync to end the tradeoff between high-quality service and efficiency, and we\'d love to show you what that looks like for your firm.' },
   ];
-  const TEAM = 45;
+  const TEAM = 44;
   const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
   const layers = ['title', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
@@ -1433,7 +1427,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     MODES.forEach(m => data.classList.toggle('m-' + m, (s.data || 'scatter') === m));
     data.classList.toggle('o-team', s.out === 'team');
     data.classList.toggle('o-query', s.out === 'query');
-    data.classList.toggle('o-nocrm', s.out === 'nocrm');
     data.classList.toggle('o-ai', s.out === 'ai');
     data.classList.toggle('o-crm', s.out === 'crm');
     data.classList.toggle('o-tools', s.out === 'tools');
