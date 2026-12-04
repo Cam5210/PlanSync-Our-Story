@@ -161,7 +161,13 @@ body.phone #m { display: block; max-width: 560px; margin: 0 auto; padding: 64px 
 #m .flat, #m .flat * { position: static !important; left: auto !important; top: auto !important; right: auto !important; opacity: 1 !important; transform: none !important; }
 #m .flat > * { width: auto !important; height: auto !important; max-width: 100%; box-sizing: border-box; margin-top: 10px; }
 #m .flat svg.vw { display: none; }
-#m .flat .ask-arrow { display: none; }
+#m .flat .ask-arrow, #m .flat .ask-before { display: none; }
+#m .flat .ask, #m .flat .ask-path { display: block; }
+#m .flat .ask { margin-top: 18px; }
+#m .flat .ask-after { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 8px; }
+#m .flat .ask-done { width: auto !important; }
+#m .flat > .panel:has(.tool-t) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#m .flat .tool-t { margin: 0; } #m .flat .tool-ps { grid-column: 1 / -1; }
 #m .flat .ef { padding: 18px; gap: 8px; } #m .flat .ef b { font-size: 22px; } #m .flat .ef p { font-size: 15px; } #m .flat .ef svg { width: 32px; height: 32px; }
 #m .flat .firm p { font-size: 18px; }
 #m .flat .rm { padding: 18px; } #m .flat .rt { font-size: 22px; }
@@ -1720,7 +1726,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       if (st.layer === 'viserly') return flat('#viserly .vpay', '#viserly .veng', '#viserly .vmail2', '#viserly .vwin');
       if (st.layer === 'effect') return flat('#effect .ef');
       if (st.layer === 'roadmap') return flat('#roadmap .rm', '#roadmap .rm-more');
-      if (st.layer === 'direct') return flat('#direct .ask-q', '#direct .ask-after');
+      if (st.layer === 'direct') return flat('#direct .ask');
       if (st.layer === 'data' && st.data === 'bridge') {
         const g = mk('div'), ed = face('p-ed', 'first'); ed.querySelector('span').textContent = 'Uploads the files';
         const box = take('#data .upload-box'); box.classList.add('mup');
