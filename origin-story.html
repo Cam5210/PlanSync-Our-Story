@@ -465,10 +465,11 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
 .person { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1.15), filter .6s ease, left .9s cubic-bezier(.6,0,.2,1), top .9s cubic-bezier(.6,0,.2,1); }
 
 /* The PlanSync side of the Viserly combine: all three founders. */
-.team3 { position: absolute; left: 320px; top: 340px; display: flex; opacity: 0; transform: translateX(-30px); transition: opacity .6s ease .3s, transform .8s ease .3s; }
+.team3 { position: absolute; left: 320px; top: 262px; width: 360px; height: 330px; opacity: 0; transform: translateX(-30px); transition: opacity .6s ease .3s, transform .8s ease .3s; }
 .s-combine .team3 { opacity: 1; transform: none; }
-.team3 img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-left: -45px; box-shadow: 0 0 0 5px var(--bg), 0 0 0 8px var(--teal); }
-.team3 img:first-child { margin-left: 0; }
+.team3 img { position: absolute; width: 110px; height: 110px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--bg), 0 0 0 8px var(--teal); }
+.team3 svg { position: absolute; inset: 0; width: 360px; height: 330px; }
+.team3 circle { fill: none; stroke: var(--teal); stroke-width: 3; }
 
 /* ---------- Ingestion engine ---------- */
 .xdoc { position: absolute; left: 90px; top: 300px; width: 510px; height: 440px; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
@@ -860,7 +861,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     <!-- Shane -->
     <div class="layer" id="shane">
-      <div class="team3"><img src="img/intern.png" alt="Cameron"><img src="img/cto.webp" alt="Tahmid"><img src="img/advisor.png" alt="Ed"></div>
+      <div class="team3"><svg viewBox="0 0 360 330" aria-hidden="true"><circle cx="180" cy="178" r="125"/></svg><img src="img/intern.png" alt="Cameron" style="left:125px; top:0"><img src="img/advisor.png" alt="Ed" style="left:18px; top:190px"><img src="img/cto.webp" alt="Tahmid" style="left:232px; top:190px"></div>
       <img class="sh-photo avatar shane-av" src="img/shane.webp" alt="Shane Hanson">
       <div class="sh-info">
         <div class="nm">Shane Hanson</div>
