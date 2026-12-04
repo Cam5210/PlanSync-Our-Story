@@ -548,8 +548,8 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
       <div class="cap" data-step="7"><h1>We built pipelines for the data that was out there.</h1><p>Fund data from fi360 and Form 5500 filings. But there was no connection for recordkeeper and TPA data, or for what came in by email. It lived in PDFs like adoption agreements and in inbox threads.</p></div>
       <div class="cap" data-step="8"><h1>So I called my best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI. I asked: what if we use your AI background to build a data ingestion system that understands all that unstructured data and adds it correctly to our system of record?</p></div>
       <div class="cap" data-step="9"><h1>Industry, tech and AI expertise, together.</h1><p>Ed's 30+ years in the industry, my tech background and Tahmid's AI research, working as one team.</p></div>
-      <div class="cap" data-step="10"><h1>Then the link worked.</h1><p>Upload everything at once. AI reads it, pulls out the data and adds it to the record, so recordkeeper, TPA and email information flows in next to everything else.</p></div>
-      <div class="cap" data-step="11"><h1>Structured AI, not magic.</h1><p>Strict rules and checks on every document, so the AI doesn't guess. It runs in the background at scale, and the advisor approves every value. No AI expertise needed.</p></div>
+      <div class="cap" data-step="11"><h1>Then the link worked.</h1><p>Upload everything at once. AI reads it, pulls out the data and adds it to the record, so recordkeeper, TPA and email information flows in next to everything else.</p></div>
+      <div class="cap" data-step="10"><h1>Structured AI, not magic.</h1><p>Strict rules and checks on every document, so the AI doesn't guess. It runs in the background at scale, and the advisor approves every value. No AI expertise needed.</p></div>
       <div class="cap" data-step="12"><h1>That became PlanSync.</h1><p>Every source feeds one live record for each plan. AI reads the documents and keeps it current.</p></div>
       <div class="cap" data-step="13"><h1>Shared across the whole firm.</h1><p>Advisors, service, compliance and investment teams all work from the same live record, not their own copies. Add an office or a new book of plans and they're on it from day one.</p></div>
       <div class="cap" data-step="14"><h1>Then put it to work: reports and AI.</h1><p>Reports build straight from the record, and the same data connects to the AI tools your team already uses. Because the data is now structured, it can also sync back to the firm's larger wealth CRM.</p></div>
@@ -971,8 +971,8 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
     { layer: 'data', data: 'pipes' },
     { layer: 'people', data: 'pipes' },
     { layer: 'people', data: 'pipes', trio: true },
+    { layer: 'extract', data: 'pipes' },
     { layer: 'data', data: 'bridge' },
-    { layer: 'extract', data: 'bridge' },
     { layer: 'data', data: 'joined' },
     { layer: 'data', data: 'joined', out: 'team' },
     { layer: 'data', data: 'joined', out: 'ai' },
