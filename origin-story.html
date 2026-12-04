@@ -566,7 +566,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .rec-list li { display: flex; align-items: center; gap: 10px; }
 .rec-list li::before { content: "✓"; flex: none; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
 
-.sec-h { font-size: 88px; max-width: 1200px; text-wrap: balance; }
+.sec-h { font-size: 88px; max-width: 1200px; text-wrap: balance; white-space: pre-line; }
+.sec-h.two { font-size: 64px; max-width: 1440px; }  /* long section line, broken by hand into two */
 
 /* Larger firms talking to the three founders. */
 .us { position: absolute; left: 90px; top: 330px; width: 360px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
@@ -1378,7 +1379,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'direct', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'direct', data: 'joined', bars: 'three', shane: 'combine', after: true },
     { layer: 'roadmap', data: 'joined', bars: 'three', shane: 'combine' },
-    { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'You\'re probably thinking: this is all great, but we already have a process in place.', sp: '' },
+    { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'You\'re probably thinking: this is all great,\nbut we already have a process in place.', sp: '' },
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'start' },
     { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later' },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Meet the team.', sp: "The people you'll actually work with: the founders building it, and the team that helps you get started." },
@@ -1454,6 +1455,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       // Back-to-back section slides keep the layer on, so fade in whatever text changed.
       const pop = (el, txt) => { if (el.textContent !== txt) { el.textContent = txt; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } };
       pop($('section').querySelector('.sec-h'), s.sh);
+      $('section').querySelector('.sec-h').classList.toggle('two', s.sh.includes('\n'));
       pop($('section').querySelector('.t-s'), s.sp);
     }
     $('people').classList.toggle('four', step >= TEAM);
