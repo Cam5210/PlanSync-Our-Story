@@ -487,6 +487,13 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .theme-btn:hover { color: var(--ink); }
 .theme-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
+/* Hub step only: the record links out to the PlanSync logo. */
+.hub-logo { position: absolute; left: 1150px; top: 482px; width: 300px; opacity: 0; transition: opacity .5s ease; }
+.hub-logo .logo-l { display: var(--logo-light); width: 100%; } .hub-logo .logo-d { display: var(--logo-dark); width: 100%; }
+.hubw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-dasharray: 200; stroke-dashoffset: 200; transition: stroke-dashoffset .7s ease; }
+.m-joined:not(.o-team):not(.o-ai):not(.o-tools) .hub-logo { opacity: 1; transition-delay: 1.6s; }
+.m-joined:not(.o-team):not(.o-ai):not(.o-tools) .hubw path { stroke-dashoffset: 0; transition-delay: 1.2s; }
+
 /* ---------- Modular ---------- */
 .mod {
   position: absolute; width: 410px; height: 180px; box-sizing: border-box; padding: 20px 22px;
@@ -666,6 +673,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <g id="built" class="built"></g>
         <g id="joined" class="joined"></g>
         <g id="bridge" class="bridge"></g>
+        <g id="hub-wire" class="hubw"><path d="M 980 510 C 1060 510, 1060 510, 1140 510"/></g>
         <g id="team-wires" class="owires"></g>
         <g id="ai-wires" class="owires"></g>
         <g id="tools-wires" class="owires"></g>
@@ -712,6 +720,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <h2>One record for every plan</h2>
         <p>Plan design, health, documents, providers and investments. AI reads the documents and keeps it current.</p>
       </div>
+      <div class="hub-logo"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt=""></div>
       <div class="panel" id="team-panel">
         <div class="org" style="--d:.5s"><div class="av"></div><div><div class="t">Advisors</div><div class="s">Every plan in the firm, not just their own book</div></div></div>
         <div class="org" style="--d:.62s"><div class="av"></div><div><div class="t">Service team</div><div class="s">Tasks, deadlines and documents in one place</div></div></div>
