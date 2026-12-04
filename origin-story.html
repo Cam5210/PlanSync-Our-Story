@@ -278,7 +278,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .t-trade .bargroup, .t-both .bargroup { transform: translateX(380px); }
 .baseline { position: absolute; left: 180px; top: 760px; width: 640px; height: 2px; background: var(--line); }
 .bcol { position: absolute; top: 340px; width: 150px; height: 420px; }
-#b1 { left: 220px; } #b2 { left: 425px; } #b3 { left: 630px; }
+#b1 { left: 220px; } #b2 { left: 425px; } #b3 { left: 835px; }
 .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--teal); border-radius: 12px 12px 0 0; transition: height 1s cubic-bezier(.3,.9,.3,1), background .6s; }
 .bcol .lab { position: absolute; left: -30px; right: -30px; top: calc(100% + 16px); text-align: center; font-weight: 600; font-size: 19px; transition: opacity .5s; }
 .bcol .lab span { display: block; font-weight: 400; font-size: 14px; color: var(--ink-2); margin-top: 4px; }
@@ -290,8 +290,17 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .t-both #b1 .fill, .t-both #b2 .fill, .t-half #b1 .fill, .t-half #b2 .fill, .t-three .fill { height: 340px; background: var(--ok); }
 .t-three #b3 .fill { transition-delay: 1.6s; }
 #b3 { opacity: 0; transition: opacity .6s; }
-/* Fourth bar: Secure. The 'four' state also carries t-three, so the first three stay full. */
-#b4 { left: 835px; opacity: 0; transition: opacity .6s; }
+/* Third bar Secure (#b4, SOC 2 + ISO) arrives before Shane; fourth bar Profitable (#b3) after Viserly. */
+#bars.t-sec .bargroup { transform: translateX(300px); }
+.t-sec #b1 .fill, .t-sec #b2 .fill { height: 340px; background: var(--ok); }
+.t-sec #b4, .t-half #b4, .t-three #b4 { opacity: 1; }
+.t-sec #b4 .fill { height: 340px; background: var(--ok); transition-delay: .6s; }
+.t-half #b4 .fill, .t-three #b4 .fill { height: 340px; background: var(--ok); }
+.t-sec .certs, .t-half .certs, .t-three .certs { opacity: 1; }
+.t-half .baseline, .t-three .baseline { width: 845px; }
+.t-three .wins { opacity: 1; transform: none; }
+/* Old fourth bar note: The 'four' state also carries t-three, so the first three stay full. */
+#b4 { left: 630px; opacity: 0; transition: opacity .6s; }
 .t-four #b4 { opacity: 1; }
 .t-four #b4 .fill { height: 340px; background: var(--ok); transition-delay: .9s; }
 .t-four .bargroup { transform: translateX(200px); }
@@ -313,7 +322,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .both-note { position: absolute; left: 197px; top: 300px; width: 400px; text-align: center; font-size: 16px; font-weight: 600; color: var(--ok); opacity: 0; transition: opacity .5s .8s; }
 .t-both .both-note { opacity: 1; }
 
-.field { position: absolute; left: 980px; top: 430px; width: 500px; opacity: 0; transition: opacity .6s; }
+.field { position: absolute; left: 1030px; top: 430px; width: 470px; opacity: 0; transition: opacity .6s; }
 .t-half .field, .t-three .field { opacity: 1; }
 .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 16px 0; justify-items: center; }
 .pd { width: 16px; height: 16px; border-radius: 50%; background: var(--line); transition: background .4s ease, transform .4s ease; }
@@ -567,12 +576,12 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="15"><h1>And it works in the AI tools your team already uses.</h1><p>Ask questions across every plan in ChatGPT, Claude or Microsoft Copilot, or build presentations in Gamma, all from the same live record.</p></div>
       <div class="cap" data-step="3"><h1>This meant we faced a tradeoff.</h1><p>One that advisors know all too well: custom, high-quality service on every plan, or more plans per advisor. Raise one and the other drops.</p></div>
       <div class="cap" data-step="16"><h1>PlanSync breaks the tradeoff.</h1><p>The data work runs itself, so a practice can be high quality and efficient at the same time, and grow without cutting corners.</p></div>
-      <div class="cap" data-step="17"><h1>But the plan was only half the opportunity.</h1><p>Participant data showed up weeks or months after a new job, a raise or a retirement. By the time the report arrived, the moment to help had passed.</p></div>
-      <div class="cap" data-step="18"><h1>Then we met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA. It connects to payroll and sees participant changes as they happen.</p></div>
-      <div class="cap" data-step="19"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
-      <div class="cap" data-step="20"><h1>What if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
-      <div class="cap" data-step="21"><h1>Efficient. High quality. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
-      <div class="cap" data-step="22"><h1>Efficient. High quality. Profitable. Secure.</h1><p>All of this is plan and participant data, so it has to be protected. PlanSync is SOC 2 Type II and ISO 27001 certified, independently audited. The advisor, the sponsor and every participant come out ahead.</p></div>
+      <div class="cap" data-step="17"><h1>Then Tahmid made it secure.</h1><p>He led PlanSync through SOC 2 Type II and ISO 27001 certification, independently audited. That trust was a big reason Shane said yes.</p></div>
+      <div class="cap" data-step="18"><h1>But the plan was only half the opportunity.</h1><p>Participant data showed up weeks or months after a new job, a raise or a retirement. By the time the report arrived, the moment to help had passed.</p></div>
+      <div class="cap" data-step="19"><h1>Then we met Shane.</h1><p>Shane Hanson built Viserly inside his own RIA. It connects to payroll and sees participant changes as they happen.</p></div>
+      <div class="cap" data-step="20"><h1>What Viserly does.</h1><p>It turns payroll data into the right conversation with every saver, small balances included, and puts the advisor at the center of it.</p></div>
+      <div class="cap" data-step="21"><h1>What if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
+      <div class="cap" data-step="22"><h1>High quality. Efficient. Secure. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
       <div class="cap" data-step="25"><h1>Built to be modular.</h1><p>Nobody adopts a whole platform on day one. Start with the pieces that fit your firm, beginning with PlanSync 360.</p></div>
       <div class="cap" data-step="26"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
       <div class="cap" data-step="23"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
@@ -737,7 +746,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <div class="bcol" id="b4"><div class="fill"><div class="certs"><span>SOC 2 Type II</span><span>ISO 27001</span></div></div><div class="lab">Secure<span>Independently audited</span></div></div>
       </div>
       <div class="wins"><span>Everybody wins.</span></div>
-      <svg class="feed" viewBox="0 0 1600 900" aria-hidden="true"><path d="M 970 560 C 880 560, 860 440, 790 430"/></svg>
+      <svg class="feed" viewBox="0 0 1600 900" aria-hidden="true"><path d="M 1030 600 C 990 600, 990 430, 990 420"/></svg>
       <div class="field">
         <div class="flow"><span>Live participant data</span><i>→</i><span>Education at scale</span><i>+</i><span>Opportunities surfaced first</span></div>
         <div class="dots" id="dots"></div>
@@ -976,17 +985,17 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'data', data: 'joined', out: 'ai' },
     { layer: 'data', data: 'joined', out: 'tools' },
     { layer: 'bars', data: 'joined', bars: 'both' },
+    { layer: 'bars', data: 'joined', bars: 'sec' },
     { layer: 'bars', data: 'joined', bars: 'half' },
     { layer: 'shane', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'viserly', data: 'joined', bars: 'half', shane: 'intro' },
     { layer: 'shane', data: 'joined', bars: 'half', shane: 'combine' },
     { layer: 'bars', data: 'joined', bars: 'three', shane: 'combine' },
-    { layer: 'bars', data: 'joined', bars: 'four', shane: 'combine' },
-    { layer: 'shipped', data: 'joined', bars: 'four', shane: 'combine' },
-    { layer: 'roadmap', data: 'joined', bars: 'four', shane: 'combine' },
-    { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'start' },
-    { layer: 'modules', data: 'joined', bars: 'four', shane: 'combine', mods: 'later' },
-    { layer: 'people', data: 'joined', bars: 'four', shane: 'combine' },
+    { layer: 'shipped', data: 'joined', bars: 'three', shane: 'combine' },
+    { layer: 'roadmap', data: 'joined', bars: 'three', shane: 'combine' },
+    { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'start' },
+    { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later' },
+    { layer: 'people', data: 'joined', bars: 'three', shane: 'combine' },
   ];
   const TEAM = 27;
   const LAST = STEPS.length - 1;
@@ -1028,8 +1037,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     });
 
     ['trade', 'both', 'half'].forEach(b => $('bars').classList.toggle('t-' + b, s.bars === b));
-    $('bars').classList.toggle('t-three', s.bars === 'three' || s.bars === 'four');
-    $('bars').classList.toggle('t-four', s.bars === 'four');
+    $('bars').classList.toggle('t-three', s.bars === 'three');
+    $('bars').classList.toggle('t-sec', s.bars === 'sec');
     document.querySelectorAll('.mod.start').forEach(m => m.classList.toggle('lit', !!s.mods));
     document.querySelectorAll('.mod.later').forEach(m => m.classList.toggle('lit', s.mods === 'later'));
     $('shane').classList.toggle('s-combine', s.shane === 'combine');
