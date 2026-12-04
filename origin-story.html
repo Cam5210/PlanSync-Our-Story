@@ -580,7 +580,12 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
 /* What each green bar means, shown once the tradeoff is broken. */
 .t-both .btags { opacity: 1; transition-delay: 4.6s; }
+#b3 .ptags { opacity: 0; }
+.t-three #b3 .ptags { opacity: 1; transition-delay: 2.4s; }
 .btags span { font-size: 12.5px; line-height: 1.25; padding: 7px 6px; }
+
+.rm-more { position: absolute; left: 90px; top: 680px; width: 1410px; box-sizing: border-box; padding: 18px 24px; border-radius: 12px; background: var(--teal-soft); color: var(--teal); font-size: 19px; font-weight: 600; opacity: 0; transition: opacity .5s ease 1.2s; }
+#roadmap.on .rm-more { opacity: 1; }
 
 /* ---------- Modular ---------- */
 .mod {
@@ -690,7 +695,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="33"><h1>Add more when it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
       <div class="cap" data-step="29"><h1>Being bootstrapped turned out to be an advantage.</h1><p>A lot of people told us it would hold us back. It did the opposite.</p></div>
       <div class="cap" data-step="30"><h1>We ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released in the last six months.</p></div>
-      <div class="cap" data-step="31"><h1>And here's what's next.</h1><p>Three new pieces on the roadmap, landing over the next three months.</p></div>
+      <div class="cap" data-step="31"><h1>And here's what's next.</h1><p>Three new pieces landing over the next three months. Every one runs on the same record, so the more we add, the better it gets.</p></div>
       <div class="cap" data-step="34"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
@@ -906,7 +911,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <div class="both-note">With PlanSync, both stay up</div>
         <div class="bcol" id="b1"><div class="fill"><div class="certs btags"><span>Strong reporting</span><span>Plan-level data</span><span>Better client service</span></div></div><div class="lab">High quality<span>Custom service on every plan</span></div></div>
         <div class="bcol" id="b2"><div class="fill"><div class="certs btags"><span>Automated reporting</span><span>AI at scale</span><span>Less manual data entry</span><span>No more hunting for data</span></div></div><div class="lab">Efficient<span>More plans per advisor</span></div></div>
-        <div class="bcol" id="b3"><div class="ghost">?</div><div class="fill"></div><div class="lab">Profitable<span>Wealth relationships with participants</span></div></div>
+        <div class="bcol" id="b3"><div class="ghost">?</div><div class="fill"><div class="certs btags ptags"><span>Captured rollovers</span><span>Education at scale</span><span>Opportunities surfaced first</span><span>Wealth relationships</span></div></div><div class="lab">Profitable<span>Wealth relationships with participants</span></div></div>
         <div class="bcol" id="b4"><div class="fill"><div class="certs"><span>SOC 2 Type II</span><span>ISO 27001</span></div></div><div class="lab">Secure<span>Independently audited</span></div></div>
       </div>
       <div class="wins"><span>Everybody wins.</span></div>
@@ -997,6 +1002,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="rm" style="left:90px; --d:.2s"><div class="rd">January 1, 2027</div><div class="rt">RFP system</div><div class="rb">Run plan RFPs and provider communication from the plan record: requests out, responses compared side by side.</div></div>
       <div class="rm" style="left:570px; --d:.45s"><div class="rd">February 1, 2027</div><div class="rt">Investment analytics</div><div class="rb">Fund monitoring, scoring, watchlists and IPS alignment, with every investment decision documented.</div></div>
       <div class="rm" style="left:1050px; --d:.7s"><div class="rd">March 1, 2027</div><div class="rt">Benchmarking data</div><div class="rb">See how each plan compares to its peers, built from the data already in the record.</div></div>
+      <div class="rm-more">The more we add, the better it gets. Each new piece makes everything already in your record more useful.</div>
     </div>
 
     <!-- Ed's reaction -->
