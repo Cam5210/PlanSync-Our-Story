@@ -769,10 +769,10 @@ img.shane-av { object-position: 50% 22%; }
   // [icon, title, detail, where it lived, stale note, scattered x, scattered y, connected y, how it gets in]
   const SOURCES = [
     ['search', 'Form 5500 data', 'Plan size, providers, filing history', 'DOL website', 'A year behind', 90, 300, 280, 'pipe'],
-    ['db', 'Recordkeeper data', 'Holdings, plan details, disclosures', '7 portals, 7 logins', 'Pulled last quarter', 1130, 300, 372, 'upload'],
-    ['link', 'TPA data', 'Plan documents, testing, compliance', 'Email and PDFs', 'Waiting on reply', 90, 495, 464, 'upload'],
-    ['people', 'Participant data', 'Payroll, census, hires and exits', 'Payroll provider', 'Census from March', 1130, 495, 556, 'pipe'],
-    ['chart', 'Investment data', 'Fund data and scores from fi360', 'Separate analytics tool', 'Copied by hand', 90, 690, 648, 'pipe'],
+    ['db', 'Recordkeeper data', 'Holdings, plan details, disclosures', '7 portals, 7 logins', 'Pulled last quarter', 1130, 300, 556, 'upload'],
+    ['link', 'TPA data', 'Plan documents, testing, compliance', 'Email and PDFs', 'Waiting on reply', 90, 495, 648, 'upload'],
+    ['people', 'Participant data', 'Payroll, census, hires and exits', 'Payroll provider', 'Census from March', 1130, 495, 372, 'pipe'],
+    ['chart', 'Investment data', 'Fund data and scores from fi360', 'Separate analytics tool', 'Copied by hand', 90, 690, 464, 'pipe'],
     ['mail', 'Email', 'Sponsor, provider and TPA threads', 'Outlook and Gmail', 'Buried in inboxes', 1130, 690, 740, 'upload'],
   ];
   const cards = SOURCES.map(([ic, t, s, where, stale, , , , how], i) => {
@@ -829,7 +829,7 @@ img.shane-av { object-position: 50% 22%; }
     addPath($('bridge'), `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, d);
     $('bridge').lastChild.setAttribute('class', cls);
   };
-  const PIPE_END = { 0: 360, 3: 640, 4: 700 }, UP_END = { 1: 440, 2: 500, 5: 600 };
+  const PIPE_END = { 0: 350, 3: 420, 4: 490 }, UP_END = { 1: 470, 2: 540, 5: 610 };
   SOURCES.forEach((s, i) => {
     if (s[8] === 'pipe') bridgeCurve(470, s[7] + 41, 1130, PIPE_END[i], 'pipe', .5 + i * .08);
     else bridgeCurve(470, s[7] + 41, 600, UP_END[i], 'up', .5 + i * .08);
