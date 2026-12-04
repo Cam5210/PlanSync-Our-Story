@@ -677,7 +677,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .ask-before span { font-size: 16px; font-weight: 600; padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); }
 .ask-before span.slow { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
 .ask-before i { font-style: normal; color: var(--ink-3); }
-#direct.on.after .ask-before { opacity: .45; transform: translateY(54px) scale(.72); text-decoration: line-through; transition-delay: 0s; }
+#direct.on.after .ask-before { opacity: .45; transform: translateY(54px) scale(.72); text-decoration: line-through; transition-delay: 1.6s; }
 .ask-after { position: absolute; inset: 0; display: flex; align-items: center; margin-top: -16px; }
 #direct.after .ask-after > * { opacity: 1; transform: none; transition-delay: var(--d); }
 .ask-q { flex: none; width: 560px; box-sizing: border-box; padding: 18px 22px; border-radius: 4px 18px 18px 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
@@ -840,13 +840,12 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="30"><h1>The effect.</h1><p>More captured rollover assets and better personalized education at scale, with every conversation fully archivable.</p></div>
       <div class="cap" data-step="31"><h1>So we asked: what if we put these together?</h1><p>After Shane's demo, all three of us left thinking, "We wish we'd come up with that." We knew we had to make Viserly part of PlanSync.</p></div>
       <div class="cap" data-step="33"><h1>High quality. Efficient. Secure. Profitable.</h1><p>With every participant's data live, the advisor educates the whole plan at scale, and sees every job change, raise and retirement first, before a recordkeeper picks it off.</p></div>
-      <div class="cap" data-step="41"><h1>That's why we made PlanSync modular.</h1><p>Pick and choose the pieces that make sense for your firm, starting with PlanSync 360, the system of record for your plans. Everything else plugs into it.</p></div>
-      <div class="cap" data-step="42"><h1>We all love a path of least resistance.<br>Add more when or if it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
+      <div class="cap" data-step="40"><h1>That's why we made PlanSync modular.</h1><p>Pick and choose the pieces that make sense for your firm, starting with PlanSync 360, the system of record for your plans. Everything else plugs into it.</p></div>
+      <div class="cap" data-step="41"><h1>We all love a path of least resistance.<br>Add more when or if it makes sense.</h1><p>Turn on Viserly or Prospecting when you're ready. Each piece works on its own and fits alongside the tools you already use, so PlanSync works the way your firm works.</p></div>
       <div class="cap" data-step="36"><h1>It allowed us to ship fast.</h1><p>We're a bootstrapped startup, not backed by PE or VC, so we ship as fast as we want to and keep iterating on user feedback. Here's what we've released since August.</p></div>
-      <div class="cap" data-step="37"><h1>It allowed us to work directly with our users.</h1><p>One advisor sent us two messages. At a typical vendor, here's where they would go.</p></div>
-      <div class="cap" data-step="38"><h1>It allowed us to work directly with our users.</h1><p>Here's what actually happened at PlanSync.</p></div>
-      <div class="cap" data-step="39"><h1>And it meant that we could never stop building.</h1><p>Each of these is scheduled: the RFP system on January 1, investment analytics on February 1 and benchmarking on March 1. Every one runs on the same record, so the more we add, the better it gets. And because we work alongside our users every day, we're always looking for their next idea.</p></div>
-      <div class="cap" data-step="44"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
+      <div class="cap" data-step="37"><h1>It allowed us to work directly with our users.</h1><p>One advisor sent us two messages. Here's what happened.</p></div>
+      <div class="cap" data-step="38"><h1>And it meant that we could never stop building.</h1><p>Each of these is scheduled: the RFP system on January 1, investment analytics on February 1 and benchmarking on March 1. Every one runs on the same record, so the more we add, the better it gets. And because we work alongside our users every day, we're always looking for their next idea.</p></div>
+      <div class="cap" data-step="43"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
     <!-- Title -->
@@ -1396,7 +1395,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'But how could a startup realistically compete with the big players?', sp: 'They have bigger teams, bigger budgets and years of head start.' },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Our secret weapon was staying bootstrapped.', sp: '' },
     { layer: 'shipped', data: 'joined', bars: 'three', shane: 'combine' },
-    { layer: 'direct', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'direct', data: 'joined', bars: 'three', shane: 'combine', after: true },
     { layer: 'roadmap', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'You\'re probably thinking: this is all great,\nbut we already have a process in place.', sp: '' },
@@ -1406,7 +1404,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'people', data: 'joined', bars: 'three', shane: 'combine' },
     { layer: 'section', sh: 'We\'re genuinely excited to work with you.', sp: 'We built PlanSync to end the tradeoff between high-quality service and efficiency, and we\'d love to show you what that looks like for your firm.' },
   ];
-  const TEAM = 44;
+  const TEAM = 43;
   const LAST = STEPS.length - 1;
   const caps = [...document.querySelectorAll('.cap')];
   const layers = ['title', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'quote', 'finale'];
