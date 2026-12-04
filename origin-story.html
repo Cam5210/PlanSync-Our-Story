@@ -1074,7 +1074,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     // Middle of the card's inner edge to the facing side of the center box.
     const left = x + 190 < BOX.x + BOX.w / 2, cy = y + 41;
     const sx = left ? x + 380 : x, tx = left ? BOX.x : BOX.x + BOX.w;
-    const ty = BOX.y + BOX.h / 2;  // every line meets the middle of the box's side
+    // Spread the lines evenly down the box's side, one slot per card, in card order.
+    const side = SOURCES.filter(q => (q[5] + 190 < BOX.x + BOX.w / 2) === left).map(q => q[6]).sort((m, n) => m - n);
+    const ty = BOX.y + BOX.h * (side.indexOf(y) + 1) / (side.length + 1);
     return [sx, cy, tx, ty];
   };
   const addPath = (g, d, delay) => {
