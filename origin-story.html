@@ -665,6 +665,9 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 /* Light / dark switch, top right, outside the slide. */
 .theme-btn { position: fixed; z-index: 20; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); font: 600 13px var(--body); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
 .theme-btn:hover { color: var(--ink); }
+/* Version picker: switch which story you're telling without leaving the deck. */
+.ver-pick { position: fixed; z-index: 20; top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(max(16px, env(safe-area-inset-right, 0px)) + 116px); font: 600 13px var(--body); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.ver-pick:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 .theme-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 /* Hub step only: the record links out to the PlanSync logo. */
@@ -924,6 +927,12 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 }
 </style>
 
+<select class="ver-pick" id="ver-pick" aria-label="Which version of the deck">
+  <option value="">Full story</option>
+  <option value="short">Short version</option>
+  <option value="record">System of record</option>
+  <option value="viserly">Viserly</option>
+</select>
 <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch light and dark mode">Dark mode</button>
 <div class="viewport">
   <div class="stage" id="stage">
@@ -1658,6 +1667,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   });
   document.body.addEventListener('click', () => { if (!PHONE) go(pos + 1); });
   addEventListener('keydown', (e) => {
+    if (e.target.id === 'ver-pick') return;
     if (PHONE) return;
     if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(pos + 1); }
     if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(pos - 1); }
@@ -1765,6 +1775,17 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.25 });
     m.querySelectorAll('.ms').forEach(x => io.observe(x));
   }
+  // Version picker: reloads the same deck as another version, staying on the same slide (or the next one that version has).
+  const pick = $('ver-pick');
+  pick.value = VER;
+  ['click', 'keydown'].forEach(t => pick.addEventListener(t, e => e.stopPropagation()));
+  pick.addEventListener('change', () => {
+    const q = new URLSearchParams(location.search); q.delete('short'); q.delete('v'); q.delete('at');
+    if (pick.value) q.set('v', pick.value);
+    if (!PHONE) q.set('at', step);
+    location.search = q.toString();
+  });
+  if (QS.has('at') && !PHONE) { const at = +QS.get('at'), k = ORDER.findIndex(i => i >= at); go(k < 0 ? ORDER.length - 1 : k); }
   if (PHONE) buildPhone();
 
   render();
