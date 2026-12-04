@@ -98,17 +98,17 @@ body {
   opacity: 0; transition: opacity .5s ease .3s;
 }
 .person.founder .tag { opacity: 1; }
-#p-ed { left: 520px; }
-#p-cam { left: 800px; }
-#p-tah { left: 1080px; }
-#p-shane { left: 1360px; }
+#p-ed { left: 185px; }
+#p-cam { left: 465px; }
+#p-tah { left: 745px; }
+#p-shane { left: 1025px; }
 .person { transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1.15), filter .6s ease, left .9s cubic-bezier(.6,0,.2,1); }
-.four #p-cam { left: 380px; } .four #p-tah { left: 660px; } .four #p-ed { left: 940px; } .four #p-shane { left: 1220px; }
+.four #p-cam { left: 170px; } .four #p-tah { left: 450px; } .four #p-ed { left: 730px; } .four #p-shane { left: 1010px; }
 .four svg.links { opacity: 0; }
 svg.links { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
 svg.links path { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset .9s ease; }
 svg.links path.on { stroke-dashoffset: 0; }
-.ask { position: absolute; left: 0; right: 0; top: 650px; display: flex; justify-content: center; align-items: center; gap: 12px; }
+.ask { position: absolute; left: 90px; right: 0; top: 650px; display: flex; justify-content: flex-start; align-items: center; gap: 12px; }
 .ask .lead { font-family: var(--display); font-style: italic; font-size: 24px; color: var(--ink-2); margin-right: 6px; opacity: 0; transition: opacity .5s; }
 .ask.on .lead { opacity: 1; }
 .chip {
@@ -275,7 +275,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 
 /* ---------- Tradeoff bars + participants ---------- */
 .bargroup { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transition: transform 1s cubic-bezier(.6,0,.2,1); }
-.t-trade .bargroup, .t-both .bargroup { transform: translateX(380px); }
+.bargroup { transform: translateX(-90px); }  /* left edge lines up with the headline */
 .baseline { position: absolute; left: 180px; top: 760px; width: 640px; height: 2px; background: var(--line); }
 .bcol { position: absolute; top: 340px; width: 150px; height: 420px; }
 #b1 { left: 220px; } #b2 { left: 425px; } #b3 { left: 835px; }
@@ -291,7 +291,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .t-three #b3 .fill { transition-delay: 1.6s; }
 #b3 { opacity: 0; transition: opacity .6s; }
 /* Third bar Secure (#b4, SOC 2 + ISO) arrives before Shane; fourth bar Profitable (#b3) after Viserly. */
-#bars.t-sec .bargroup { transform: translateX(300px); }
+
 .t-sec #b1 .fill, .t-sec #b2 .fill { height: 340px; background: var(--ok); }
 .t-sec #b4, .t-half #b4, .t-three #b4 { opacity: 1; }
 .t-sec #b4 .fill { height: 340px; background: var(--ok); transition-delay: .6s; }
@@ -303,7 +303,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 #b4 { left: 630px; opacity: 0; transition: opacity .6s; }
 .t-four #b4 { opacity: 1; }
 .t-four #b4 .fill { height: 340px; background: var(--ok); transition-delay: .9s; }
-.t-four .bargroup { transform: translateX(200px); }
+
 .t-four .baseline { width: 845px; }
 .t-trade .baseline, .t-both .baseline { width: 435px; }  /* only under the two bars */
 .baseline { transition: width .8s ease; }
@@ -311,7 +311,7 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .certs { position: absolute; left: 12px; right: 12px; top: 18px; display: flex; flex-direction: column; gap: 8px; opacity: 0; transition: opacity .5s ease 1.8s; }
 .t-four .certs { opacity: 1; }
 .certs span { font-size: 13px; font-weight: 700; text-align: center; padding: 7px 4px; border-radius: 8px; background: rgba(255,255,255,.22); color: #fff; letter-spacing: .02em; }
-.wins { position: absolute; left: 380px; top: 285px; width: 840px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .5s ease 2.2s, transform .5s ease 2.2s; }
+.wins { position: absolute; left: 92px; top: 285px; width: 840px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .5s ease 2.2s, transform .5s ease 2.2s; }
 .t-four .wins { opacity: 1; transform: none; }
 .wins span { display: inline-block; font-family: var(--display); font-weight: 500; font-size: 30px; padding: 6px 26px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
 .t-half #b3, .t-three #b3 { opacity: 1; }
@@ -354,11 +354,11 @@ img.shane-av { object-position: 50% 22%; }
   position: absolute; top: 320px; width: 240px; height: 240px; box-shadow: 0 0 0 6px var(--bg), 0 0 0 9px var(--teal), var(--shadow);
   font-size: 80px; transition: left 1s cubic-bezier(.6,0,.2,1), top 1s cubic-bezier(.6,0,.2,1), opacity .6s ease;
 }
-.sh-photo { left: 150px; }
+.sh-photo { left: 90px; }
 .cam-photo { left: 150px; opacity: 0; }
 .s-combine .sh-photo { left: 980px; top: 300px; }
 .s-combine .cam-photo { left: 380px; top: 300px; opacity: 1; }
-.sh-info { position: absolute; left: 480px; top: 320px; width: 1000px; transition: opacity .5s ease; }
+.sh-info { position: absolute; left: 420px; top: 320px; width: 1000px; transition: opacity .5s ease; }
 .s-combine .sh-info { opacity: 0; }
 .sh-info .nm { font-family: var(--display); font-weight: 500; font-size: 44px; }
 .sh-info .rl { font-size: 18px; color: var(--ink-2); margin-top: 6px; }
@@ -404,10 +404,10 @@ img.shane-av { object-position: 50% 22%; }
 /* ---------- Sales & distribution row ---------- */
 .four .person { top: 290px; }
 .four .person .ph { width: 160px; height: 160px; }
-.bd { position: absolute; left: 0; right: 0; top: 620px; text-align: center; opacity: 0; transform: translateY(12px); transition: opacity .5s ease .7s, transform .5s ease .7s; }
+.bd { position: absolute; left: 90px; right: 0; top: 620px; text-align: left; opacity: 0; transform: translateY(12px); transition: opacity .5s ease .7s, transform .5s ease .7s; }
 .bd.on { opacity: 1; transform: none; }
 .bd-h { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
-.bd-row { display: flex; justify-content: center; gap: 16px; }
+.bd-row { display: flex; justify-content: flex-start; gap: 16px; margin-left: -47px; }
 .bd-row > div { width: 190px; }  /* equal columns so photos are evenly spaced */
 .bd-row div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .bd-row img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line); }
@@ -438,9 +438,9 @@ img.shane-av { object-position: 50% 22%; }
 .trio .person .rl .first, .trio .person .rl .later, .duo .person .rl .first { display: none; }
 .trio .person .rl .xp, .duo .person .rl .xp { display: block; color: var(--teal); font-weight: 600; }
 .trio .person .ph { width: 150px; height: 150px; }
-.trio #p-cam { left: 800px; top: 230px; }
-.trio #p-ed { left: 590px; top: 500px; opacity: 1; filter: none; }
-.trio #p-tah { left: 1010px; top: 500px; }
+.trio #p-cam { left: 375px; top: 230px; }
+.trio #p-ed { left: 165px; top: 500px; opacity: 1; filter: none; }
+.trio #p-tah { left: 585px; top: 500px; }
 .trio svg.links { opacity: 0; }
 svg.tri { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
 svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dasharray: 1360; stroke-dashoffset: 1360; transition: stroke-dashoffset 1.2s ease .6s; }
@@ -624,10 +624,10 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     <!-- People -->
     <div class="layer" id="people">
-      <svg class="tri" viewBox="0 0 1600 900" aria-hidden="true"><circle cx="800" cy="500" r="215"/></svg>
+      <svg class="tri" viewBox="0 0 1600 900" aria-hidden="true"><circle cx="375" cy="500" r="215"/></svg>
       <svg class="links" viewBox="0 0 1600 900" aria-hidden="true">
-        <path id="link-ed" d="M 620 415 Q 660 390 700 415"/>
-        <path id="link-tah" d="M 900 415 Q 940 390 980 415"/>
+        <path id="link-ed" d="M 285 415 Q 325 390 365 415"/>
+        <path id="link-tah" d="M 565 415 Q 605 390 645 415"/>
       </svg>
       <div class="person" id="p-ed">
         <div class="ph"><img src="img/advisor.png" alt="Ed"><div class="tag">Founding team</div></div>
@@ -761,7 +761,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <div class="bcol" id="b4"><div class="fill"><div class="certs"><span>SOC 2 Type II</span><span>ISO 27001</span></div></div><div class="lab">Secure<span>Independently audited</span></div></div>
       </div>
       <div class="wins"><span>Everybody wins.</span></div>
-      <svg class="feed" viewBox="0 0 1600 900" aria-hidden="true"><path d="M 1030 600 C 990 600, 990 430, 990 420"/></svg>
+      <svg class="feed" viewBox="0 0 1600 900" aria-hidden="true"><path d="M 1030 600 C 900 600, 860 430, 820 420"/></svg>
       <div class="field">
         <div class="flow"><span>Live participant data</span><i>→</i><span>Education at scale</span><i>+</i><span>Opportunities surfaced first</span></div>
         <div class="dots" id="dots"></div>
