@@ -388,7 +388,8 @@ img.shane-av { object-position: 50% 22%; }
 .bd { position: absolute; left: 0; right: 0; top: 620px; text-align: center; opacity: 0; transform: translateY(12px); transition: opacity .5s ease .7s, transform .5s ease .7s; }
 .bd.on { opacity: 1; transform: none; }
 .bd-h { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
-.bd-row { display: flex; justify-content: center; gap: 44px; }
+.bd-row { display: flex; justify-content: center; gap: 16px; }
+.bd-row > div { width: 190px; }  /* equal columns so photos are evenly spaced */
 .bd-row div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .bd-row img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line); }
 .bd-row b { font-size: 15px; font-weight: 600; }
