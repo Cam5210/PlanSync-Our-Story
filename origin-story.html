@@ -1074,7 +1074,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     // Middle of the card's inner edge to the facing side of the center box.
     const left = x + 190 < BOX.x + BOX.w / 2, cy = y + 41;
     const sx = left ? x + 380 : x, tx = left ? BOX.x : BOX.x + BOX.w;
-    const ty = Math.max(BOX.y + 30, Math.min(BOX.y + BOX.h - 30, cy));
+    const ty = BOX.y + BOX.h / 2;  // every line meets the middle of the box's side
     return [sx, cy, tx, ty];
   };
   const addPath = (g, d, delay) => {
