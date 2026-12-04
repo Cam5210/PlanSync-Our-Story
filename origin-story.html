@@ -520,7 +520,7 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
       <div class="cap" data-step="2"><h1>Every plan's data lived somewhere else, so I became the connection.</h1></div>
       <div class="cap" data-step="4"><h1>So I started building my own system.</h1><p>Something simple, just for us: tie every plan's data into one place and automate the work I was doing by hand.</p></div>
       <div class="cap" data-step="5"><h1>Ed and I built it together.</h1><p>My software and automation expertise, combined with his 30 years of experience running retirement plans.</p></div>
-      <div class="cap" data-step="7"><h1>We built pipelines for the data that was out there.</h1><p>Fund data from fi360, Form 5500 filings, payroll and census. But there was no connection for recordkeeper and TPA data, or for what came in by email. It lived in PDFs like adoption agreements and in inbox threads.</p></div>
+      <div class="cap" data-step="7"><h1>We built pipelines for the data that was out there.</h1><p>Fund data from fi360 and Form 5500 filings. But there was no connection for recordkeeper and TPA data, or for what came in by email. It lived in PDFs like adoption agreements and in inbox threads.</p></div>
       <div class="cap" data-step="8"><h1>So I called my best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI. I asked: what if we use your AI background to build a data ingestion system that understands all that unstructured data and adds it correctly to our system of record?</p></div>
       <div class="cap" data-step="9"><h1>Industry, tech and AI expertise, together.</h1><p>Ed's 30+ years in the industry, my tech background and Tahmid's AI research, working as one team.</p></div>
       <div class="cap" data-step="10"><h1>Then the link worked.</h1><p>Upload everything at once. AI reads it, pulls out the data and adds it to the record, so recordkeeper, TPA and email information flows in next to everything else.</p></div>
@@ -644,7 +644,7 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
       <div class="core">
         <div class="k">PlanSync</div>
         <h2>One record for every plan</h2>
-        <p>Plan design, health, documents, providers, participants and investments. AI reads the documents and keeps it current.</p>
+        <p>Plan design, health, documents, providers and investments. AI reads the documents and keeps it current.</p>
       </div>
       <div class="panel" id="team-panel">
         <div class="org" style="--d:.5s"><div class="av"></div><div><div class="t">Advisors</div><div class="s">Every plan in the firm, not just their own book</div></div></div>
@@ -820,11 +820,10 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
   // [icon, title, detail, where it lived, stale note, scattered x, scattered y, connected y, how it gets in]
   const SOURCES = [
     ['search', 'Form 5500 data', 'Plan size, providers, filing history', 'DOL website', 'A year behind', 90, 300, 280, 'pipe'],
-    ['db', 'Recordkeeper data', 'Holdings, plan details, disclosures', '7 portals, 7 logins', 'Pulled last quarter', 1130, 300, 556, 'upload'],
-    ['link', 'TPA data', 'Plan documents, testing, compliance', 'Email and PDFs', 'Waiting on reply', 90, 495, 648, 'upload'],
-    ['people', 'Participant data', 'Payroll, census, hires and exits', 'Payroll provider', 'Census from March', 1130, 495, 372, 'pipe'],
-    ['chart', 'Investment data', 'Fund data and scores from fi360', 'Separate analytics tool', 'Copied by hand', 90, 690, 464, 'pipe'],
-    ['mail', 'Email', 'Sponsor, provider and TPA threads', 'Outlook and Gmail', 'Buried in inboxes', 1130, 690, 740, 'upload'],
+    ['db', 'Recordkeeper data', 'Holdings, plan details, disclosures', '7 portals, 7 logins', 'Pulled last quarter', 1130, 380, 464, 'upload'],
+    ['link', 'TPA data', 'Plan documents, testing, compliance', 'Email and PDFs', 'Waiting on reply', 90, 495, 556, 'upload'],
+    ['chart', 'Investment data', 'Fund data and scores from fi360', 'Separate analytics tool', 'Copied by hand', 90, 690, 372, 'pipe'],
+    ['mail', 'Email', 'Sponsor, provider and TPA threads', 'Outlook and Gmail', 'Buried in inboxes', 1130, 610, 648, 'upload'],
   ];
   const cards = SOURCES.map(([ic, t, s, where, stale, , , , how], i) => {
     const el = document.createElement('div');
@@ -892,7 +891,7 @@ svg.tri circle { fill: none; stroke: var(--teal); stroke-width: 3; stroke-dashar
     addPath($('bridge'), `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, d);
     $('bridge').lastChild.setAttribute('class', cls);
   };
-  const PIPE_END = { 0: 350, 3: 420, 4: 490 }, UP_END = { 1: 470, 2: 540, 5: 610 };
+  const PIPE_END = { 0: 360, 3: 440 }, UP_END = { 1: 480, 2: 550, 4: 620 };
   SOURCES.forEach((s, i) => {
     if (s[8] === 'pipe') bridgeCurve(470, s[7] + 41, 1130, PIPE_END[i], 'pipe', .5 + i * .08);
     else bridgeCurve(470, s[7] + 41, 600, UP_END[i], 'up', .5 + i * .08);
