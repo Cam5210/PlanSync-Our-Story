@@ -71,6 +71,15 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); overf
 .tl b { display: block; font-size: 20px; } .tl small { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-2); line-height: 1.4; }
 .tl .st.bad b { color: var(--warn); }
 
+/* 3b · the whole flow */
+.flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 12px; width: 1400px; }
+.fs { width: 226px; padding: 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+.fs small { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+.fs b { font-size: 19px; line-height: 1.3; }
+.fs.me { border: 2px solid var(--ok); background: var(--ok-soft); } .fs.me small { color: var(--ok); }
+.fa { font-size: 26px; color: var(--teal-line); }
+.flow .a { transition-delay: calc(var(--i, 0) * 90ms + 250ms); }
+
 /* 4 · search */
 .search { width: 1240px; padding: 22px 26px; }
 .q { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; border: 2px solid var(--teal); font-size: 21px; }
@@ -183,6 +192,7 @@ body.phone .res td { padding: 10px 6px; }
 body.phone .arrow { transform: rotate(90deg); text-align: center; font-size: 32px; }
 body.phone .into { flex-direction: column; align-items: stretch; gap: 14px; }
 body.phone .rec .chips { grid-template-columns: 1fr; }
+body.phone .flow { width: auto; flex-direction: column; align-items: stretch; gap: 8px; } body.phone .fs { width: auto; padding: 12px 16px; } body.phone .fs b { font-size: 16px; } body.phone .fa { transform: rotate(90deg); text-align: center; font-size: 20px; }
 body.phone .stats { flex-direction: column; gap: 12px; }
 body.phone .stat b { font-size: 44px; }
 body.phone .rep p { font-size: 15px; }
@@ -229,6 +239,11 @@ body.phone .email { font-size: 15px; }
   </section>
 
   <section class="sl">
+    <div class="cap"><div class="eb">How it works</div><h1>It runs on its own. You approve what goes out.</h1><p>Triggers find the plans, PlanSync finds the people and drafts the email, and nothing sends until you say so.</p></div>
+    <div class="g"><div class="flow"><div class="card fs a" style="--i:0"><small>Find</small><b>Plans and recent funding</b></div><span class="fa a" style="--i:1">→</span><div class="card fs a" style="--i:2"><small>Watch</small><b>Your trigger matches</b></div><span class="fa a" style="--i:3">→</span><div class="card fs a" style="--i:4"><small>Reach</small><b>Contacts found</b></div><span class="fa a" style="--i:5">→</span><div class="card fs a" style="--i:6"><small>Reach</small><b>Email drafted</b></div><span class="fa a" style="--i:7">→</span><div class="card fs me a" style="--i:8"><small>Your call</small><b>You approve</b></div><span class="fa a" style="--i:9">→</span><div class="card fs a" style="--i:10"><small>Reach</small><b>Sent from your inbox</b></div><span class="fa a" style="--i:11">→</span><div class="card fs a" style="--i:12"><small>Win</small><b>They reply</b></div><span class="fa a" style="--i:13">→</span><div class="card fs a" style="--i:14"><small>Win</small><b>A deal and a task</b></div><span class="fa a" style="--i:15">→</span><div class="card fs a" style="--i:16"><small>Win</small><b>Won plan lands in PlanSync 360</b></div></div></div>
+  </section>
+
+  <section class="sl">
     <div class="cap"><div class="eb">Find</div><h1>1.09M plans, searchable in plain English.</h1><p>Every plan that files a Form 5500. Describe the plans you want and get the list in seconds: size, location, providers, fees and growth, straight from the filings.</p></div>
     <div class="g"><div class="card search a">
       <div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><i>401(k) plans within 25 miles, $10–50M, assets up 20% in 3 years</i><span class="tag ai">AI filter</span></div>
@@ -259,7 +274,7 @@ body.phone .email { font-size: 15px; }
       <div class="card rule a"><h3>Trigger</h3>
         <div class="ln"><b>When</b> a company within 25 miles raises money and its plan is over $20M</div>
         <div class="ln"><b>Then</b></div>
-        <ul><li>Add it to “Funded this quarter”</li><li>Create a deal for Jordan</li><li>Draft the intro email for review</li></ul>
+        <ul><li>Add it to “Funded this quarter”</li><li>Find the decision-makers</li><li>Create a deal for Jordan</li><li>Draft the intro email for review</li></ul>
       </div>
       <div class="arrow a" style="--i:1">→</div>
       <div class="card mail a" style="--i:2"><h3>7:00 am · your inbox</h3>
