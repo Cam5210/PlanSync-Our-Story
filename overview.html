@@ -243,6 +243,19 @@ body.phone .stem { display: none; } body.phone .base { margin-top: 10px; font-si
 body.phone .mod b, body.phone .pk b { font-size: 26px; } body.phone .tile b { font-size: 28px; }
 body.phone .tiles { grid-template-columns: 1fr; gap: 10px; }
 body.phone .faces img { width: 64px; height: 64px; } body.phone .faces { gap: 12px; }
+.io { display: flex; align-items: center; gap: 22px; }
+.iocol { display: flex; flex-direction: column; gap: 12px; width: 420px; }
+.ioh { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.ion, .iout { padding: 18px 22px; display: flex; flex-direction: column; gap: 6px; }
+.ion b, .iout b { font-size: 19px; } .ion span, .iout span { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+.ion.ai { border-left: 4px solid var(--teal); }
+.iout.hot { border: 2px solid var(--teal); background: var(--teal-soft); }
+.ioarr { font-size: 34px; color: var(--teal-line); }
+.iorec { width: 260px; height: 260px; border-radius: 50%; background: var(--teal); color: #fff; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
+.iorec b { font-family: var(--display); font-weight: 500; font-size: 34px; line-height: 1.1; } .iorec span { font-size: 17px; opacity: .85; }
+body.phone .io { flex-direction: column; align-items: stretch; gap: 10px; } body.phone .iocol { width: auto; }
+body.phone .ioarr { transform: rotate(90deg); text-align: center; font-size: 22px; }
+body.phone .iorec { width: 180px; height: 180px; align-self: center; } body.phone .iorec b { font-size: 26px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; } }
 </style>
 
@@ -281,7 +294,28 @@ body.phone .faces img { width: 64px; height: 64px; } body.phone .faces { gap: 12
         <div class="card mod a" style="--i:4"><small>Grow with participants</small><b>Viserly</b><span>Payroll-driven education and rollovers, from your own inbox.</span></div>
       </div>
       <div class="stem a" style="--i:5"><i></i><i></i><i></i></div>
-      <div class="card base a" style="--i:6">One live record for every plan <span>· AI reads the documents and keeps it current</span></div>
+      <div class="card base a" style="--i:6">One live record for every plan <span>· fed automatically, usable everywhere</span></div>
+    </div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">How the record works</div><h1>Data flows in on its own, and out to everything you use.</h1><p>Data pipelines and APIs pull in the data that's readily available. AI reads and understands the data that isn't. Then it's ready for every system and every team.</p></div>
+    <div class="g"><div class="io">
+      <div class="iocol">
+        <div class="ioh a">In</div>
+        <div class="card ion a" style="--i:1"><b>Data pipelines and APIs</b><span>Form 5500 filings, fund data, payroll and recordkeeper feeds</span></div>
+        <div class="card ion ai a" style="--i:2"><b>AI that reads documents</b><span>Plan documents, fee disclosures, reports and emails, with every answer cited</span></div>
+      </div>
+      <div class="ioarr a" style="--i:3">→</div>
+      <div class="card iorec a" style="--i:4"><b>One live record</b><span>for every plan</span></div>
+      <div class="ioarr a" style="--i:5">→</div>
+      <div class="iocol">
+        <div class="ioh a" style="--i:6">Out</div>
+        <div class="card iout a" style="--i:6"><b>Your CRM and other apps</b></div>
+        <div class="card iout a" style="--i:7"><b>Reports, built in minutes</b></div>
+        <div class="card iout a" style="--i:8"><b>Instant answers across every plan</b></div>
+        <div class="card iout hot a" style="--i:9"><b>Your team's AI tools</b><span>ChatGPT, Claude and Microsoft Copilot</span></div>
+      </div>
     </div></div>
   </section>
 
