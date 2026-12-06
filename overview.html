@@ -410,11 +410,11 @@ body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 1
 .on .hub .u, .in .hub .u { animation: lightu 3s ease-in-out infinite; animation-delay: calc(var(--k) * .3s + 1s); }
 @keyframes lightu { 0%, 30%, 100% { fill: var(--surface); } 12% { fill: var(--teal); } }
 .on .hub path, .in .hub path { animation: dash 1s linear infinite; }
-.rep { width: 64%; height: 120px; padding: 12px; box-sizing: border-box; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 7px; position: relative; }
+.rep { align-items: stretch; width: 64%; height: 120px; padding: 12px; box-sizing: border-box; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 7px; position: relative; }
 .rep > i { height: 6px; border-radius: 3px; background: var(--line); }
 .rep i { opacity: 0; transition: opacity .3s; transition-delay: calc(var(--k) * .25s + .8s); }
 .on .rep i, .in .rep i { opacity: 1; }
-.bars3 { height: 44px; flex: none; display: flex; align-items: flex-end; gap: 6px; } .bars3 i { flex: 1; height: var(--h); background: var(--teal); border-radius: 3px 3px 0 0; }
+.bars3 { align-self: stretch; height: 44px; flex: none; display: flex; align-items: flex-end; gap: 6px; } .bars3 i { flex: 1; height: var(--h); background: var(--teal); border-radius: 3px 3px 0 0; }
 .rep .ok { position: absolute; right: -14px; top: -10px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--ok); color: #fff; opacity: 0; transform: scale(.5) rotate(-8deg); transition: opacity .3s 2.7s, transform .4s cubic-bezier(.3,1.6,.5,1) 2.7s; }
 .on .rep .ok, .in .rep .ok { opacity: 1; transform: rotate(-8deg); }
 .chat { width: 86%; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
