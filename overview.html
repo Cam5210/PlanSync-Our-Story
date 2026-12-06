@@ -288,7 +288,9 @@ body:not(.phone) .pho { display: none !important; } body.phone .dk { display: no
 .feeds i { font-style: normal; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); position: relative; padding-left: 20px; }
 .feeds i::before { content: ''; position: absolute; left: 8px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--ok); animation: blink 1.4s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .2; } }
-.doc { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+.upl { position: absolute; right: 18px; top: 18px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); opacity: 0; transform: translateY(-8px); transition: opacity .4s 1s, transform .5s 1s; }
+.on .upl { opacity: 1; transform: none; }
+.doc { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
 .doc i { display: block; height: 7px; border-radius: 4px; background: var(--line); position: relative; overflow: hidden; }
 .doc i.hl::after { content: ''; position: absolute; inset: 0; background: var(--teal); transform-origin: left; transform: scaleX(0); }
 .on .doc i.hl::after { animation: read 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
@@ -374,7 +376,7 @@ body .on .dockL, body .on .dockR, body .in .dockL, body .in .dockR { opacity: 1;
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">How the record works</div><h1>Data flows in on its own, and out to everything you use.</h1><p>Data pipelines and APIs pull in the data that's readily available. AI reads and understands the data that isn't. Then it's ready for every system and every team.</p></div>
+    <div class="cap"><div class="eb">How the record works</div><h1>Data comes in easily, and flows out to everything you use.</h1><p>Data pipelines and APIs pull in the data that's readily available. For data that can't flow in, you upload it and AI extracts and organizes it for you. Then it's ready for every system and every team.</p></div>
     <div class="g"><div class="cv dk" style="width:1420px;height:500px">
   <svg class="wires" viewBox="0 0 1420 500" aria-hidden="true">
     <path id="i1" d="M400 125 C 500 125, 500 250, 580 250"/><path id="i2" d="M400 375 C 500 375, 500 250, 580 250"/>
@@ -382,14 +384,14 @@ body .on .dockL, body .on .dockR, body .in .dockL, body .in .dockR { opacity: 1;
     <path id="o3" d="M840 250 C 930 250, 930 305, 1020 305"/><path id="o4" d="M840 250 C 930 250, 930 435, 1020 435"/><circle class="pd" r="6"><animateMotion dur="2s" begin="0s" repeatCount="indefinite"><mpath href="#i1"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#i1"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="2s" begin="0.5s" repeatCount="indefinite"><mpath href="#i2"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="2s" begin="1.5s" repeatCount="indefinite"><mpath href="#i2"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="2s" begin="0.2s" repeatCount="indefinite"><mpath href="#o1"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="2s" begin="0.7s" repeatCount="indefinite"><mpath href="#o2"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="2s" begin="1.2s" repeatCount="indefinite"><mpath href="#o3"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="2s" begin="1.7s" repeatCount="indefinite"><mpath href="#o4"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="2s" begin="0.9s" repeatCount="indefinite"><mpath href="#o4"/></animateMotion></circle></svg>
   <div class="ioh a" style="left:0;top:0">In</div>
   <div class="card ion a" style="left:0;top:50px;width:400px;height:150px;--i:1"><b>Data pipelines and APIs</b><span>Data that's readily available</span><div class="feeds"><i>Form 5500</i><i>Fund data</i><i>Payroll</i><i>Recordkeepers</i></div></div>
-  <div class="card ion ai a" style="left:0;top:260px;width:400px;height:230px;--i:2"><b>AI that reads documents</b><span>Data that isn't: plan documents, disclosures, reports and emails</span>
+  <div class="card ion ai a" style="left:0;top:260px;width:400px;height:230px;--i:2"><b>Upload it, AI organizes it</b><span>For data that can't flow in: AI extracts and organizes plan documents, disclosures and reports</span><div class="upl">⬆ Adoption agreement.pdf</div>
     <div class="doc"><i style="width:88%"></i><i class="hl" style="width:70%"></i><i style="width:92%"></i><i class="hl" style="width:56%;--d:1.2s"></i><i style="width:80%"></i></div></div>
   <div class="core a" style="--i:3"><div class="ring"></div><div class="ring r2"></div><div class="iorec"><b>One live record</b><span>for every plan</span></div></div>
   <div class="ioh a" style="left:1020px;top:0;--i:4">Out</div><div class="card iout a" style="left:1020px;top:20px;--i:5"><b>Your CRM and other apps</b></div><div class="card iout a" style="left:1020px;top:145px;--i:6"><b>Reports, built in minutes</b></div><div class="card iout a" style="left:1020px;top:270px;--i:7"><b>Instant answers across every plan</b></div><div class="card iout hot a" style="left:1020px;top:395px;--i:8"><b>Your team's AI tools</b><span>ChatGPT, Claude and Microsoft Copilot</span></div></div><div class="io pho">
       <div class="iocol">
         <div class="ioh a">In</div>
         <div class="card ion a" style="--i:1"><b>Data pipelines and APIs</b><span>Form 5500 filings, fund data, payroll and recordkeeper feeds</span></div>
-        <div class="card ion ai a" style="--i:2"><b>AI that reads documents</b><span>Plan documents, fee disclosures, reports and emails, with every answer cited</span></div>
+        <div class="card ion ai a" style="--i:2"><b>Upload it, AI organizes it</b><span>For data that can't flow in: you upload plan documents, fee disclosures and reports, and AI extracts and organizes the data, with every answer cited</span></div>
       </div>
       <div class="ioarr a" style="--i:3">→</div>
       <div class="card iorec a" style="--i:4"><b>One live record</b><span>for every plan</span></div>
