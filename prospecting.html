@@ -1,0 +1,390 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlanSync Prospecting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap">
+<style>
+/* Same look as origin-story.html: one 1600x900 stage scaled to fit; each slide is a .sl (caption + graphic). On a phone the slides stack and scroll. */
+:root {
+  --bg: #F7F6F2; --surface: #FFFFFF; --ink: #1D2A2F; --ink-2: #55646A; --ink-3: #8C989C; --line: #E2E3DD;
+  --teal: #0F7490; --teal-line: #6FA9BB; --teal-soft: rgba(15,116,144,0.10);
+  --warn: #B4533C; --warn-soft: rgba(180,83,60,0.10); --ok: #3C7A55; --ok-soft: rgba(60,122,85,0.12);
+  --amber: #9A6B00; --amber-soft: rgba(214,160,30,0.16);
+  --shadow: 0 10px 30px rgba(29,42,47,0.09);
+  --logo-light: block; --logo-dark: none;
+  --display: 'Newsreader', Georgia, serif; --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14191B; --surface: #1C2326; --ink: #ECEDE8; --ink-2: #A9B4B7; --ink-3: #6F7C80; --line: #2C3538;
+    --teal: #1B87A5; --teal-line: #4E93A8; --teal-soft: rgba(91,180,208,0.14);
+    --warn: #E08A70; --warn-soft: rgba(224,138,112,0.14); --ok: #6DB38A; --ok-soft: rgba(109,179,138,0.14);
+    --amber: #E3B54A; --amber-soft: rgba(227,181,74,0.14);
+    --shadow: 0 10px 30px rgba(0,0,0,0.35); --logo-light: none; --logo-dark: block; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14191B; --surface: #1C2326; --ink: #ECEDE8; --ink-2: #A9B4B7; --ink-3: #6F7C80; --line: #2C3538;
+  --teal: #1B87A5; --teal-line: #4E93A8; --teal-soft: rgba(91,180,208,0.14);
+  --warn: #E08A70; --warn-soft: rgba(224,138,112,0.14); --ok: #6DB38A; --ok-soft: rgba(109,179,138,0.14);
+  --amber: #E3B54A; --amber-soft: rgba(227,181,74,0.14);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35); --logo-light: none; --logo-dark: block; color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); overflow: hidden; cursor: pointer; user-select: none; }
+.viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%) scale(var(--fit, 1)); }
+.sl { position: absolute; inset: 0; padding: 64px 90px 96px; box-sizing: border-box; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.sl.on { opacity: 1; pointer-events: auto; }
+.eb { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.sl h1 { font-family: var(--display); font-weight: 500; font-size: 54px; line-height: 1.1; letter-spacing: -.015em; margin: 14px 0 14px; max-width: 1300px; }
+.sl .cap p { font-size: 21px; line-height: 1.5; color: var(--ink-2); margin: 0; max-width: 1080px; }
+.g { flex: 1; display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 24px; }
+/* Pieces fade up one after another when their slide shows. */
+.a { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 140ms + 250ms); }
+.on .a, .in .a { opacity: 1; transform: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); white-space: nowrap; }
+.tag.bad { background: var(--warn-soft); color: var(--warn); } .tag.ok { background: var(--ok-soft); color: var(--ok); }
+.ex { position: absolute; right: 90px; bottom: 44px; font-size: 13px; color: var(--ink-3); }
+
+/* Title, section and close */
+.center { align-items: center; justify-content: center; text-align: center; gap: 24px; }
+.t-h { margin: 0; font-family: var(--display); font-weight: 500; font-size: 120px; letter-spacing: -.02em; line-height: 1; }
+.t-s { margin: 0; font-size: 22px; line-height: 1.5; color: var(--ink-2); max-width: 820px; }
+.logo { width: 200px; margin-top: 20px; } .logo.l { display: var(--logo-light); } .logo.d { display: var(--logo-dark); }
+.sec-h { margin: 0; font-family: var(--display); font-weight: 500; font-size: 72px; line-height: 1.1; letter-spacing: -.015em; max-width: 1200px; }
+
+/* 1 · scattered sources */
+.srcs { display: grid; grid-template-columns: repeat(2, 460px); gap: 22px 28px; }
+.src { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+.src b { font-size: 21px; } .src span { font-size: 16px; color: var(--ink-2); }
+.src .tag { align-self: flex-start; }
+
+/* 2 · timeline */
+.tl { position: relative; display: flex; gap: 22px; width: 1380px; }
+.tl::before { content: ''; position: absolute; left: 30px; right: 30px; top: 22px; height: 3px; background: var(--line); }
+.tl .st { flex: 1; position: relative; text-align: center; }
+.tl .dot { width: 46px; height: 46px; margin: 0 auto 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--teal); display: grid; place-items: center; font-weight: 700; color: var(--teal); position: relative; }
+.tl .st.bad .dot { border-color: var(--warn); color: var(--warn); }
+.tl b { display: block; font-size: 20px; } .tl small { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-2); line-height: 1.4; }
+.tl .st.bad b { color: var(--warn); }
+
+/* 4 · search */
+.search { width: 1240px; padding: 22px 26px; }
+.q { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; border: 2px solid var(--teal); font-size: 21px; }
+.q svg { width: 24px; height: 24px; stroke: var(--teal); fill: none; stroke-width: 2.2; flex: none; }
+.q i { font-style: normal; color: var(--ink); }
+.q .ai { margin-left: auto; }
+table.res { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 17px; }
+.res th { text-align: left; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.res td { padding: 13px 10px; border-bottom: 1px solid var(--line); }
+.res td:first-child { font-weight: 600; } .res .up { color: var(--ok); font-weight: 600; }
+
+/* 5 · funding */
+.fund { width: 380px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.fund .co { font-size: 22px; font-weight: 600; } .fund .rd { font-family: var(--display); font-size: 40px; color: var(--teal); }
+.fund .meta { font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+.fund .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* 6 · trigger + morning email */
+.rule { width: 520px; padding: 26px; }
+.rule h3, .mail h3 { margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.rule .ln { padding: 12px 14px; border-radius: 10px; background: var(--teal-soft); font-size: 18px; line-height: 1.45; margin-bottom: 10px; }
+.rule .ln b { color: var(--teal); }
+.rule ul { margin: 6px 0 0; padding-left: 22px; font-size: 18px; line-height: 1.8; }
+.arrow { font-size: 44px; color: var(--teal-line); }
+.mail { width: 540px; padding: 26px; }
+.mail .sub { font-size: 21px; font-weight: 600; margin-bottom: 14px; }
+.mail .row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-size: 17px; }
+.mail .row span { color: var(--ink-2); font-size: 15px; }
+
+/* 7 · contacts */
+.person { width: 340px; padding: 26px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.av { width: 72px; height: 72px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+.person b { font-size: 21px; } .person span { font-size: 16px; color: var(--ink-2); }
+.person .tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+
+/* 8 · outreach */
+.email { width: 600px; padding: 24px 26px; font-size: 17px; line-height: 1.55; }
+.email .hd { display: grid; grid-template-columns: 70px 1fr; gap: 6px 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; color: var(--ink-2); font-size: 15px; }
+.email .hd b { color: var(--ink); font-weight: 600; }
+.email p { margin: 0 0 10px; }
+.safe { width: 460px; display: flex; flex-direction: column; gap: 16px; }
+.ramp { padding: 22px 24px; }
+.ramp h3 { margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 130px; border-bottom: 2px solid var(--line); }
+.bars i { flex: 1; background: var(--teal); border-radius: 6px 6px 0 0; height: 0; transition: height .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--k) * 110ms + 700ms); }
+.on .bars i, .in .bars i { height: var(--h); }
+.bars-l { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3); margin-top: 8px; }
+.chk { padding: 16px 20px; display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 500; }
+.chk em { font-style: normal; color: var(--ok); font-weight: 700; font-size: 20px; }
+
+/* 9 · replies */
+.replies { width: 640px; display: flex; flex-direction: column; gap: 12px; }
+.rep { padding: 16px 20px; display: flex; align-items: center; gap: 16px; }
+.rep p { margin: 0; flex: 1; font-size: 17px; line-height: 1.45; } .rep p b { display: block; font-size: 15px; color: var(--ink-3); font-weight: 600; margin-bottom: 2px; }
+.rep.hot { border-color: var(--ok); }
+.deal { width: 400px; padding: 24px; display: flex; flex-direction: column; gap: 12px; border-color: var(--ok); }
+.deal h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ok); }
+.deal b { font-size: 22px; } .deal span { font-size: 16px; color: var(--ink-2); line-height: 1.5; }
+
+/* 10 · into 360 */
+.into { display: flex; align-items: center; gap: 30px; }
+.won { width: 330px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.won b { font-size: 22px; } .won span { font-size: 16px; color: var(--ink-2); }
+.rec { width: 560px; padding: 28px; border: 2px solid var(--teal); }
+.rec .rh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.rec .rh b { font-family: var(--display); font-size: 30px; font-weight: 500; }
+.rec .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rec .chips span { padding: 12px 14px; border-radius: 10px; background: var(--teal-soft); font-size: 17px; font-weight: 500; }
+
+/* 11 · placeholder results */
+.stats { display: flex; gap: 24px; }
+.stat { width: 360px; padding: 30px; text-align: center; border: 2px dashed var(--amber); background: var(--amber-soft); box-shadow: none; }
+.stat b { display: block; font-family: var(--display); font-size: 64px; font-weight: 500; color: var(--amber); }
+.stat span { font-size: 18px; color: var(--ink-2); }
+.ph { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); background: var(--amber-soft); padding: 4px 10px; border-radius: 999px; vertical-align: middle; margin-left: 10px; }
+
+/* Chrome around the stage */
+.btn { position: fixed; z-index: 20; top: calc(14px + env(safe-area-inset-top, 0px)); font: 600 13px var(--body); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; text-decoration: none; }
+#theme-btn { right: 16px; } #ver-pick { right: 132px; }
+.btn:focus-visible, .pdot:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.progress { position: absolute; left: 90px; bottom: 44px; display: flex; gap: 8px; align-items: center; z-index: 5; }
+.pdot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); border: 0; padding: 0; cursor: pointer; transition: background .3s, width .3s; }
+.pdot.on { background: var(--teal); width: 26px; border-radius: 5px; }
+.hint { margin-left: 14px; font-size: 13px; color: var(--ink-3); }
+
+/* Phone: slides stack into one scrolling page. */
+body.phone { overflow: auto; height: auto; cursor: auto; user-select: auto; }
+body.phone .viewport { height: auto; overflow: visible; }
+body.phone .stage { position: static; width: auto; height: auto; transform: none; max-width: 560px; margin: 0 auto; padding: 56px 20px 40px; }
+body.phone .progress, body.phone .ex { display: none; }
+body.phone .sl { position: static; opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; min-height: 80vh; padding: 36px 0; justify-content: center; pointer-events: auto; }
+body.phone .sl.in { opacity: 1; transform: none; }
+body.phone .eb { font-size: 12px; }
+body.phone .sl h1 { font-size: 30px; margin: 8px 0 10px; }
+body.phone .sl .cap p { font-size: 17px; }
+body.phone .g { flex: none; flex-direction: column; align-items: stretch; gap: 14px; margin-top: 22px; }
+body.phone .t-h { font-size: 60px; } body.phone .t-s { font-size: 18px; } body.phone .sec-h { font-size: 36px; }
+body.phone .logo { width: 150px; margin: 0 auto; }
+body.phone .srcs { grid-template-columns: 1fr; gap: 10px; }
+body.phone .src, body.phone .fund, body.phone .rule, body.phone .mail, body.phone .person, body.phone .email, body.phone .safe, body.phone .replies, body.phone .deal, body.phone .won, body.phone .rec, body.phone .stat, body.phone .search { width: auto; }
+body.phone .src b, body.phone .person b, body.phone .won b, body.phone .deal b, body.phone .fund .co { font-size: 18px; }
+body.phone .tl { flex-direction: column; width: auto; gap: 14px; }
+body.phone .tl::before { left: 22px; right: auto; top: 10px; bottom: 10px; width: 3px; height: auto; }
+body.phone .tl .st { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; text-align: left; }
+body.phone .tl .dot { margin: 0; grid-row: span 2; }
+body.phone .tl b { font-size: 17px; }
+body.phone .search { padding: 14px; } body.phone .q { font-size: 15px; padding: 10px 12px; flex-wrap: wrap; }
+body.phone .res { font-size: 13px; } body.phone .res th:nth-child(2), body.phone .res td:nth-child(2), body.phone .res th:nth-child(4), body.phone .res td:nth-child(4) { display: none; }
+body.phone .res td { padding: 10px 6px; }
+body.phone .arrow { transform: rotate(90deg); text-align: center; font-size: 32px; }
+body.phone .into { flex-direction: column; align-items: stretch; gap: 14px; }
+body.phone .rec .chips { grid-template-columns: 1fr; }
+body.phone .stats { flex-direction: column; gap: 12px; }
+body.phone .stat b { font-size: 44px; }
+body.phone .rep p { font-size: 15px; }
+body.phone .email { font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; } }
+</style>
+
+<a class="btn" id="ver-pick" href="index.html">All versions</a>
+<button class="btn" id="theme-btn" type="button" aria-label="Switch light and dark mode">Dark mode</button>
+<div class="viewport">
+ <div class="stage" id="stage">
+
+  <section class="sl center">
+    <h1 class="t-h a">Prospecting</h1>
+    <p class="t-s a" style="--i:1">Find the plans worth calling, the people to call, and reach them from your own inbox.</p>
+    <img class="logo l a" style="--i:2" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync">
+    <img class="logo d a" style="--i:2" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync">
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">The problem</div><h1>Finding the next plan is still guesswork.</h1><p>Advisors piece together bought lists, government filings and LinkedIn searches. By the time the list is built, much of it is already out of date.</p></div>
+    <div class="g"><div class="srcs">
+      <div class="card src a"><b>A bought list</b><span>Names and titles from a data vendor</span><span class="tag bad">Two years old</span></div>
+      <div class="card src a" style="--i:1"><b>Form 5500 filings</b><span>PDFs on the Department of Labor site</span><span class="tag bad">One plan at a time</span></div>
+      <div class="card src a" style="--i:2"><b>LinkedIn searches</b><span>Guessing who decides on the plan</span><span class="tag bad">No email, no phone</span></div>
+      <div class="card src a" style="--i:3"><b>A spreadsheet of maybes</b><span>Notes from conferences and referrals</span><span class="tag bad">Never updated</span></div>
+    </div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">The problem</div><h1>And by the time you hear about a plan, someone else already called.</h1><p>A company raises money, hires fast and outgrows its plan. The advisors who win it are the ones who notice first.</p></div>
+    <div class="g"><div class="tl">
+      <div class="st a"><div class="dot">1</div><b>Company raises money</b><small>News breaks the same day</small></div>
+      <div class="st a" style="--i:1"><div class="dot">2</div><b>Headcount grows</b><small>The plan gets bigger every payroll</small></div>
+      <div class="st a" style="--i:2"><div class="dot">3</div><b>The plan is outgrown</b><small>Fees, funds and service fall behind</small></div>
+      <div class="st bad a" style="--i:3"><div class="dot">4</div><b>A competitor calls</b><small>They were watching</small></div>
+      <div class="st bad a" style="--i:4"><div class="dot">5</div><b>You find out</b><small>From next year's filing</small></div>
+    </div></div>
+  </section>
+
+  <section class="sl center">
+    <h2 class="sec-h a">So we pointed PlanSync at the whole market.</h2>
+    <p class="t-s a" style="--i:1">The same live data that runs your book of plans, turned outward to find the next ones.</p>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">Find</div><h1>Every plan that files a Form 5500, searchable in plain English.</h1><p>Describe the plans you want and get the list in seconds: size, location, providers, fees and growth, straight from the filings.</p></div>
+    <div class="g"><div class="card search a">
+      <div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><i>401(k) plans within 25 miles, $10–50M, assets up 20% in 3 years</i><span class="tag ai">AI filter</span></div>
+      <table class="res">
+        <tr><th>Plan</th><th>Location</th><th>Assets</th><th>Participants</th><th>3-yr growth</th></tr>
+        <tr class="a" style="--i:1"><td>Northfield Tooling 401(k)</td><td>12 mi</td><td>$38.2M</td><td>412</td><td class="up">+31%</td></tr>
+        <tr class="a" style="--i:2"><td>Bayline Dental Group 401(k)</td><td>8 mi</td><td>$14.6M</td><td>188</td><td class="up">+44%</td></tr>
+        <tr class="a" style="--i:3"><td>Crestwater Logistics Savings Plan</td><td>21 mi</td><td>$27.9M</td><td>530</td><td class="up">+22%</td></tr>
+        <tr class="a" style="--i:4"><td>Pinegate Engineering 401(k)</td><td>17 mi</td><td>$19.3M</td><td>146</td><td class="up">+27%</td></tr>
+      </table>
+    </div></div>
+    <div class="ex">Example data</div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">Find</div><h1>Recent funding shows who's about to need a better plan.</h1><p>Companies that just raised money are hiring, and their plan has to keep up. Search them the same way, by size, place and whether they already have a plan.</p></div>
+    <div class="g">
+      <div class="card fund a"><div class="co">Ardent Robotics</div><div class="rd">$24M Series B</div><div class="meta">140 employees · 18 mi away<br>Raised 3 days ago</div><div class="tags"><span class="tag">Plan on file: $6.1M</span></div></div>
+      <div class="card fund a" style="--i:1"><div class="co">Lumen Health Partners</div><div class="rd">$9M Series A</div><div class="meta">65 employees · 9 mi away<br>Raised last week</div><div class="tags"><span class="tag bad">No plan on file</span></div></div>
+      <div class="card fund a" style="--i:2"><div class="co">Keystone Fiberworks</div><div class="rd">$41M growth round</div><div class="meta">310 employees · 24 mi away<br>Raised this month</div><div class="tags"><span class="tag">Plan on file: $22.8M</span></div></div>
+    </div>
+    <div class="ex">Example data</div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">Watch</div><h1>Triggers watch the market for you.</h1><p>Set the rule once. Every morning you get the plans that matched, already in a group, with a deal for the right teammate and a draft email waiting for your review.</p></div>
+    <div class="g">
+      <div class="card rule a"><h3>Trigger</h3>
+        <div class="ln"><b>When</b> a company within 25 miles raises money and its plan is over $20M</div>
+        <div class="ln"><b>Then</b></div>
+        <ul><li>Add it to “Funded this quarter”</li><li>Create a deal for Jordan</li><li>Draft the intro email for review</li></ul>
+      </div>
+      <div class="arrow a" style="--i:1">→</div>
+      <div class="card mail a" style="--i:2"><h3>7:00 am · your inbox</h3>
+        <div class="sub">Good morning. 3 plans matched overnight.</div>
+        <div class="row"><b>Keystone Fiberworks 401(k)</b><span>$22.8M · raised $41M</span></div>
+        <div class="row"><b>Ardent Robotics 401(k)</b><span>$6.1M · assets up 38%</span></div>
+        <div class="row"><b>Halden Foods Savings Plan</b><span>$31.0M · new recordkeeper</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">Reach</div><h1>The right people, found for you.</h1><p>The decision-makers at each company, with verified emails and mobile numbers. You only use credits on contacts we actually find.</p></div>
+    <div class="g">
+      <div class="card person a"><div class="av">DR</div><b>D. Reyes</b><span>Chief Financial Officer</span><div class="tags"><span class="tag ok">Verified email</span><span class="tag">Mobile</span></div></div>
+      <div class="card person a" style="--i:1"><div class="av">KM</div><b>K. Moreau</b><span>VP, People</span><div class="tags"><span class="tag ok">Verified email</span><span class="tag">Mobile</span></div></div>
+      <div class="card person a" style="--i:2"><div class="av">TB</div><b>T. Brandt</b><span>Owner and plan trustee</span><div class="tags"><span class="tag ok">Verified email</span></div></div>
+    </div>
+    <div class="ex">Example data</div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">Reach</div><h1>Outreach from your own inbox, sent safely.</h1><p>Campaigns send from your own mailbox, start slow and build up, and pause themselves if emails start bouncing. Already use lemlist, Instantly or Apollo? Send the list there instead.</p></div>
+    <div class="g">
+      <div class="card email a"><div class="hd"><span>From</span><b>you@yourfirm.com</b><span>To</span><b>D. Reyes, CFO</b><span>Subject</span><b>Your 401(k) after the Series B</b></div>
+        <p>Congratulations on the raise. With 140 people and growing, your plan is about to look very different.</p>
+        <p>We work with companies at exactly this stage. Worth a 15-minute call next week?</p></div>
+      <div class="safe">
+        <div class="card ramp a" style="--i:1"><h3>Daily sends, by week</h3>
+          <div class="bars"><i style="--k:0;--h:12%"></i><i style="--k:1;--h:24%"></i><i style="--k:2;--h:36%"></i><i style="--k:3;--h:48%"></i><i style="--k:4;--h:60%"></i><i style="--k:5;--h:60%"></i></div>
+          <div class="bars-l"><span>Week 1: 10 a day</span><span>Up 10 a day each week</span></div></div>
+        <div class="card chk a" style="--i:2"><em>✓</em>Pauses itself on bounces</div>
+        <div class="card chk a" style="--i:3"><em>✓</em>Every email archived in your own mailbox</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">Win</div><h1>Replies sort themselves.</h1><p>AI labels every reply. Interested ones become a deal with a task for the right person, and out-of-office replies don't stop the sequence.</p></div>
+    <div class="g">
+      <div class="replies">
+        <div class="card rep hot a"><p><b>D. Reyes · Keystone Fiberworks</b>“Good timing, we're reviewing the plan this spring. Tuesday works.”</p><span class="tag ok">Interested</span></div>
+        <div class="card rep a" style="--i:1"><p><b>K. Moreau · Ardent Robotics</b>“I'm out until the 14th with limited email access.”</p><span class="tag">Out of office</span></div>
+        <div class="card rep a" style="--i:2"><p><b>T. Brandt · Pinegate Engineering</b>“We're happy with our current advisor.”</p><span class="tag bad">Not now</span></div>
+      </div>
+      <div class="arrow a" style="--i:3">→</div>
+      <div class="card deal a" style="--i:4"><h3>New deal</h3><b>Keystone Fiberworks 401(k)</b><span>$22.8M · Stage: Meeting booked<br>Task for Jordan: prep the plan review for Tuesday</span></div>
+    </div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">Win</div><h1>Won plans land in PlanSync 360.</h1><p>The filings, providers, contacts and every email come with it, so the plan's record is ready on day one.</p></div>
+    <div class="g"><div class="into">
+      <div class="card won a"><span class="tag ok" style="align-self:flex-start">Won</span><b>Keystone Fiberworks 401(k)</b><span>$22.8M · 310 participants</span></div>
+      <div class="arrow a" style="--i:1">→</div>
+      <div class="card rec a" style="--i:2"><div class="rh"><b>PlanSync 360</b><span class="tag">Ready on day one</span></div>
+        <div class="chips"><span>Form 5500 history</span><span>Providers and fees</span><span>Contacts and roles</span><span>Every email and reply</span><span>Peer fee comparison</span><span>Growth trends</span></div></div>
+    </div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">Results <span class="ph">Placeholder</span></div><h1>What advisors have won with it.</h1><p>Replace these with real numbers before using this deck with prospects.</p></div>
+    <div class="g"><div class="stats">
+      <div class="card stat a"><b>[ ]</b><span>new plans found a month</span></div>
+      <div class="card stat a" style="--i:1"><b>[ ]</b><span>meetings booked</span></div>
+      <div class="card stat a" style="--i:2"><b>[ ]</b><span>hours of list-building saved a week</span></div>
+    </div></div>
+  </section>
+
+  <section class="sl center">
+    <img class="logo l a" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync" style="width:320px">
+    <img class="logo d a" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync" style="width:320px">
+    <h2 class="sec-h a" style="--i:1">Your next plan is already in the data.</h2>
+    <p class="t-s a" style="--i:2">We'd love to show you what's in your territory.</p>
+  </section>
+
+  <div class="progress" id="progress"><span class="hint" id="hint">Click or press → to continue</span></div>
+ </div>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), slides = [...document.querySelectorAll('.sl')];
+  const QS = new URLSearchParams(location.search);
+  const PHONE = QS.has('phone') || (!QS.has('deck') && matchMedia('(max-width: 760px)').matches);
+  let pos = 0;
+
+  // Light/dark switch, shared with the other decks through localStorage.
+  const root = document.documentElement, btn = $('theme-btn');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const label = () => { btn.textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+  try { const t = localStorage.getItem('ps-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  label();
+  btn.addEventListener('click', (e) => { e.stopPropagation(); root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('ps-theme', root.dataset.theme); } catch (err) {} label(); });
+  $('ver-pick').addEventListener('click', e => e.stopPropagation());
+
+  if (PHONE) {
+    document.body.classList.add('phone');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+    slides.forEach(s => io.observe(s));
+    return;
+  }
+
+  const fit = () => { const vp = stage.parentElement; stage.style.setProperty('--fit', Math.min(vp.clientWidth / 1600, vp.clientHeight / 900)); };
+  addEventListener('resize', fit); fit();
+  const dots = slides.map((_, k) => {
+    const d = document.createElement('button');
+    d.className = 'pdot'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+    d.addEventListener('click', (e) => { e.stopPropagation(); go(k); });
+    $('progress').insertBefore(d, $('hint'));
+    return d;
+  });
+  function go(n) {
+    pos = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === pos));
+    dots.forEach((d, k) => d.classList.toggle('on', k === pos));
+    $('hint').style.opacity = pos ? 0 : 1;
+  }
+  document.body.addEventListener('click', () => go(pos + 1));
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(pos + 1); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(pos - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+  go(0);
+})();
+</script>
