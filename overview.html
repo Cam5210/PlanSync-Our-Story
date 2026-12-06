@@ -333,7 +333,7 @@ body .on .dockL, body .on .dockR, body .in .dockL, body .in .dockR { opacity: 1;
 .lab { position: absolute; left: 350px; top: -26px; display: flex; flex-direction: column; gap: 2px; padding-left: 26px; opacity: 0; transition: opacity .5s; }
 .on .lab, .in .lab { opacity: 1; transition-delay: calc(var(--d) + .6s); }
 .lab i { position: absolute; left: -40px; top: 50%; width: 56px; border-top: 2px dashed var(--teal-line); }
-.lab small { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+.lab small { white-space: nowrap; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
 .lab b { font-family: var(--display); font-weight: 500; font-size: 34px; color: var(--ink); white-space: nowrap; }
 /* once all three land, the stack glows as one */
 .stack::after { content: ''; position: absolute; left: 70px; top: 120px; width: 240px; height: 340px; border-radius: 50%; background: radial-gradient(closest-side, rgba(27,135,165,.28), transparent); opacity: 0; z-index: 0; }
@@ -358,7 +358,7 @@ body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 1
       <img class="logo l a" style="--i:3" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync">
       <img class="logo d a" style="--i:3" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync">
     </div>
-    <div class="stack" aria-hidden="true"><div class="ly top" style="top:150px;--d:1.5s"><div class="pl"></div><div class="lab"><i></i><small>Grow with every participant</small><b>Viserly</b></div></div><div class="ly mid" style="top:260px;--d:0.9s"><div class="pl"></div><div class="lab"><i></i><small>Win plans</small><b>Prospecting</b></div></div><div class="ly bot" style="top:370px;--d:0.3s"><div class="pl"></div><div class="lab"><i></i><small>Serve plans</small><b>PlanSync 360</b></div></div></div>
+    <div class="stack" aria-hidden="true"><div class="ly top" style="top:150px;--d:1.5s"><div class="pl"></div><div class="lab"><i></i><small>Grow with participants</small><b>Viserly</b></div></div><div class="ly mid" style="top:260px;--d:0.9s"><div class="pl"></div><div class="lab"><i></i><small>Win plans</small><b>Prospecting</b></div></div><div class="ly bot" style="top:370px;--d:0.3s"><div class="pl"></div><div class="lab"><i></i><small>Serve plans</small><b>PlanSync 360</b></div></div></div>
   </section>
 
   <section class="sl">
