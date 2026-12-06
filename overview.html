@@ -358,6 +358,74 @@ body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 1
 .f3lab small { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
 .f3lab b { font-family: var(--display); font-weight: 500; font-size: 36px; } .f3lab span { font-size: 16px; color: var(--ink-2); white-space: nowrap; }
 .f3lab i { width: 0; height: 64px; margin-top: 8px; border-left: 2px dashed var(--teal-line); }
+/* ---------- Slide 2 in 3D: three islands that don't connect ---------- */
+.isl { position: absolute; top: 300px; width: 380px; }
+.isl .it { height: 120px; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, var(--surface), var(--bg)); border: 1px solid var(--line); border-bottom: 0; box-shadow: 0 30px 60px rgba(0,0,0,.12); }
+.isl .if { height: 46px; border-radius: 0 0 14px 14px; background: var(--ink-3); color: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; letter-spacing: .02em; }
+.on .isl { animation: hover 5s ease-in-out infinite; }
+@keyframes hover { 50% { translate: 0 -8px; } }
+.fch { position: absolute; z-index: 2; font-size: 15px; padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); box-shadow: 0 10px 20px rgba(0,0,0,.10); white-space: nowrap; }
+.on .fch { animation: bob 2.4s ease-in-out var(--b) infinite; }
+@keyframes bob { 50% { translate: 0 -6px; } }
+.gapx { position: absolute; top: 340px; width: 140px; height: 40px; }
+.bst { position: absolute; top: 14px; width: 44px; height: 14px; background: var(--line); }
+.bst.l { left: 0; clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%); } .bst.r { right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%); }
+.gapx .xx { position: absolute; left: 50%; top: -58px; margin-left: -18px; width: 36px; height: 36px; border-radius: 50%; background: var(--warn-soft); color: var(--warn); display: grid; place-items: center; font-weight: 700; animation: xp 1.6s ease-in-out infinite; }
+.gapx em { position: absolute; left: -30px; right: -30px; top: -92px; text-align: center; font-style: normal; font-size: 13px; font-weight: 700; color: var(--warn); }
+.pk3 { position: absolute; top: 322px; width: 26px; height: 20px; border-radius: 5px; background: var(--teal); opacity: 0; z-index: 3; }
+.on .pk3 { animation: pk3 3.2s ease-in infinite; }
+@keyframes pk3 { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 42% { transform: translateX(110px); background: var(--teal); opacity: 1; } 52% { background: var(--warn); } 92% { opacity: 0; transform: translate(118px, 170px) rotate(50deg); background: var(--warn); } 100% { opacity: 0; } }
+/* ---------- Problems ---------- */
+.probs, .bens { display: grid; gap: 18px; }
+.probs { grid-template-columns: repeat(4, 320px); } .bens { grid-template-columns: repeat(5, 262px); gap: 14px; }
+.pb, .bn { padding: 0 0 22px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.pb > b, .bn > b { padding: 0 20px; font-size: 19px; } .pb > span, .bn > span { padding: 0 20px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.pv, .bv { height: 160px; margin-bottom: 12px; display: grid; place-items: center; background: var(--warn-soft); position: relative; overflow: hidden; }
+.bv { background: var(--teal-soft); }
+.clock { width: 104px; } .clock circle { fill: var(--surface); stroke: var(--warn); stroke-width: 5; } .clock path { stroke: var(--warn); stroke-width: 5; stroke-linecap: round; transform-origin: 50px 50px; }
+.on .clock .mh, .in .clock .mh { animation: spin 1.2s linear infinite; } .on .clock .hh, .in .clock .hh { animation: spin 14s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.vers { display: flex; flex-direction: column; gap: 6px; width: 78%; }
+.vers div { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: var(--surface); font-size: 13px; }
+.vers span { color: var(--ink-3); } .vers b { color: var(--warn); }
+.on .vers div, .in .vers div { animation: jitter 2.4s ease-in-out infinite; } .vers div:nth-child(2) { animation-delay: .8s !important; } .vers div:nth-child(3) { animation-delay: 1.6s !important; }
+@keyframes jitter { 0%, 20%, 100% { box-shadow: none; } 10% { box-shadow: 0 0 0 2px var(--warn); } }
+.leak { position: absolute; inset: 0; }
+.leak::before { content: ''; position: absolute; left: 12%; right: 12%; top: 26px; height: 40px; border: 2px solid var(--warn); border-top: 0; border-radius: 0 0 10px 10px; border-bottom-style: dashed; }
+.leak i { position: absolute; left: var(--x); top: 40px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); opacity: 0; }
+.on .leak i, .in .leak i { animation: leak 3s ease-in var(--d) infinite; }
+@keyframes leak { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 35% { background: var(--teal); } 50% { background: var(--warn); } 100% { opacity: 0; transform: translateY(110px); background: var(--warn); } }
+.leak span { position: absolute; right: 14px; bottom: 10px; font-size: 12px; font-weight: 700; color: var(--warn); }
+.hire { display: flex; gap: 6px; } .hire svg { width: 34px; fill: var(--warn); opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; transition-delay: calc(var(--k) * .35s + .9s); }
+.on .hire svg, .in .hire svg { opacity: 1; transform: none; }
+/* ---------- Benefits ---------- */
+.mq { width: 84%; padding: 9px 12px; margin-bottom: 26px; border-radius: 9px; background: var(--surface); border: 2px solid var(--teal); font-size: 13px; box-sizing: border-box; }
+.mq .type { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; vertical-align: bottom; font-style: normal; border-right: 2px solid var(--teal); }
+.on .mq .type, .in .mq .type { animation: typing 1.6s steps(28) .8s forwards, caret .8s step-end 5; }
+.hit { position: absolute; bottom: 18px; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--teal); color: #fff; opacity: 0; transform: scale(.6); transition: opacity .3s 2.6s, transform .4s cubic-bezier(.3,1.6,.5,1) 2.6s; }
+.on .hit, .in .hit { opacity: 1; transform: none; }
+.hub { width: 190px; } .hub path { stroke: var(--teal-line); stroke-width: 2.5; stroke-dasharray: 4 5; }
+.hub .core { fill: var(--teal); } .hub .u { fill: var(--surface); stroke: var(--teal); stroke-width: 3; }
+.on .hub .u, .in .hub .u { animation: lightu 3s ease-in-out infinite; animation-delay: calc(var(--k) * .3s + 1s); }
+@keyframes lightu { 0%, 30%, 100% { fill: var(--surface); } 12% { fill: var(--teal); } }
+.on .hub path, .in .hub path { animation: dash 1s linear infinite; }
+.rep { width: 64%; height: 120px; padding: 12px; box-sizing: border-box; background: var(--surface); border-radius: 8px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 7px; position: relative; }
+.rep > i { height: 6px; border-radius: 3px; background: var(--line); }
+.rep i { opacity: 0; transition: opacity .3s; transition-delay: calc(var(--k) * .25s + .8s); }
+.on .rep i, .in .rep i { opacity: 1; }
+.bars3 { flex: 1; display: flex; align-items: flex-end; gap: 6px; } .bars3 i { flex: 1; height: var(--h); background: var(--teal); border-radius: 3px 3px 0 0; }
+.rep .ok { position: absolute; right: -14px; top: -10px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--ok); color: #fff; opacity: 0; transform: scale(.5) rotate(-8deg); transition: opacity .3s 2.7s, transform .4s cubic-bezier(.3,1.6,.5,1) 2.7s; }
+.on .rep .ok, .in .rep .ok { opacity: 1; transform: rotate(-8deg); }
+.chat { width: 86%; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+.chat .qq { align-self: flex-end; padding: 7px 10px; border-radius: 10px 10px 2px 10px; background: var(--teal); color: #fff; max-width: 85%; }
+.chat .aa { align-self: flex-start; padding: 7px 10px; border-radius: 10px 10px 10px 2px; background: var(--surface); font-weight: 600; opacity: 0; transform: translateY(6px); transition: opacity .4s 1.8s, transform .4s 1.8s; }
+.chat .aa em { font-style: normal; font-weight: 400; color: var(--teal); }
+.on .chat .aa, .in .chat .aa { opacity: 1; transform: none; }
+.crowd { display: grid; grid-template-columns: repeat(7, 16px); gap: 8px; }
+.crowd i { width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--teal-line); box-sizing: border-box; transition: background .3s, border-color .3s, box-shadow .3s; transition-delay: calc(var(--k) * 60ms + .8s); }
+.on .crowd i, .in .crowd i { background: var(--teal); border-color: var(--teal); }
+.on .crowd i.won, .in .crowd i.won { background: var(--ok); border-color: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); transition-delay: calc(var(--k) * 60ms + 2.6s); }
+body.phone .probs, body.phone .bens { grid-template-columns: 1fr; gap: 12px; }
 .gate { position: absolute; left: 846px; top: 234px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--surface); border: 2px solid var(--teal); box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; color: var(--teal); white-space: nowrap; }
 .gate svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 2.2; }
 .cv .iout.ben { width: 420px; height: 88px; padding: 14px 20px; justify-content: center; gap: 4px; }
@@ -383,12 +451,22 @@ body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 1
 
   <section class="sl">
     <div class="cap"><div class="eb">Today</div><h1>Most practices run on separate systems that don't talk.</h1><p>Prospecting lives in one place, plan data in another and participant outreach in a third. Data gets typed in again at every step, and opportunities fall through the gaps.</p></div>
-    <div class="g"><div class="cv dk" style="width:1420px;height:400px"><div class="card cl a" style="left:0px;--i:0"><h3>Winning plans</h3><span class="ch" style="left:24px;top:90px;--r:-4deg">Bought lists</span><span class="ch" style="left:190px;top:120px;--r:3deg">DOL filings</span><span class="ch" style="left:40px;top:170px;--r:2deg">Email tools</span><span class="ch" style="left:150px;top:215px;--r:-3deg">LinkedIn searches</span></div><div class="card cl a" style="left:520px;--i:2"><h3>Serving plans</h3><span class="ch" style="left:30px;top:95px;--r:3deg">CRM</span><span class="ch" style="left:150px;top:90px;--r:-3deg">Spreadsheets</span><span class="ch" style="left:36px;top:150px;--r:-2deg">Recordkeeper portals</span><span class="ch" style="left:260px;top:160px;--r:5deg">PDFs</span><span class="ch" style="left:110px;top:215px;--r:2deg">Email threads</span></div><div class="card cl a" style="left:1040px;--i:4"><h3>Participants</h3><span class="ch" style="left:30px;top:95px;--r:-3deg">Mail merge</span><span class="ch" style="left:90px;top:145px;--r:2deg">Recordkeeper call centers</span><span class="ch" style="left:30px;top:205px;--r:-2deg">Rollovers tracked by hand</span></div><div class="brk a" style="left:380px;--i:1"><i class="ln"></i><span class="xx">✕</span><i class="ln"></i><em>Typed in again</em></div><div class="pkt" style="left:330px;animation-delay:0.0s"></div><div class="brk a" style="left:900px;--i:3"><i class="ln"></i><span class="xx">✕</span><i class="ln"></i><em>Typed in again</em></div><div class="pkt" style="left:850px;animation-delay:1.6s"></div></div><div class="sys3 pho">
+    <div class="g"><div class="cv dk s3d" style="width:1420px;height:520px"><div class="isl a" style="left:0px;--i:0"><div class="it"></div><div class="if">Winning plans</div></div><span class="fch a" style="left:30px;top:175px;--i:1;--b:0.0s">Bought lists</span><span class="fch a" style="left:200px;top:210px;--i:1;--b:0.7s">DOL filings</span><span class="fch a" style="left:50px;top:260px;--i:1;--b:1.4s">Email tools</span><span class="fch a" style="left:170px;top:295px;--i:1;--b:2.1s">LinkedIn searches</span><div class="isl a" style="left:520px;--i:2"><div class="it"></div><div class="if">Serving plans</div></div><span class="fch a" style="left:550px;top:175px;--i:3;--b:0.4s">CRM</span><span class="fch a" style="left:670px;top:200px;--i:3;--b:1.1s">Spreadsheets</span><span class="fch a" style="left:540px;top:250px;--i:3;--b:1.8s">Recordkeeper portals</span><span class="fch a" style="left:790px;top:260px;--i:3;--b:0.1s">PDFs</span><span class="fch a" style="left:630px;top:300px;--i:3;--b:0.8s">Email threads</span><div class="isl a" style="left:1040px;--i:4"><div class="it"></div><div class="if">Participants</div></div><span class="fch a" style="left:1070px;top:180px;--i:5;--b:0.8s">Mail merge</span><span class="fch a" style="left:1110px;top:230px;--i:5;--b:1.5s">Recordkeeper call centers</span><span class="fch a" style="left:1060px;top:290px;--i:5;--b:2.2s">Rollovers tracked by hand</span><div class="gapx a" style="left:380px;--i:2"><div class="bst l"></div><div class="bst r"></div><span class="xx">✕</span><em>Typed in again</em></div><div class="pk3" style="left:325px;animation-delay:0.0s"></div><div class="gapx a" style="left:900px;--i:4"><div class="bst l"></div><div class="bst r"></div><span class="xx">✕</span><em>Typed in again</em></div><div class="pk3" style="left:845px;animation-delay:1.6s"></div></div><div class="sys3 pho">
       <div class="card sys a"><h3>Winning plans</h3><div class="chips"><span>Bought lists</span><span>DOL filings</span><span>Email tools</span></div></div>
       <div class="gap a" style="--i:1">✕</div>
       <div class="card sys a" style="--i:2"><h3>Serving plans</h3><div class="chips"><span>CRM</span><span>Spreadsheets</span><span>Recordkeeper portals</span><span>PDFs</span></div></div>
       <div class="gap a" style="--i:3">✕</div>
       <div class="card sys a" style="--i:4"><h3>Participants</h3><div class="chips"><span>Mail merge</span><span>Recordkeeper call centers</span><span>Rollovers tracked by hand</span></div></div>
+    </div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">What it costs</div><h1>Disconnected systems quietly cost you.</h1><p>Every gap between systems turns into lost hours, wrong numbers and missed opportunities.</p></div>
+    <div class="g"><div class="probs">
+      <div class="card pb a"><div class="pv"><svg class="clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path class="hh" d="M50 50 L50 24"/><path class="mh" d="M50 50 L72 50"/></svg></div><b>Hours lost to re-typing</b><span>The same plan data keyed into three systems, every week.</span></div>
+      <div class="card pb a" style="--i:1"><div class="pv"><div class="vers"><div><span>CRM</span><b>4% match</b></div><div><span>Spreadsheet</span><b>3% match</b></div><div><span>Last report</span><b>4% up to 6%</b></div></div></div><b>Three versions of the truth</b><span>Nobody is sure which number is current.</span></div>
+      <div class="card pb a" style="--i:2"><div class="pv"><div class="leak"><i style="--x:18%;--d:0s"></i><i style="--x:38%;--d:.5s"></i><i style="--x:58%;--d:1s"></i><i style="--x:78%;--d:1.5s"></i><i style="--x:28%;--d:2s"></i><i style="--x:68%;--d:2.5s"></i><span>Rollovers</span></div></div><b>Opportunities slip through</b><span>Job changes and retirements are spotted too late.</span></div>
+      <div class="card pb a" style="--i:3"><div class="pv"><div class="hire"><svg viewBox="0 0 24 24" style="--k:0"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg><svg viewBox="0 0 24 24" style="--k:1"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg><svg viewBox="0 0 24 24" style="--k:2"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg><svg viewBox="0 0 24 24" style="--k:3"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg><svg viewBox="0 0 24 24" style="--k:4"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/></svg></div></div><b>Growth means hiring</b><span>More plans means more people doing data entry.</span></div>
     </div></div>
   </section>
 
@@ -430,6 +508,17 @@ body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 1
       <div class="iocol">
         <div class="ioh a" style="--i:6">Out, to what you connect</div><div class="card iout a" style="--i:6"><b>Your whole team</b><span>Everyone works from the same record, not copies.</span></div><div class="card iout a" style="--i:7"><b>Your CRM and other systems</b><span>Plan data flows to where your team already works.</span></div><div class="card iout a" style="--i:8"><b>Reports, built in minutes</b><span>Straight from the record, no copying between systems.</span></div><div class="card iout a" style="--i:9"><b>Instant answers across every plan</b><span>One question across every plan, answered in seconds.</span></div><div class="card iout hot a" style="--i:10"><b>Your team's AI tools</b><span>ChatGPT, Claude and Copilot know every plan.</span></div>
       </div>
+    </div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">What one record makes possible</div><h1>Once the data is in one place, everything gets easier.</h1><p>The same live record answers questions, feeds your whole team, builds your reports, informs your AI tools and reaches every participant.</p></div>
+    <div class="g"><div class="bens">
+      <div class="card bn a"><div class="bv"><div class="mq"><i class="type">Low match and no auto-enroll</i></div><span class="hit">12 plans</span></div><b>Instantly queryable</b><span>Ask across every plan and get the answer in seconds.</span></div>
+      <div class="card bn a" style="--i:1"><div class="bv"><svg class="hub" viewBox="0 0 200 130"><path d="M100 65 L35 25"/><path d="M100 65 L165 25"/><path d="M100 65 L25 100"/><path d="M100 65 L175 100"/><path d="M100 65 L100 118"/><circle class="core" cx="100" cy="65" r="16"/><circle class="u" cx="35" cy="25" r="10" style="--k:0"/><circle class="u" cx="165" cy="25" r="10" style="--k:1"/><circle class="u" cx="25" cy="100" r="10" style="--k:2"/><circle class="u" cx="175" cy="100" r="10" style="--k:3"/><circle class="u" cx="100" cy="118" r="10" style="--k:4"/></svg></div><b>Shared across your firm</b><span>Advisors, service and compliance work from the same data.</span></div>
+      <div class="card bn a" style="--i:2"><div class="bv"><div class="rep"><i style="--k:0;width:70%"></i><i style="--k:1;width:90%"></i><div class="bars3"><i style="--k:2;--h:40%"></i><i style="--k:3;--h:70%"></i><i style="--k:4;--h:55%"></i><i style="--k:5;--h:90%"></i></div><i style="--k:6;width:60%"></i><span class="ok">✓ Ready</span></div></div><b>Reporting runs itself</b><span>Reports build straight from the record, ready in minutes.</span></div>
+      <div class="card bn a" style="--i:3"><div class="bv"><div class="chat"><div class="qq">What's the vesting schedule for this plan?</div><div class="aa">6-year graded <em>· p. 14</em></div></div></div><b>Your AI tools know every plan</b><span>ChatGPT, Claude and Copilot answer from the record.</span></div>
+      <div class="card bn a" style="--i:4"><div class="bv"><div class="crowd"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5" class="won"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13" class="won"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22" class="won"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i></div></div><b>Education and rollovers at scale</b><span>Reach every participant at the right moment, from your inbox.</span></div>
     </div></div>
   </section>
 
