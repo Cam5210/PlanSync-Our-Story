@@ -200,6 +200,79 @@ body.phone .stats { flex-direction: column; gap: 12px; }
 body.phone .stat b { font-size: 44px; }
 body.phone .rep p { font-size: 15px; }
 body.phone .email { font-size: 15px; }
+/* ---------- Motion (both views: .on in the deck, .in on a phone) ---------- */
+/* 1 · sources tilt and go stale */
+.srcs .src:nth-child(1) { rotate: -1.5deg; } .srcs .src:nth-child(2) { rotate: 1.2deg; } .srcs .src:nth-child(3) { rotate: 1deg; } .srcs .src:nth-child(4) { rotate: -1.2deg; }
+.src .tag.bad { opacity: 0; transform: scale(.6); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.on .src .tag.bad, .in .src .tag.bad { opacity: 1; transform: none; }
+.srcs .src:nth-child(1) .tag { transition-delay: 1.1s; } .srcs .src:nth-child(2) .tag { transition-delay: 1.4s; } .srcs .src:nth-child(3) .tag { transition-delay: 1.7s; } .srcs .src:nth-child(4) .tag { transition-delay: 2s; }
+/* 2 · the timeline line runs out; the competitor's call rings */
+.tl::after { content: ''; position: absolute; left: 30px; top: 22px; height: 3px; width: 0; background: linear-gradient(90deg, var(--teal) 55%, var(--warn) 75%); transition: width 2.6s ease-in-out .3s; }
+.on .tl::after, .in .tl::after { width: calc(100% - 60px); }
+.tl .dot { z-index: 1; }
+.tl .st.bad .dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--warn); opacity: 0; }
+.on .tl .st.bad .dot::after, .in .tl .st.bad .dot::after { animation: ringout 1.6s ease-out 2.6s infinite; }
+@keyframes ringout { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
+/* 5 · the flow: a highlight runs down the chain */
+.on .fs, .in .fs { animation: run 5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .35s + 1.6s); }
+@keyframes run { 0%, 14%, 100% { box-shadow: var(--shadow); transform: none; } 6% { box-shadow: 0 0 0 4px var(--teal-soft), 0 16px 44px rgba(15,116,144,.3); transform: translateY(-3px); } }
+/* 6 · the query types itself, then results arrive */
+.q .type { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; vertical-align: bottom; border-right: 2px solid var(--teal); }
+.on .q .type, .in .q .type { animation: typing 1.8s steps(48) .5s forwards, caret .8s step-end 6; }
+@keyframes typing { to { max-width: 720px; } } @keyframes caret { 50% { border-color: transparent; } }
+.res tr.a { transition-delay: calc(var(--i) * 160ms + 2.3s); }
+.q .ai { opacity: 0; transition: opacity .4s 2.2s; } .on .q .ai, .in .q .ai { opacity: 1; }
+/* 7 · funding: a live ping on each company */
+.fund .co { position: relative; padding-left: 20px; }
+.fund .co::before, .fund .co::after { content: ''; position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--ok); }
+.on .fund .co::after, .in .fund .co::after { animation: ping 1.8s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(3); opacity: 0; } }
+/* arrows carry a moving dot */
+.arrow.flowing { position: relative; width: 70px; height: 4px; font-size: 0; background: linear-gradient(90deg, transparent, var(--teal-line)); border-radius: 2px; }
+.arrow.flowing::before { content: ''; position: absolute; right: -2px; top: -6px; border: 8px solid transparent; border-left: 10px solid var(--teal-line); border-right: 0; }
+.arrow.flowing::after { content: ''; position: absolute; left: 0; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); }
+.on .arrow.flowing::after, .in .arrow.flowing::after { animation: travel 1.4s ease-in-out infinite; }
+@keyframes travel { 0% { left: 0; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { left: 58px; opacity: 0; } }
+/* 8 · trigger actions tick off; the morning email fills */
+.rule ul { list-style: none; padding-left: 4px; }
+.rule li::before { content: '✓'; display: inline-block; width: 26px; color: var(--ok); font-weight: 700; opacity: 0; transform: scale(.3); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.on .rule li::before, .in .rule li::before { opacity: 1; transform: none; }
+.rule li:nth-child(1)::before { transition-delay: .9s; } .rule li:nth-child(2)::before { transition-delay: 1.3s; } .rule li:nth-child(3)::before { transition-delay: 1.7s; } .rule li:nth-child(4)::before { transition-delay: 2.1s; }
+.mail .row { opacity: 0; transform: translateX(16px); transition: opacity .4s, transform .5s; }
+.on .mail .row, .in .mail .row { opacity: 1; transform: none; }
+.mail .row:nth-of-type(1) { transition-delay: 2.4s; } .mail .row:nth-of-type(2) { transition-delay: 2.7s; } .mail .row:nth-of-type(3) { transition-delay: 3s; }
+/* 9 · contacts: a search spinner, then the verified tags pop in */
+.av { position: relative; }
+.av::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--teal); opacity: 0; }
+.on .av::after, .in .av::after { animation: seek 1.4s linear .5s 1 both; }
+@keyframes seek { 0% { opacity: 1; transform: rotate(0); } 90% { opacity: 1; transform: rotate(900deg); } 100% { opacity: 0; transform: rotate(1000deg); } }
+.person .tags .tag { opacity: 0; transform: scale(.6); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); transition-delay: calc(var(--i, 0) * 140ms + 1.9s); }
+.on .person .tags .tag, .in .person .tags .tag { opacity: 1; transform: none; }
+/* 10 · the email sends */
+.sendst { position: relative; height: 22px; margin-top: 6px; font-size: 14px; font-weight: 600; }
+.sendst span { position: absolute; left: 0; top: 0; transition: opacity .4s; }
+.sendst .s1 { color: var(--ink-3); } .sendst .s2 { color: var(--ok); opacity: 0; }
+.on .sendst .s1, .in .sendst .s1 { opacity: 0; transition-delay: 2s; } .on .sendst .s2, .in .sendst .s2 { opacity: 1; transition-delay: 2.1s; }
+/* 11 · replies get labelled, the interested one lights up */
+.rep .tag { opacity: 0; transform: scale(.6); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.on .rep .tag, .in .rep .tag { opacity: 1; transform: none; }
+.rep:nth-child(1) .tag { transition-delay: 1.2s; } .rep:nth-child(2) .tag { transition-delay: 1.5s; } .rep:nth-child(3) .tag { transition-delay: 1.8s; }
+.rep.hot { transition: opacity .5s, transform .6s, box-shadow .5s 2.2s, border-color .5s 2.2s; border-color: var(--line); }
+.on .rep.hot, .in .rep.hot { border-color: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft), var(--shadow); }
+/* 12 · the record fills in */
+.rec .chips span { opacity: 0; transform: scale(.9); transition: opacity .4s, transform .4s; }
+.on .rec .chips span, .in .rec .chips span { opacity: 1; transform: none; }
+.rec .chips span:nth-child(1) { transition-delay: 1.4s; } .rec .chips span:nth-child(2) { transition-delay: 1.6s; } .rec .chips span:nth-child(3) { transition-delay: 1.8s; } .rec .chips span:nth-child(4) { transition-delay: 2s; } .rec .chips span:nth-child(5) { transition-delay: 2.2s; } .rec .chips span:nth-child(6) { transition-delay: 2.4s; }
+/* 13 · "Yours" pulses */
+.stat:nth-child(2) { position: relative; }
+.on .stat:nth-child(2), .in .stat:nth-child(2) { animation: lit2 2.4s ease-in-out 2s infinite; }
+@keyframes lit2 { 50% { box-shadow: 0 0 0 6px var(--teal-soft), var(--shadow); } }
+body.phone .arrow.flowing { width: 4px; height: 50px; margin: 0 auto; background: linear-gradient(180deg, transparent, var(--teal-line)); transform: none; }
+body.phone .arrow.flowing::before { right: auto; left: -6px; top: auto; bottom: -4px; border: 8px solid transparent; border-top: 10px solid var(--teal-line); border-bottom: 0; }
+body.phone .arrow.flowing::after { left: -4px; }
+body.phone .on .arrow.flowing::after, body.phone .in .arrow.flowing::after { animation-name: travelv; }
+@keyframes travelv { 0% { top: 0; opacity: 0; } 20%, 80% { opacity: 1; } 100% { top: 38px; opacity: 0; } }
+body.phone .q .type { white-space: normal; max-width: none; border: 0; animation: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; } }
 </style>
 
@@ -249,7 +322,7 @@ body.phone .email { font-size: 15px; }
   <section class="sl">
     <div class="cap"><div class="eb">Find</div><h1>1.09M plans, searchable in plain English.</h1><p>Every plan that files a Form 5500. Describe the plans you want and get the list in seconds: size, location, providers, fees and growth, straight from the filings.</p></div>
     <div class="g"><div class="card search a">
-      <div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><i>401(k) plans within 25 miles, $10–50M, assets up 20% in 3 years</i><span class="tag ai">AI filter</span></div>
+      <div class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><i class="type">401(k) plans within 25 miles, $10–50M, assets up 20% in 3 years</i><span class="tag ai">AI filter</span></div>
       <table class="res">
         <tr><th>Plan</th><th>Location</th><th>Assets</th><th>Participants</th><th>3-yr growth</th></tr>
         <tr class="a" style="--i:1"><td>Northfield Tooling 401(k)</td><td>12 mi</td><td>$38.2M</td><td>412</td><td class="up">+31%</td></tr>
@@ -279,7 +352,7 @@ body.phone .email { font-size: 15px; }
         <div class="ln"><b>Then</b></div>
         <ul><li>Add it to “Funded this quarter”</li><li>Find the decision-makers</li><li>Create a deal for Jordan</li><li>Draft the intro email for review</li></ul>
       </div>
-      <div class="arrow a" style="--i:1">→</div>
+      <div class="arrow flowing a" style="--i:1">→</div>
       <div class="card mail a" style="--i:2"><h3>7:00 am · your inbox</h3>
         <div class="sub">Good morning. 3 plans matched overnight.</div>
         <div class="row"><b>Keystone Fiberworks 401(k)</b><span>$22.8M · raised $41M</span></div>
@@ -304,7 +377,7 @@ body.phone .email { font-size: 15px; }
     <div class="g">
       <div class="card email a"><div class="hd"><span>From</span><b>you@yourfirm.com</b><span>To</span><b>D. Reyes, CFO</b><span>Subject</span><b>Your 401(k) after the Series B</b></div>
         <p>Congratulations on the raise. With 140 people and growing, your plan is about to look very different.</p>
-        <p>We work with companies at exactly this stage. Worth a 15-minute call next week?</p></div>
+        <p>We work with companies at exactly this stage. Worth a 15-minute call next week?</p><div class="sendst"><span class="s1">Sending…</span><span class="s2">✓ Sent from your own mailbox</span></div></div>
       <div class="safe">
         <div class="card ramp a" style="--i:1"><h3>Daily sends, by week</h3>
           <div class="bars"><i style="--k:0;--h:12%"></i><i style="--k:1;--h:24%"></i><i style="--k:2;--h:36%"></i><i style="--k:3;--h:48%"></i><i style="--k:4;--h:60%"></i><i style="--k:5;--h:60%"></i></div>
@@ -323,8 +396,8 @@ body.phone .email { font-size: 15px; }
         <div class="card rep a" style="--i:1"><p><b>K. Moreau · Ardent Robotics</b>“I'm out until the 14th with limited email access.”</p><span class="tag">Out of office</span></div>
         <div class="card rep a" style="--i:2"><p><b>T. Brandt · Pinegate Engineering</b>“We're happy with our current advisor.”</p><span class="tag bad">Not now</span></div>
       </div>
-      <div class="arrow a" style="--i:3">→</div>
-      <div class="card deal a" style="--i:4"><h3>New deal</h3><b>Keystone Fiberworks 401(k)</b><span>$22.8M · Stage: Meeting booked<br>Task for Jordan: prep the plan review for Tuesday</span></div>
+      <div class="arrow flowing a" style="--i:3">→</div>
+      <div class="card deal a" style="--i:4;transition-delay:2.6s"><h3>New deal</h3><b>Keystone Fiberworks 401(k)</b><span>$22.8M · Stage: Meeting booked<br>Task for Jordan: prep the plan review for Tuesday</span></div>
     </div>
   </section>
 
@@ -332,7 +405,7 @@ body.phone .email { font-size: 15px; }
     <div class="cap"><div class="eb">Win</div><h1>Won plans land in PlanSync 360.</h1><p>The filings, providers, contacts and every email come with it, so the plan's record is ready on day one.</p></div>
     <div class="g"><div class="into">
       <div class="card won a"><span class="tag ok" style="align-self:flex-start">Won</span><b>Keystone Fiberworks 401(k)</b><span>$22.8M · 310 participants</span></div>
-      <div class="arrow a" style="--i:1">→</div>
+      <div class="arrow flowing a" style="--i:1">→</div>
       <div class="card rec a" style="--i:2"><div class="rh"><b>PlanSync 360</b><span class="tag">Ready on day one</span></div>
         <div class="chips"><span>Form 5500 history</span><span>Providers and fees</span><span>Contacts and roles</span><span>Every email and reply</span><span>Peer fee comparison</span><span>Growth trends</span></div></div>
     </div></div>
@@ -341,7 +414,7 @@ body.phone .email { font-size: 15px; }
   <section class="sl">
     <div class="cap"><div class="eb">Your territory</div><h1>1.09M plans. How many are in your territory?</h1><p>Every advisor's map is different, so we pull the count for yours live, in the meeting.</p></div>
     <div class="g"><div class="stats">
-      <div class="card stat a"><b>1.09M</b><span>plans that file a Form 5500</span></div>
+      <div class="card stat a"><b data-count="1.09">1.09M</b><span>plans that file a Form 5500</span></div>
       <div class="card stat a" style="--i:1"><b>Yours</b><span>pulled live for your territory</span></div>
     </div></div>
   </section>
@@ -373,9 +446,11 @@ body.phone .email { font-size: 15px; }
   btn.addEventListener('click', (e) => { e.stopPropagation(); root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('ps-theme', root.dataset.theme); } catch (err) {} label(); });
   $('ver-pick').addEventListener('click', e => e.stopPropagation());
 
+  // 1.09M counts up from zero when its slide shows.
+  function countUp(sl) { sl.querySelectorAll('[data-count]').forEach(el => { const end = +el.dataset.count, t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0 - 400) / 1400); el.textContent = (end * (k < 0 ? 0 : 1 - Math.pow(1 - k, 3))).toFixed(2) + 'M'; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }); }
   if (PHONE) {
     document.body.classList.add('phone');
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); countUp(e.target); io.unobserve(e.target); } }), { threshold: .2 });
     slides.forEach(s => io.observe(s));
     return;
   }
@@ -393,6 +468,7 @@ body.phone .email { font-size: 15px; }
     pos = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, k) => s.classList.toggle('on', k === pos));
     dots.forEach((d, k) => d.classList.toggle('on', k === pos));
+    countUp(slides[pos]);
     $('hint').style.opacity = pos ? 0 : 1;
   }
   document.body.addEventListener('click', () => go(pos + 1));
