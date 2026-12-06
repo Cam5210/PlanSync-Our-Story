@@ -342,6 +342,19 @@ body .on .dockL, body .on .dockR, body .in .dockL, body .in .dockR { opacity: 1;
 body.phone .hero { flex-direction: column; align-items: stretch; text-align: left; gap: 10px; }
 body.phone .hx { width: auto; gap: 12px; } body.phone .hx .sec-h { font-size: 40px; } body.phone .hx .logo { margin: 4px 0 0; width: 150px; }
 body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 10px 0 -238px; }
+/* ---------- Slide 3: modules sit on the record (isometric, like the title) ---------- */
+.iso .slab { position: absolute; left: 700px; top: 250px; width: 1000px; height: 250px; margin: -125px 0 0 -500px; border-radius: 40px; transform: rotateX(64deg) rotateZ(-45deg); background: linear-gradient(135deg, rgba(15,116,144,.16), rgba(15,116,144,.30)); border: 2px solid var(--teal-line); box-shadow: 16px 16px 0 rgba(15,116,144,.25); display: grid; place-items: center; }
+.iso .slab span { font-family: var(--display); font-size: 64px; color: var(--teal); opacity: .55; letter-spacing: .02em; white-space: nowrap; }
+.iso .wires .axis { stroke-dasharray: 2 10; stroke-linecap: round; stroke-width: 4; opacity: .8; }
+.mblk { position: absolute; width: 0; height: 0; opacity: 0; z-index: 2; }
+.on .mblk { animation: drop .9s cubic-bezier(.3,1.35,.5,1) var(--d) both; }
+.mblk .pl { left: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 26px; transform: rotateX(64deg) rotateZ(-45deg); box-shadow: 12px 12px 0 var(--e); }
+.mlab { position: absolute; width: 300px; text-align: right; display: flex; flex-direction: column; gap: 3px; opacity: 0; transition: opacity .5s; }
+.on .mlab { opacity: 1; transition-delay: calc(var(--d) + .6s); }
+.mlab small { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); white-space: nowrap; }
+.mlab b { font-family: var(--display); font-weight: 500; font-size: 34px; } .mlab span { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.slabcap { position: absolute; left: 960px; top: 330px; width: 440px; display: flex; flex-direction: column; gap: 6px; }
+.slabcap b { font-size: 22px; } .slabcap span { font-size: 16px; line-height: 1.45; color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; } }
 </style>
 
@@ -374,22 +387,7 @@ body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 1
 
   <section class="sl">
     <div class="cap"><div class="eb">PlanSync</div><h1>One system for the whole practice.</h1><p>Every plan has one live record. Prospecting fills it, your team serves from it, and participant outreach runs on it.</p></div>
-    <div class="g"><div class="cv dk" style="width:1420px;height:470px">
-  <svg class="wires" viewBox="0 0 1420 470" aria-hidden="true">
-    <path id="w3a" d="M200 190 L200 380"/><path id="w3b" d="M710 190 L710 380"/><path id="w3c" d="M1220 190 L1220 380"/>
-    <path class="dash" d="M406 95 L504 95"/><path class="dash" d="M916 95 L1014 95"/>
-    <circle class="pd" r="6"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#w3a"/></animateMotion></circle>
-    <circle class="pd up" r="6"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w3a"/></animateMotion></circle>
-    <circle class="pd up" r="6"><animateMotion dur="2.2s" begin=".4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w3b"/></animateMotion></circle>
-    <circle class="pd" r="6"><animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite"><mpath href="#w3b"/></animateMotion></circle>
-    <circle class="pd up" r="6"><animateMotion dur="2.2s" begin=".8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w3c"/></animateMotion></circle>
-    <circle class="pd" r="6"><animateMotion dur="2.2s" begin="1.9s" repeatCount="indefinite"><mpath href="#w3c"/></animateMotion></circle>
-  </svg>
-  <div class="card mod m3 a" style="left:0;--i:0;--p:0s"><small>Win plans</small><b>Prospecting</b><span>Find, watch and reach the plans worth calling, from your own inbox.</span></div>
-  <div class="card mod m3 a" style="left:510px;--i:1;--p:1s"><small>Serve plans</small><b>PlanSync 360</b><span>Reports, reviews, tasks and AI on every plan you serve.</span></div>
-  <div class="card mod m3 a" style="left:1020px;--i:2;--p:2s"><small>Grow with participants</small><b>Viserly</b><span>Payroll-driven education and rollovers, from your own inbox.</span></div>
-  <div class="card base b3 a" style="--i:4">One live record for every plan <span>· fed automatically, usable everywhere</span></div>
-</div><div class="os pho">
+    <div class="g"><div class="cv dk iso" style="width:1420px;height:520px"><div class="slab a" style="--i:0"><span>One live record</span></div><svg class="wires" viewBox="0 0 1420 520" aria-hidden="true"><path id="ax" d="M467 353 L933 147" class="axis"/><path id="dn0" d="M467 291 L467 353"/><path id="dn1" d="M700 188 L700 250"/><path id="dn2" d="M933 85 L933 147"/><circle class="pd" r="5"><animateMotion dur="1.6s" begin="2.2s" repeatCount="indefinite"><mpath href="#dn0"/></animateMotion></circle><circle class="pd up" r="5"><animateMotion dur="1.6s" begin="2.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#dn0"/></animateMotion></circle><circle class="pd" r="5"><animateMotion dur="1.6s" begin="2.7s" repeatCount="indefinite"><mpath href="#dn1"/></animateMotion></circle><circle class="pd up" r="5"><animateMotion dur="1.6s" begin="3.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#dn1"/></animateMotion></circle><circle class="pd" r="5"><animateMotion dur="1.6s" begin="3.2s" repeatCount="indefinite"><mpath href="#dn2"/></animateMotion></circle><circle class="pd up" r="5"><animateMotion dur="1.6s" begin="3.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#dn2"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="3s" begin="2.4s" repeatCount="indefinite"><mpath href="#ax"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="3s" begin="3.4s" repeatCount="indefinite"><mpath href="#ax"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="3s" begin="4.4s" repeatCount="indefinite"><mpath href="#ax"/></animateMotion></circle></svg><div class="mblk" style="left:467px;top:273px;--c:#1B87A5;--e:#126A82;--d:0.5s"><div class="pl"></div></div><div class="mlab" style="left:87px;top:233px;--d:0.5s"><small>Win plans</small><b>Prospecting</b><span>Find, watch and reach the plans worth calling</span></div><div class="mblk" style="left:700px;top:170px;--c:#0F5E75;--e:#093F50;--d:0.9s"><div class="pl"></div></div><div class="mlab" style="left:320px;top:130px;--d:0.9s"><small>Serve plans</small><b>PlanSync 360</b><span>Reports, reviews, tasks and AI on every plan</span></div><div class="mblk" style="left:933px;top:67px;--c:#7FCCDF;--e:#4BA6BE;--d:1.3s"><div class="pl"></div></div><div class="mlab" style="left:553px;top:27px;--d:1.3s"><small>Grow with participants</small><b>Viserly</b><span>Payroll-driven education and rollovers</span></div><div class="slabcap a" style="--i:8"><b>One live record for every plan</b><span>Fed automatically, usable everywhere. Every piece reads from it and writes back to it.</span></div></div><div class="os pho">
       <div class="mods">
         <div class="card mod a"><small>Win plans</small><b>Prospecting</b><span>Find, watch and reach the plans worth calling, from your own inbox.</span></div>
         <div class="arr a" style="--i:1">→</div>
