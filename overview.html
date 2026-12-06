@@ -360,7 +360,7 @@ body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 1
 .f3lab i { width: 0; height: 64px; margin-top: 8px; border-left: 2px dashed var(--teal-line); }
 /* ---------- Slide 2 in 3D: three islands that don't connect ---------- */
 .isl { position: absolute; top: 190px; width: 380px; }
-.isl .it { height: 200px; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, var(--surface), var(--bg)); border: 1px solid var(--line); border-bottom: 0; box-shadow: 0 30px 60px rgba(0,0,0,.12); }
+.isl .it { transform: perspective(700px) rotateX(32deg); transform-origin: bottom; height: 200px; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, var(--surface), var(--bg)); border: 1px solid var(--line); border-bottom: 0; box-shadow: 0 30px 60px rgba(0,0,0,.12); }
 .isl .if { height: 46px; border-radius: 0 0 14px 14px; background: var(--ink-3); color: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; letter-spacing: .02em; }
 .on .isl { animation: hover 5s ease-in-out infinite; }
 @keyframes hover { 50% { translate: 0 -8px; } }
@@ -414,7 +414,7 @@ body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 1
 .rep > i { height: 6px; border-radius: 3px; background: var(--line); }
 .rep i { opacity: 0; transition: opacity .3s; transition-delay: calc(var(--k) * .25s + .8s); }
 .on .rep i, .in .rep i { opacity: 1; }
-.bars3 { flex: 1; display: flex; align-items: flex-end; gap: 6px; } .bars3 i { flex: 1; height: var(--h); background: var(--teal); border-radius: 3px 3px 0 0; }
+.bars3 { height: 44px; flex: none; display: flex; align-items: flex-end; gap: 6px; } .bars3 i { flex: 1; height: var(--h); background: var(--teal); border-radius: 3px 3px 0 0; }
 .rep .ok { position: absolute; right: -14px; top: -10px; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--ok); color: #fff; opacity: 0; transform: scale(.5) rotate(-8deg); transition: opacity .3s 2.7s, transform .4s cubic-bezier(.3,1.6,.5,1) 2.7s; }
 .on .rep .ok, .in .rep .ok { opacity: 1; transform: rotate(-8deg); }
 .chat { width: 86%; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
