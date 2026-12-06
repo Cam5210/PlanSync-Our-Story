@@ -318,6 +318,30 @@ body:not(.phone) .dockL { transform: translateX(160px); } body:not(.phone) .dock
 body .on .dockL, body .on .dockR, body .in .dockL, body .in .dockR { opacity: 1; transform: none; }
 .on .dockL { animation: snap .6s 1.8s; } .on .dockR { animation: snap .6s 2.4s; }
 @keyframes snap { 40% { box-shadow: 0 0 0 5px var(--teal-soft), var(--shadow); } }
+/* ---------- Title: three layers stack into one system ---------- */
+.hero { flex-direction: row; align-items: center; gap: 40px; }
+.hx { width: 780px; display: flex; flex-direction: column; gap: 22px; }
+.hx .sec-h { font-size: 76px; }
+.hx .t-s { max-width: 640px; }
+.hx .logo { margin-top: 10px; width: 210px; }
+.stack { position: relative; width: 600px; height: 540px; flex: none; }
+.ly { position: absolute; left: 0; width: 600px; height: 0; opacity: 0; }
+.on .ly, .in .ly { animation: drop .9s cubic-bezier(.3,1.35,.5,1) var(--d) both; }
+@keyframes drop { 0% { opacity: 0; translate: 0 -160px; } 60% { opacity: 1; } 100% { opacity: 1; translate: 0 0; } }
+.pl { position: absolute; left: 190px; top: 0; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 36px; transform: rotateX(58deg) rotateZ(45deg); background: var(--c); box-shadow: 14px 14px 0 var(--e); }
+.top { --c: #7FCCDF; --e: #4BA6BE; z-index: 3; } .mid { --c: #1B87A5; --e: #126A82; z-index: 2; } .bot { --c: #0F5E75; --e: #093F50; z-index: 1; }
+.lab { position: absolute; left: 350px; top: -26px; display: flex; flex-direction: column; gap: 2px; padding-left: 26px; opacity: 0; transition: opacity .5s; }
+.on .lab, .in .lab { opacity: 1; transition-delay: calc(var(--d) + .6s); }
+.lab i { position: absolute; left: -40px; top: 50%; width: 56px; border-top: 2px dashed var(--teal-line); }
+.lab small { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+.lab b { font-family: var(--display); font-weight: 500; font-size: 34px; color: var(--ink); white-space: nowrap; }
+/* once all three land, the stack glows as one */
+.stack::after { content: ''; position: absolute; left: 70px; top: 120px; width: 240px; height: 340px; border-radius: 50%; background: radial-gradient(closest-side, rgba(27,135,165,.28), transparent); opacity: 0; z-index: 0; }
+.on .stack::after, .in .stack::after { animation: glow 3s ease-in-out 2.6s infinite; }
+@keyframes glow { 50% { opacity: 1; } }
+body.phone .hero { flex-direction: column; align-items: stretch; text-align: left; gap: 10px; }
+body.phone .hx { width: auto; gap: 12px; } body.phone .hx .sec-h { font-size: 40px; } body.phone .hx .logo { margin: 4px 0 0; width: 150px; }
+body.phone .stack { transform: scale(.56); transform-origin: top left; margin: 10px 0 -238px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; } }
 </style>
 
@@ -326,12 +350,15 @@ body .on .dockL, body .on .dockR, body .in .dockL, body .in .dockR { opacity: 1;
 <div class="viewport">
  <div class="stage" id="stage">
 
-  <section class="sl center">
-    <div class="eb a">What is PlanSync?</div>
-    <h1 class="sec-h a" style="--i:1">The operating system for retirement plan advisors.</h1>
-    <p class="t-s a" style="--i:2">Prospecting, your system of record, and participant communication and rollovers, in one system.</p>
-    <img class="logo l a" style="--i:3" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync">
-    <img class="logo d a" style="--i:3" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync">
+  <section class="sl hero">
+    <div class="hx">
+      <div class="eb a">What is PlanSync?</div>
+      <h1 class="sec-h a" style="--i:1">The operating system for retirement plan advisors.</h1>
+      <p class="t-s a" style="--i:2">Win plans. Serve plans. Grow with every participant. All in one system.</p>
+      <img class="logo l a" style="--i:3" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync">
+      <img class="logo d a" style="--i:3" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync">
+    </div>
+    <div class="stack" aria-hidden="true"><div class="ly top" style="top:150px;--d:1.5s"><div class="pl"></div><div class="lab"><i></i><small>Grow with every participant</small><b>Viserly</b></div></div><div class="ly mid" style="top:260px;--d:0.9s"><div class="pl"></div><div class="lab"><i></i><small>Win plans</small><b>Prospecting</b></div></div><div class="ly bot" style="top:370px;--d:0.3s"><div class="pl"></div><div class="lab"><i></i><small>Serve plans</small><b>PlanSync 360</b></div></div></div>
   </section>
 
   <section class="sl">
