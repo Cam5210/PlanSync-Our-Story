@@ -313,7 +313,7 @@ body:not(.phone) .pho { display: none !important; } body.phone .dk { display: no
 .dockL, .dockR { opacity: 0; transition: opacity .5s ease, transform .9s cubic-bezier(.2,.8,.2,1), box-shadow .6s; }
 body:not(.phone) .dockL { transform: translateX(160px); } body:not(.phone) .dockR { transform: translateX(240px); }
 .dockL { transition-delay: .9s; } .dockR { transition-delay: 1.5s; }
-.on .dockL, .on .dockR, .in .dockL, .in .dockR { opacity: 1; transform: none; }
+body .on .dockL, body .on .dockR, body .in .dockL, body .in .dockR { opacity: 1; transform: none; }
 .on .dockL { animation: snap .6s 1.8s; } .on .dockR { animation: snap .6s 2.4s; }
 @keyframes snap { 40% { box-shadow: 0 0 0 5px var(--teal-soft), var(--shadow); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; transition-delay: 0s !important; } }
