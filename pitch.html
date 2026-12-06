@@ -594,6 +594,10 @@ body.phone .proof { position: static; margin-top: 16px; border-radius: 16px; fle
 body.phone .tp { flex-direction: column; text-align: center; } body.phone .tp b { font-size: 30px; }
 body.phone .tsub { flex-wrap: wrap; } body.phone .crowd.big2 { grid-template-columns: repeat(7, 18px); }
 body.phone .shift > b { font-size: 26px; }
+.seal { width: 150px; height: 150px; border-radius: 50%; background: var(--ok); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 0 0 6px var(--bg), 0 0 0 9px var(--ok), var(--shadow); }
+.seal b { font-family: var(--display); font-weight: 500; font-size: 56px; line-height: .9; } .seal span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; max-width: 110px; line-height: 1.25; margin-top: 4px; }
+.on .seal { animation: sealpop 2.6s ease-in-out 1.2s infinite; } @keyframes sealpop { 50% { transform: rotate(-4deg) scale(1.04); } }
+body.phone .seal { width: 120px; height: 120px; margin: 0 auto; } body.phone .seal b { font-size: 44px; }
 .gate { position: absolute; left: 846px; top: 234px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--surface); border: 2px solid var(--teal); box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; color: var(--teal); white-space: nowrap; }
 .gate svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 2.2; }
 .cv .iout.ben { width: 420px; height: 88px; padding: 14px 20px; justify-content: center; gap: 4px; }
@@ -715,7 +719,7 @@ body.phone .shift > b { font-size: 26px; }
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">Getting started</div><h1>Start with one piece. Add the rest when it makes sense.</h1><p>No rip-and-replace. Each part works on its own and alongside the CRM and tools you already use, and together they share one record.</p></div>
+    <div class="cap"><div class="eb">Getting started</div><h1>Start with one piece. Add the rest when it makes sense.</h1><p>No rip-and-replace. Each part works on its own and alongside the CRM and tools you already use, and together they share one record. Every piece comes with a 90-day money-back guarantee.</p></div>
     <div class="g"><div class="pick">
       <div class="card pk core6 a"><span class="tag">Most start here</span><b>PlanSync 360</b><span>The system of record for your plans.</span></div>
       <div class="plus a" style="--i:1">+</div>
@@ -728,9 +732,10 @@ body.phone .shift > b { font-size: 26px; }
   <section class="sl center">
     <img class="logo l a" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync" style="width:260px">
     <img class="logo d a" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync" style="width:260px">
-    <h2 class="sec-h a" style="--i:1">Let's look at your own book.</h2>
-    <p class="t-s a" style="--i:2">We'll load three of your plans and show you the live record, the reports and the participant view for your firm.</p>
-    <div class="links a" style="--i:3"><a href="origin-story.html">Our story →</a><a href="prospecting.html">Prospecting →</a></div>
+    <div class="seal a" style="--i:1"><b>90</b><span>day money-back guarantee</span></div>
+    <h2 class="sec-h a" style="--i:2">Try the piece that fits, risk-free.</h2>
+    <p class="t-s a" style="--i:3">Start with PlanSync 360, Prospecting or Viserly, whichever makes the most sense for your firm right now. If it isn't right within 90 days, you get your money back.</p>
+    <div class="links a" style="--i:4"><a href="origin-story.html">Our story →</a><a href="prospecting.html">Prospecting →</a></div>
   </section>
 
   <div class="progress" id="progress"><span class="hint" id="hint">Click or press → to continue</span></div>
