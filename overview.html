@@ -203,7 +203,7 @@ body.phone .email { font-size: 15px; }
 
 /* ---------- Overview pieces ---------- */
 .sys3 { display: flex; align-items: stretch; gap: 18px; }
-.sys { width: 400px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.sys { width: 370px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .sys h3 { margin: 0; font-size: 22px; }
 .sys .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .sys .chips span { font-size: 15px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
@@ -215,8 +215,8 @@ body.phone .email { font-size: 15px; }
 .mod b { font-family: var(--display); font-weight: 500; font-size: 32px; }
 .mod span { font-size: 17px; line-height: 1.45; color: var(--ink-2); }
 .mods .arr { align-self: center; font-size: 30px; color: var(--teal-line); }
-.stem { display: flex; justify-content: space-around; width: 100%; padding: 0 110px; box-sizing: border-box; }
-.stem i { width: 3px; height: 34px; background: var(--teal-line); }
+.stem { position: relative; width: 100%; height: 34px; }
+.stem i { position: absolute; top: 0; width: 3px; height: 34px; margin-left: -1.5px; background: var(--teal-line); }
 .base { width: 100%; padding: 20px 26px; text-align: center; background: var(--teal); color: #fff; border: 0; font-size: 21px; font-weight: 600; }
 .base span { font-weight: 400; opacity: .85; }
 .tiles { display: grid; grid-template-columns: repeat(4, 310px); gap: 18px; }
@@ -362,6 +362,10 @@ body.phone .faces img { width: 64px; height: 64px; } body.phone .faces { gap: 12
     if (e.key === 'Home') go(0);
     if (e.key === 'End') go(slides.length - 1);
   });
+  // Stems sit under each module card's centre.
+  const os = document.querySelector('.os');
+  const stems = () => { const o = os.getBoundingClientRect().left; os.querySelectorAll('.mod').forEach((m, k) => { const r = m.getBoundingClientRect(); os.querySelectorAll('.stem i')[k].style.left = ((r.left + r.width / 2 - o) / (stage.getBoundingClientRect().width / 1600)) + 'px'; }); };
+  stems(); addEventListener('resize', stems); if (document.fonts) document.fonts.ready.then(stems);
   go(0);
 })();
 </script>
