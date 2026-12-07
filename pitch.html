@@ -760,6 +760,8 @@ body.phone .cmps { grid-template-columns: 1fr; } .cmp { overflow: hidden; }
 .who b { font-family: var(--display); font-weight: 500; font-size: 36px; } .who span { font-size: 16px; color: var(--ink-2); }
 .who b em { font-family: var(--body); font-style: normal; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFD24A; color: #4A3B00; vertical-align: 8px; margin-left: 6px; }
 .who .tag { font-style: normal; margin-top: 6px; }
+.vsc { width: 460px; padding: 28px; display: flex; flex-direction: column; gap: 18px; } .vsc .logo { width: 150px; margin: 0; } .vsc .edu { width: 100%; } .vsc .edu div { font-size: 15px; padding: 10px 14px; } .vsc > span { font-size: 16px; color: var(--ink-2); line-height: 1.45; }
+body.phone .vsc { width: auto; }
 .duo .link { width: 140px; height: 3px; background: var(--teal-line); position: relative; } .duo .link span { position: absolute; left: 0; right: 0; top: -30px; text-align: center; font-family: var(--display); font-style: italic; font-size: 20px; color: var(--teal); }
 body.phone .duo, body.phone .trio3 { flex-direction: column; align-items: stretch; } body.phone .who { width: auto; } body.phone .duo .link { width: 3px; height: 50px; margin: 10px auto; } body.phone .duo .link span { top: 14px; left: 14px; text-align: left; }
 .seers { position: absolute; left: 575px; top: 90px; width: 300px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
@@ -842,8 +844,8 @@ body.phone .tm-f, body.phone .tm-r { flex-direction: column; align-items: stretc
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">The reality</div><h1>So how close to that ideal can we get?</h1><p>Most of it can be connected directly. Some of it can't.</p></div>
-    <div class="g"><div class="crits"><div class="crit a" style="--i:0"><span class="n">1</span><b>Automated participant experiences and reporting</b><span class="ok">✓</span></div><div class="crit a" style="--i:1"><span class="n">2</span><b>Data pipelines for payroll and Form 5500 data</b><span class="ok">✓</span></div><div class="crit a" style="--i:2"><span class="n">3</span><b>Integrations with email, CRMs, fi360 and your other apps</b><span class="ok">✓</span></div><div class="crit miss a" style="--i:3"><span class="n">4</span><div class="cx"><b>Some recordkeeper and TPA data</b><span>Not offered in a structured format. It lives in PDFs: adoption agreements, amendments, plan health reports, SPDs.</span></div><span class="ok no">✕</span></div><p class="agree a" style="--i:6">And that last one is where most of the work was.</p></div></div>
+    <div class="cap"><div class="eb">The reality</div><h1>So how close to that ideal can we get?</h1><p>Some of it can be connected directly. Two pieces were much harder.</p></div>
+    <div class="g"><div class="crits"><div class="crit a" style="--i:0"><span class="n">1</span><b>Data pipelines for payroll and Form 5500 data</b><span class="ok">✓</span></div><div class="crit a" style="--i:1"><span class="n">2</span><b>Integrations with email, CRMs, fi360 and your other apps</b><span class="ok">✓</span></div><div class="crit miss a" style="--i:2"><span class="n">3</span><div class="cx"><b>Recordkeeper and TPA data</b><span>Not offered in a structured format. It lives in PDFs: adoption agreements, amendments, plan health reports, SPDs.</span></div><span class="ok no">✕</span></div><div class="crit miss a" style="--i:3"><span class="n">4</span><div class="cx"><b>Automated participant experiences, fully customized</b><span>Reaching every participant at the right moment, with a message made for them, without more staff.</span></div><span class="ok no">✕</span></div><p class="agree a" style="--i:6">Those two are where most of the work was.</p></div></div>
   </section>
 
   <section class="sl">
@@ -852,6 +854,14 @@ body.phone .tm-f, body.phone .tm-r { flex-direction: column; align-items: stretc
       <div class="card who a"><img src="img/advisor.png" alt="Ed"><b>Ed</b><span>30+ years serving retirement plans</span><i class="tag">Industry</i></div>
       <div class="card who a" style="--i:1"><img src="img/intern.png" alt="Cam"><b>Cam</b><span>CEO · computer science</span><i class="tag">Tech</i></div>
       <div class="card who boy a" style="--i:2"><img src="img/cto.webp" alt="Tahmid"><b>Tahmid <em>Boy Wonder</em></b><span>CTO · PhD candidate in AI</span><i class="tag">AI</i></div>
+    </div></div>
+  </section>
+  <section class="sl">
+    <div class="cap"><div class="eb">How PlanSync started</div><h1>Then we met Shane.</h1><p>Shane had built Viserly inside his own RIA to solve the participant problem: automated experiences, fully customized for every saver. It helped him scale to $800M AUM in 3 years, so PlanSync acquired Viserly and built it in.</p></div>
+    <div class="g"><div class="duo">
+      <div class="card who a"><img src="img/shane.webp" alt="Shane"><b>Shane</b><span>Viserly founder · $800M RIA in 3 years</span><i class="tag">Participants</i></div>
+      <div class="link a" style="--i:1"><span>built</span></div>
+      <div class="card vsc a" style="--i:2"><img class="logo l" src="img/viserly-light.png" alt="Viserly"><img class="logo d" src="img/viserly-dark.png" alt="Viserly"><div class="edu"><div style="--k:0"><i></i>Turning 59½: your options</div><div style="--k:1"><i></i>New hire: enroll in 2 minutes</div><div style="--k:2"><i></i>Left the company: your rollover</div></div><span>Payroll data starts the right conversation with every participant, from your own inbox.</span></div>
     </div></div>
   </section>
 
