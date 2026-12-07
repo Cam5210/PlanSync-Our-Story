@@ -564,6 +564,8 @@ body.phone .probs, body.phone .bens { grid-template-columns: 1fr; gap: 12px; }
 .crit b { font-size: 21px; font-weight: 600; flex: 1; }
 .crit .ok { width: 30px; height: 30px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-weight: 700; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); transition-delay: calc(var(--i, 0) * 140ms + 900ms); }
 .on .crit .ok, .in .crit .ok { opacity: 1; transform: none; }
+.crit .ok.no { background: var(--warn); } .crit.miss { border: 2px solid var(--warn); background: var(--warn-soft); } .crit.miss .n { background: var(--surface); color: var(--warn); }
+.crit .cx { flex: 1; display: flex; flex-direction: column; gap: 4px; } .crit .cx span { font-size: 16px; color: var(--ink-2); line-height: 1.4; }
 .agree { margin: 10px 0 0; text-align: center; font-family: var(--display); font-style: italic; font-size: 24px; color: var(--teal); }
 .bens.b4 { grid-template-columns: repeat(4, 300px); } .probs.p3 { grid-template-columns: repeat(3, 380px); gap: 22px; } .chat .aa.wait { font-weight: 400; color: var(--ink-3); font-style: italic; } .bens.b3 { grid-template-columns: repeat(3, 380px); gap: 22px; }
 .edu { width: 86%; display: flex; flex-direction: column; gap: 8px; }
@@ -840,11 +842,8 @@ body.phone .tm-f, body.phone .tm-r { flex-direction: column; align-items: stretc
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">The catch</div><h1>Direct integrations solve some of it. Not all of it.</h1><p>Filings, fund data, email and many apps can connect directly. But recordkeepers and TPAs often don't offer integrations for plan-level data, so it stays stuck in PDFs and portals.</p></div>
-    <div class="g"><div class="ints">
-      <div class="card ip yes a"><h3>Can connect directly</h3><div class="ir" style="--k:0"><i class="ok2">✓</i><div><b>Form 5500 filings</b><span>Public data pipeline</span></div></div><div class="ir" style="--k:1"><i class="ok2">✓</i><div><b>Fund data</b><span>Data feed</span></div></div><div class="ir" style="--k:2"><i class="ok2">✓</i><div><b>Email</b><span>Outlook and Gmail</span></div></div><div class="ir" style="--k:3"><i class="ok2">✓</i><div><b>Your other apps</b><span>Wealth CRM, spreadsheets and more</span></div></div></div>
-      <div class="card ip no a" style="--i:1"><h3>No direct integration</h3><div class="ir" style="--k:4"><i class="no2">✕</i><div><b>Recordkeeper plan-level data</b><span>Locked in statements, PDFs and portals</span></div></div><div class="ir" style="--k:5"><i class="no2">✕</i><div><b>TPA data</b><span>Plan documents and testing, sent as files</span></div></div><p class="ipn">And that's where most of the work was.</p></div>
-    </div></div>
+    <div class="cap"><div class="eb">The reality</div><h1>So how close to that ideal can we get?</h1><p>Most of it can be connected directly. Some of it can't.</p></div>
+    <div class="g"><div class="crits"><div class="crit a" style="--i:0"><span class="n">1</span><b>Automated participant experiences and reporting</b><span class="ok">✓</span></div><div class="crit a" style="--i:1"><span class="n">2</span><b>Data pipelines for payroll and Form 5500 data</b><span class="ok">✓</span></div><div class="crit a" style="--i:2"><span class="n">3</span><b>Integrations with email, CRMs, fi360 and your other apps</b><span class="ok">✓</span></div><div class="crit miss a" style="--i:3"><span class="n">4</span><div class="cx"><b>Some recordkeeper and TPA data</b><span>Not offered in a structured format. It lives in PDFs: adoption agreements, amendments, plan health reports, SPDs.</span></div><span class="ok no">✕</span></div><p class="agree a" style="--i:6">And that last one is where most of the work was.</p></div></div>
   </section>
 
   <section class="sl">
