@@ -565,7 +565,11 @@ body.phone .probs, body.phone .bens { grid-template-columns: 1fr; gap: 12px; }
 .crit .ok { width: 30px; height: 30px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-weight: 700; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); transition-delay: calc(var(--i, 0) * 140ms + 900ms); }
 .on .crit .ok, .in .crit .ok { opacity: 1; transform: none; }
 .agree { margin: 10px 0 0; text-align: center; font-family: var(--display); font-style: italic; font-size: 24px; color: var(--teal); }
-.bens.b4 { grid-template-columns: repeat(4, 300px); }
+.bens.b4 { grid-template-columns: repeat(4, 300px); } .bens.b3 { grid-template-columns: repeat(3, 380px); gap: 22px; }
+.edu { width: 86%; display: flex; flex-direction: column; gap: 8px; }
+.edu div { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px; background: var(--surface); font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow); opacity: 0; transform: translateX(-10px); transition: opacity .4s calc(1s + var(--k) * .35s), transform .4s calc(1s + var(--k) * .35s); }
+.edu i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+.on .edu div, .in .edu div { opacity: 1; transform: none; }
 .proof { position: absolute; right: 90px; bottom: 34px; display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border-radius: 999px; background: var(--surface); border: 2px solid var(--ok); box-shadow: var(--shadow); z-index: 6; }
 .proof img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; } .proof img.sh { object-position: 50% 22%; }
 .proof div { display: flex; flex-direction: column; } .proof b { font-size: 18px; color: var(--ok); } .proof span { font-size: 13.5px; color: var(--ink-2); }
@@ -588,7 +592,7 @@ body.phone .probs, body.phone .bens { grid-template-columns: 1fr; gap: 12px; }
 .tsub { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 4px 6px; }
 .tsub img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal-line); }
 .tsub span { margin-left: 8px; font-size: 16px; color: var(--ink-2); }
-body.phone .shifts, body.phone .grow2, body.phone .trust, body.phone .bens.b4 { grid-template-columns: 1fr; width: auto; }
+body.phone .shifts, body.phone .grow2, body.phone .trust, body.phone .bens.b4, body.phone .bens.b3 { grid-template-columns: 1fr; width: auto; }
 body.phone .crits { width: auto; } body.phone .crit b { font-size: 16px; } body.phone .agree { font-size: 19px; }
 body.phone .proof { position: static; margin-top: 16px; border-radius: 16px; flex-wrap: wrap; }
 body.phone .tp { flex-direction: column; text-align: center; } body.phone .tp b { font-size: 30px; }
@@ -868,7 +872,7 @@ body.phone .ints { grid-template-columns: 1fr; }
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">Easier and more profitable</div><h1>Which makes everyone's lives easier and more profitable.</h1><p>Reports build themselves, questions get answered in seconds, and your whole team and their AI tools work from the same record.</p></div>
+    <div class="cap"><div class="eb">1 · More efficient</div><h1>Which makes everyone more efficient.</h1><p>Reports build themselves, questions get answered in seconds, and your whole team and their AI tools work from the same record.</p></div>
     <div class="g"><div class="bens b4">
       <div class="card bn a"><div class="bv"><div class="mq"><i class="type">Low match and no auto-enroll</i></div><span class="hit">12 plans</span></div><b>Instantly queryable</b><span>Ask across every plan and get the answer in seconds.</span></div>
       <div class="card bn a" style="--i:1"><div class="bv"><svg class="hub" viewBox="0 0 200 130"><path d="M100 65 L35 25"/><path d="M100 65 L165 25"/><path d="M100 65 L25 100"/><path d="M100 65 L175 100"/><path d="M100 65 L100 118"/><circle class="core" cx="100" cy="65" r="16"/><circle class="u" cx="35" cy="25" r="10" style="--k:0"/><circle class="u" cx="165" cy="25" r="10" style="--k:1"/><circle class="u" cx="25" cy="100" r="10" style="--k:2"/><circle class="u" cx="175" cy="100" r="10" style="--k:3"/><circle class="u" cx="100" cy="118" r="10" style="--k:4"/></svg></div><b>Shared across your firm</b><span>Advisors, service and compliance work from the same data.</span></div>
@@ -878,6 +882,23 @@ body.phone .ints { grid-template-columns: 1fr; }
     <div class="proof a" style="--i:6"><img class="" src="img/advisor.png" alt=""><div><b>Quarterly reports: 3 weeks → under 1 day</b><span>Ed, retirement plan advisor for 30+ years, on his own book</span></div></div>
   </section>
 
+  <section class="sl">
+    <div class="cap"><div class="eb">2 · More profitable</div><h1>And more profitable.</h1><p>Payroll data shows who left or retired, so the rollover conversation starts on time. And prospecting tells you which new plans to call.</p></div>
+    <div class="g"><div class="grow2">
+      <div class="card gh a"><small>Prospecting</small><b class="big">1.09M</b><span>plans searchable, with triggers that tell you which to call</span><div class="trows"><div class="trow" style="--k:0"><b>Funded nearby</b><span>$22.8M plan</span></div><div class="trow" style="--k:1"><b>Assets up 31%</b><span>$38.2M plan</span></div><div class="trow" style="--k:2"><b>New recordkeeper</b><span>$31.0M plan</span></div></div></div>
+      <div class="card gh a" style="--i:1"><small>Rollover capture</small><div class="crowd big2"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5" class="cap2"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13" class="cap2"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22" class="cap2"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i></div><span>Live payroll data flags who left or retired, and starts the rollover conversation from your own inbox</span></div>
+    </div></div>
+    <div class="proof a" style="--i:6"><img class="sh" src="img/shane.webp" alt=""><div><b>$800M AUM in 3 years</b><span>Shane built Freedom Fiduciaries with Viserly as a big part of it</span></div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">3 · Better service</div><h1>While giving every client better service.</h1><p>Sponsors get better reports and faster answers. And every participant gets education made for their situation.</p></div>
+    <div class="g"><div class="bens b3">
+      <div class="card bn a"><div class="bv"><div class="rep"><i style="--k:0;width:70%"></i><i style="--k:1;width:90%"></i><div class="bars3"><i style="--k:2;--h:40%"></i><i style="--k:3;--h:70%"></i><i style="--k:4;--h:55%"></i><i style="--k:5;--h:90%"></i></div><i style="--k:6;width:60%"></i><span class="ok">✓ Ready</span></div></div><b>Better reporting</b><span>Clear, accurate reports for every sponsor, on time every quarter.</span></div>
+      <div class="card bn a" style="--i:1"><div class="bv"><div class="chat"><div class="qq">Can we add a Roth option?</div><div class="aa">Yes · needs an amendment <em>· p. 31</em></div></div></div><b>Faster client service</b><span>Answer sponsor questions on the call, not days later.</span></div>
+      <div class="card bn a" style="--i:2"><div class="bv"><div class="edu"><div style="--k:0"><i></i>Turning 59½: your options</div><div style="--k:1"><i></i>New hire: enroll in 2 minutes</div><div style="--k:2"><i></i>Left the company: your rollover</div></div></div><b>Participant education at scale</b><span>Every participant gets education for their situation, sent from you.</span></div>
+    </div></div>
+  </section>
   <section class="sl">
     <div class="cap"><div class="eb">Secure and in your control</div><h1>Data is connected where you want it to be.</h1><p>Pipelines and AI bring the data in. Nothing leaves unless you connect the system or give the person access.</p></div>
     <div class="g"><div class="cv dk ein" style="width:1420px;height:500px;margin-top:24px"><div class="ioh a" style="left:0;top:0">In</div><div class="ioh a" style="left:1080px;top:0;--i:6">Out, only where you allow</div><div class="card ein-c a" style="left:0;top:40px;--i:1"><b>Data pipelines and APIs</b><span>Data that's readily available flows in on its own</span></div><div class="card ein-c a" style="left:0;top:300px;--i:2"><b>Upload it, AI organizes it</b><span>For data that can't flow in: AI extracts and organizes it</span></div><span class="flowchip" style="animation-delay:0.0s">Form 5500</span><span class="flowchip" style="animation-delay:0.9s">Fund data</span><span class="flowchip" style="animation-delay:1.8s">Payroll</span><span class="flowchip" style="animation-delay:2.7s">Recordkeepers</span><div class="updoc"><i></i><i></i><i></i></div><div class="slb-top a" style="--i:3"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></div><div class="slb-front a" style="--i:3">One live record for every plan</div><div class="gate2 a" style="--i:4"><div class="post"></div><div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><em>You control access</em></div><svg class="wires" viewBox="0 0 1420 500" aria-hidden="true"><path class="dash" d="M330 110 C 420 110, 430 285, 560 290"/><path class="dash" d="M330 380 C 420 380, 430 350, 560 345"/><path id="eo0" d="M985 330 C 1030 330, 1030 150, 1080 150"/><path id="eo1" d="M985 330 C 1030 330, 1030 240, 1080 240"/><path id="eo2" d="M985 330 C 1030 330, 1030 330, 1080 330"/><path id="eo3" d="M985 330 C 1030 330, 1030 420, 1080 420"/><circle class="pd" r="6"><animateMotion dur="1.6s" begin="1.6s" repeatCount="indefinite"><mpath href="#eo0"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="1.6s" begin="2.0s" repeatCount="indefinite"><mpath href="#eo1"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="1.6s" begin="2.4s" repeatCount="indefinite"><mpath href="#eo2"/></animateMotion></circle><circle class="pd" r="6"><animateMotion dur="1.6s" begin="2.8s" repeatCount="indefinite"><mpath href="#eo3"/></animateMotion></circle></svg><div class="card eout a" style="top:120px;--i:7">Your whole team</div><div class="card eout a" style="top:210px;--i:8">Your CRM and other systems</div><div class="card eout a" style="top:300px;--i:9">Reports</div><div class="card eout hot a" style="top:390px;--i:10">Your team's AI tools</div></div><div class="io pho">
@@ -894,15 +915,6 @@ body.phone .ints { grid-template-columns: 1fr; }
       </div>
     </div></div>
     <div class="proof badges a" style="--i:6"><span class="bdg">SOC 2 Type II</span><span class="bdg">ISO 27001</span><div><b>Independently audited</b><span>Certified by outside auditors, not self-reported</span></div></div>
-  </section>
-
-  <section class="sl">
-    <div class="cap"><div class="eb">Growth</div><h1>And growth from the plans you have and the ones you don't.</h1><p>Find and win the right new plans, and reach every participant in the plans you already serve, at the moment it matters.</p></div>
-    <div class="g"><div class="grow2">
-      <div class="card gh a"><small>New plans</small><b class="big">1.09M</b><span>plans searchable, with triggers that tell you which to call</span><div class="trows"><div class="trow" style="--k:0"><b>Funded nearby</b><span>$22.8M plan</span></div><div class="trow" style="--k:1"><b>Assets up 31%</b><span>$38.2M plan</span></div><div class="trow" style="--k:2"><b>New recordkeeper</b><span>$31.0M plan</span></div></div></div>
-      <div class="card gh a" style="--i:1"><small>Participants</small><div class="crowd big2"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5" class="cap2"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13" class="cap2"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22" class="cap2"></i><i style="--k:23"></i><i style="--k:24"></i><i style="--k:25"></i><i style="--k:26"></i><i style="--k:27"></i></div><span>Live payroll data starts the right education and rollover conversation, from your own inbox</span></div>
-    </div></div>
-    <div class="proof a" style="--i:6"><img class="sh" src="img/shane.webp" alt=""><div><b>$800M AUM in 3 years</b><span>Shane built Freedom Fiduciaries with Viserly as a big part of it</span></div></div>
   </section>
 
   <section class="sl">
