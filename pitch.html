@@ -565,6 +565,9 @@ body.phone .probs, body.phone .bens { grid-template-columns: 1fr; gap: 12px; }
 .crit .ok { width: 30px; height: 30px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-weight: 700; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); transition-delay: calc(var(--i, 0) * 140ms + 900ms); }
 .on .crit .ok, .in .crit .ok { opacity: 1; transform: none; }
 .crit .ok.no { background: var(--warn); } .crit.miss { border: 2px solid var(--warn); background: var(--warn-soft); } .crit.miss .n { background: var(--surface); color: var(--warn); }
+.own { display: flex; align-items: center; gap: 9px; flex: none; width: 128px; opacity: 0; transform: translateX(8px); transition: opacity .4s calc(1.6s + var(--k) * .25s), transform .4s calc(1.6s + var(--k) * .25s); }
+.on .own, .in .own { opacity: 1; transform: none; }
+.own img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--teal); } .own span { display: flex; flex-direction: column; line-height: 1.15; } .own b { font-size: 14px; } .own i { font-style: normal; font-size: 12px; color: var(--ink-3); }
 .crit .cx { flex: 1; display: flex; flex-direction: column; gap: 4px; } .crit .cx span { font-size: 16px; color: var(--ink-2); line-height: 1.4; }
 .agree { margin: 10px 0 0; text-align: center; font-family: var(--display); font-style: italic; font-size: 24px; color: var(--teal); }
 .bens.b4 { grid-template-columns: repeat(4, 300px); } .probs.p3 { grid-template-columns: repeat(3, 380px); gap: 22px; } .chat .aa.wait { font-weight: 400; color: var(--ink-3); font-style: italic; } .bens.b3 { grid-template-columns: repeat(3, 380px); gap: 22px; }
@@ -844,12 +847,12 @@ body.phone .tm-f, body.phone .tm-r { flex-direction: column; align-items: stretc
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">The reality</div><h1>So how close to that ideal can we get?</h1><p>Some of it can be connected directly. Two pieces were much harder.</p></div>
-    <div class="g"><div class="crits"><div class="crit a" style="--i:0"><span class="n">1</span><b>Data pipelines for payroll and Form 5500 data</b><span class="ok">✓</span></div><div class="crit a" style="--i:1"><span class="n">2</span><b>Integrations with email, CRMs, fi360 and your other apps</b><span class="ok">✓</span></div><div class="crit miss a" style="--i:2"><span class="n">3</span><div class="cx"><b>Recordkeeper and TPA data</b><span>Not offered in a structured format. It lives in PDFs: adoption agreements, amendments, plan health reports, SPDs.</span></div><span class="ok no">✕</span></div><div class="crit miss a" style="--i:3"><span class="n">4</span><div class="cx"><b>Automated participant experiences, fully customized</b><span>Reaching every participant at the right moment, with a message made for them, without more staff.</span></div><span class="ok no">✕</span></div><p class="agree a" style="--i:6">Those two are where most of the work was.</p></div></div>
+    <div class="cap"><div class="eb">The reality</div><h1>So how close to that ideal can we get?</h1><p>Some of it can be connected directly. Two pieces needed people who had solved them before.</p></div>
+    <div class="g"><div class="crits"><div class="crit a" style="--i:0"><span class="n">1</span><b>Data pipelines for payroll and Form 5500 data</b><span class="own" style="--k:0"><img src="img/intern.png" alt=""><span><b>Cam</b><i>Software</i></span></span><span class="ok">✓</span></div><div class="crit a" style="--i:1"><span class="n">2</span><b>Integrations with email, CRMs, fi360 and your other apps</b><span class="own" style="--k:1"><img src="img/intern.png" alt=""><span><b>Cam</b><i>Software</i></span></span><span class="ok">✓</span></div><div class="crit miss a" style="--i:2"><span class="n">3</span><div class="cx"><b>Recordkeeper and TPA data</b><span>Not offered in a structured format. It lives in PDFs: adoption agreements, amendments, plan health reports, SPDs.</span></div><span class="own" style="--k:2"><img src="img/cto.webp" alt=""><span><b>Tahmid</b><i>AI</i></span></span><span class="ok no">✕</span></div><div class="crit miss a" style="--i:3"><span class="n">4</span><div class="cx"><b>Automated participant experiences, fully customized</b><span>Reaching every participant at the right moment, with a message made for them, without more staff.</span></div><span class="own" style="--k:3"><img src="img/shane.webp" alt=""><span><b>Shane</b><i>Viserly</i></span></span><span class="ok no">✕</span></div><p class="agree a" style="--i:6">So here's who solved what.</p></div></div>
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">How PlanSync started</div><h1>So Cam called his best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI. All of a sudden we had industry, tech and AI expertise, all together, and the right people to build it.</p></div>
+    <div class="cap"><div class="eb">How PlanSync started</div><h1>So Cam called his best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI, solved the recordkeeper and TPA problem: AI that reads the PDFs, pulls out the data and puts it in the record, with every answer cited.</p></div>
     <div class="g"><div class="trio3">
       <div class="card who a"><img src="img/advisor.png" alt="Ed"><b>Ed</b><span>30+ years serving retirement plans</span><i class="tag">Industry</i></div>
       <div class="card who a" style="--i:1"><img src="img/intern.png" alt="Cam"><b>Cam</b><span>CEO · computer science</span><i class="tag">Tech</i></div>
@@ -857,7 +860,7 @@ body.phone .tm-f, body.phone .tm-r { flex-direction: column; align-items: stretc
     </div></div>
   </section>
   <section class="sl">
-    <div class="cap"><div class="eb">How PlanSync started</div><h1>Then we met Shane.</h1><p>Shane had built Viserly inside his own RIA to solve the participant problem: automated experiences, fully customized for every saver. It helped him scale to $800M AUM in 3 years, so PlanSync acquired Viserly and built it in.</p></div>
+    <div class="cap"><div class="eb">How PlanSync started</div><h1>Then we met Shane.</h1><p>Shane had already solved the participant problem. He built Viserly inside his own RIA: automated experiences, fully customized for every saver. It helped him scale to $800M AUM in 3 years, so PlanSync acquired Viserly and built it in.</p></div>
     <div class="g"><div class="duo">
       <div class="card who a"><img src="img/shane.webp" alt="Shane"><b>Shane</b><span>Viserly founder · $800M RIA in 3 years</span><i class="tag">Participants</i></div>
       <div class="link a" style="--i:1"><span>built</span></div>
