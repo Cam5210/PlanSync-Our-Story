@@ -742,6 +742,14 @@ body.phone .cmps { grid-template-columns: 1fr; } .cmp { overflow: hidden; }
 .yrnum span { font-size: 30px; font-weight: 600; } .yrnum em { font-style: normal; font-size: 18px; color: var(--ink-2); max-width: 340px; line-height: 1.45; }
 .yrfoot { grid-column: 1 / -1; margin: 0; padding-left: 49px; font-family: var(--display); font-style: italic; font-size: 22px; color: var(--ink-3); opacity: 0; transition: opacity .6s 4.6s; }
 .on .yrfoot, .in .yrfoot { opacity: 1; }
+.duo { display: flex; align-items: center; gap: 30px; } .trio3 { display: flex; gap: 26px; }
+.who { width: 340px; padding: 30px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.who img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--bg), 0 0 0 8px var(--teal); margin-bottom: 8px; }
+.who b { font-family: var(--display); font-weight: 500; font-size: 36px; } .who span { font-size: 16px; color: var(--ink-2); }
+.who b em { font-family: var(--body); font-style: normal; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFD24A; color: #4A3B00; vertical-align: 8px; margin-left: 6px; }
+.who .tag { font-style: normal; margin-top: 6px; }
+.duo .link { width: 140px; height: 3px; background: var(--teal-line); position: relative; } .duo .link span { position: absolute; left: 0; right: 0; top: -30px; text-align: center; font-family: var(--display); font-style: italic; font-size: 20px; color: var(--teal); }
+body.phone .duo, body.phone .trio3 { flex-direction: column; align-items: stretch; } body.phone .who { width: auto; } body.phone .duo .link { width: 3px; height: 50px; margin: 10px auto; } body.phone .duo .link span { top: 14px; left: 14px; text-align: left; }
 .gate { position: absolute; left: 846px; top: 234px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--surface); border: 2px solid var(--teal); box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; color: var(--teal); white-space: nowrap; }
 .gate svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 2.2; }
 .cv .iout.ben { width: 420px; height: 88px; padding: 14px 20px; justify-content: center; gap: 4px; }
@@ -763,6 +771,15 @@ body.phone .cmps { grid-template-columns: 1fr; } .cmp { overflow: hidden; }
       <img class="logo d a" style="--i:3" src="img/PlanSync-Logo-DarkMode.png" alt="PlanSync">
     </div>
     <div class="stack" aria-hidden="true"><div class="ly top" style="top:150px;--d:1.5s"><div class="pl"></div><div class="lab"><i></i><small>Grow with participants</small><b>Viserly</b></div></div><div class="ly mid" style="top:260px;--d:0.9s"><div class="pl"></div><div class="lab"><i></i><small>Win plans</small><b>Prospecting</b></div></div><div class="ly bot" style="top:370px;--d:0.3s"><div class="pl"></div><div class="lab"><i></i><small>Serve plans</small><b>PlanSync 360</b></div></div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">How PlanSync started</div><h1>It started with an internship.</h1><p>Cam, our CEO, spent his internship working under Ed, one of his closest family friends and mentors, and a retirement plan advisor with more than 30 years in the business. That's where he saw the problem up close.</p></div>
+    <div class="g"><div class="duo">
+      <div class="card who a"><img src="img/advisor.png" alt="Ed"><b>Ed</b><span>Retirement plan advisor · 30+ years</span><i class="tag">The mentor</i></div>
+      <div class="link a" style="--i:1"><span>taught</span></div>
+      <div class="card who a" style="--i:2"><img src="img/intern.png" alt="Cam"><b>Cam</b><span>The intern · computer science background</span><i class="tag">Now our CEO</i></div>
+    </div></div>
   </section>
 
   <section class="sl">
@@ -789,6 +806,15 @@ body.phone .cmps { grid-template-columns: 1fr; } .cmp { overflow: hidden; }
   <section class="sl">
     <div class="cap"><div class="eb">What good looks like</div><h1>Every advisor we talk to wants the same five things.</h1><p>If you could have anything, it would look like this.</p></div>
     <div class="g"><div class="crits"><div class="crit a" style="--i:0"><span class="n">1</span><b>Every piece of data flows in automatically</b><span class="ok">✓</span></div><div class="crit a" style="--i:1"><span class="n">2</span><b>One live record for every plan</b><span class="ok">✓</span></div><div class="crit a" style="--i:2"><span class="n">3</span><b>Every team and every tool works from the same numbers</b><span class="ok">✓</span></div><div class="crit a" style="--i:3"><span class="n">4</span><b>You control what leaves, and where it goes</b><span class="ok">✓</span></div><div class="crit a" style="--i:4"><span class="n">5</span><b>Participants are reached when it matters, at scale</b><span class="ok">✓</span></div><p class="agree a" style="--i:6">Would you agree that's what good looks like?</p></div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">How PlanSync started</div><h1>So Cam called his best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI. All of a sudden we had industry, tech and AI expertise, all together, and the right people to build it.</p></div>
+    <div class="g"><div class="trio3">
+      <div class="card who a"><img src="img/advisor.png" alt="Ed"><b>Ed</b><span>30+ years serving retirement plans</span><i class="tag">Industry</i></div>
+      <div class="card who a" style="--i:1"><img src="img/intern.png" alt="Cam"><b>Cam</b><span>CEO · computer science</span><i class="tag">Tech</i></div>
+      <div class="card who boy a" style="--i:2"><img src="img/cto.webp" alt="Tahmid"><b>Tahmid <em>Boy Wonder</em></b><span>CTO · PhD candidate in AI</span><i class="tag">AI</i></div>
+    </div></div>
   </section>
 
   <section class="sl">
@@ -850,7 +876,7 @@ body.phone .cmps { grid-template-columns: 1fr; } .cmp { overflow: hidden; }
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">Why trust us</div><h1>We know, because we run our own practices on it.</h1><p>The Ed you've been watching is real: a retirement plan advisor for 30+ years who runs his book on PlanSync. And Shane built his RIA with Viserly.</p></div>
+    <div class="cap"><div class="eb">Why trust us</div><h1>We know, because we run our own practices on it.</h1><p>Ed still runs his book on PlanSync every day. And Shane built his RIA with Viserly.</p></div>
     <div class="g"><div class="trust">
       <div class="card tp a"><img src="img/advisor.png" alt="Ed"><div><small>Ed · retirement plan advisor, 30+ years</small><b>3 weeks → under 1 day</b><span>for quarterly plan reports</span></div></div>
       <div class="card tp a" style="--i:1"><img class="sh" src="img/shane.webp" alt="Shane"><div><small>Shane · founder, Freedom Fiduciaries</small><b>$800M AUM in 3 years</b><span>with Viserly as a big part of it</span></div></div>
