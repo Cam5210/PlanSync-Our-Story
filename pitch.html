@@ -668,7 +668,7 @@ body.phone .seal { width: 120px; height: 120px; margin: 0 auto; } body.phone .se
 .on .prod .mover { transform: translateX(-820px); }
 .rr.fix { opacity: 1; } .rr.fix i { border: 0; background: var(--ok); }
 .prod .prw { opacity: 0; transition: opacity .5s 1.2s; } .on .prod .prw { opacity: 1; }
-.pcard { position: absolute; left: 780px; width: 600px; height: 160px; justify-content: center; box-sizing: border-box; padding: 16px 22px; border-top: 4px solid var(--teal); display: flex; flex-direction: column; gap: 3px;
+.pcard { position: absolute; left: 780px; width: 600px; min-height: 150px; height: auto; justify-content: center; box-sizing: border-box; padding: 16px 22px; border-top: 4px solid var(--teal); display: flex; flex-direction: column; gap: 3px;
   opacity: 0; transform: translateX(20px); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--k) * .2s + 1.3s); }
 .on .pcard { opacity: 1; transform: none; }
 .pcard small { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
@@ -677,7 +677,7 @@ body.phone .seal { width: 120px; height: 120px; margin: 0 auto; } body.phone .se
 .wall b { font-size: 21px; } .wall .stag { position: static; align-self: flex-start; }
 .wall.more { border: 2px dashed var(--line); background: transparent; box-shadow: none; justify-content: center; align-items: center; } .wall.more b { color: var(--ink-3); }
 .on .wall:not(.more) { animation: bob 3s ease-in-out infinite; } .wall:nth-child(2n) { animation-delay: -1.2s !important; } .wall:nth-child(3n) { animation-delay: -2.1s !important; }
-.pchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .pchips i { font-style: normal; font-size: 13px; white-space: nowrap; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+.pchips { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 6px; } .pchips i { font-style: normal; font-size: 13px; white-space: nowrap; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
 .cmps { display: grid; grid-template-columns: repeat(4, 300px); gap: 18px; }
 .cmp { position: relative; padding: 28px 24px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
 .cmi { width: 76px; height: 76px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; margin-bottom: 6px; }
