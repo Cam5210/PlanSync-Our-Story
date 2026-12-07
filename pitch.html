@@ -686,6 +686,48 @@ body.phone .seal { width: 120px; height: 120px; margin: 0 auto; } body.phone .se
 .cmp em { position: absolute; top: 14px; right: 14px; font-style: normal; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ok); border: 2px solid var(--ok); border-radius: 6px; padding: 3px 8px; rotate: 8deg; opacity: 0; transform: scale(1.8); transition: opacity .25s, transform .35s cubic-bezier(.3,1.4,.5,1); transition-delay: calc(var(--k) * .3s + 1.1s); }
 .on .cmp em, .in .cmp em { opacity: 1; transform: none; }
 body.phone .cmps { grid-template-columns: 1fr; } .cmp { overflow: hidden; }
+/* ---------- Ported from Our Story: ship fast, direct with users, roadmap ---------- */
+.ost { position: absolute; inset: 0; }
+#roadmap #roadmap .rm-more { position: absolute; left: 90px; top: 680px; width: 1410px; box-sizing: border-box; padding: 18px 24px; border-radius: 12px; background: var(--teal-soft); color: var(--teal); font-size: 19px; font-weight: 600; opacity: 0; transition: opacity .5s ease 1.2s; }
+.on #roadmap #roadmap #roadmap .rm-more { opacity: 1; }
+.ask-who { position: absolute; left: 90px; top: 318px; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 600; color: var(--ink-2); }
+.ask-who i { width: 48px; height: 48px; border-radius: 50%; background: var(--sand); display: grid; place-items: center; }
+.ask-who svg { width: 24px; height: 24px; fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ask { position: absolute; left: 90px; width: 1410px; height: 150px; display: flex; align-items: center; }
+.ask-q, .ask > .ask-arrow, .ask-before, .ask-after > * { opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+.on #direct .ask-q, .on #direct .ask > .ask-arrow, .on #direct .ask-before { opacity: 1; transform: none; transition-delay: var(--d); }
+.ask-path { position: relative; flex: 1; height: 150px; }
+.who-a, .on #direct .who-b { display: none; } .on #direct .who-a { display: inline; }
+.ask-before { position: absolute; left: 0; top: 50%; margin-top: -21px; display: flex; align-items: center; gap: 8px; white-space: nowrap; transform-origin: 0 50%; }
+.ask-before span { font-size: 16px; font-weight: 600; padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); }
+.ask-before span.slow { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+.ask-before i { font-style: normal; color: var(--ink-3); }
+.on #direct .ask-before { opacity: .45; transform: translateY(54px) scale(.72); text-decoration: line-through; transition-delay: 1.6s; }
+.ask-after { position: absolute; inset: 0; display: flex; align-items: center; margin-top: -16px; }
+.on #direct .ask-after > * { opacity: 1; transform: none; transition-delay: var(--d); }
+.ask-q { flex: none; width: 560px; box-sizing: border-box; padding: 18px 22px; border-radius: 4px 18px 18px 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.ask-q em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; background: var(--teal-soft); color: var(--teal); }
+.ask-q.bug em { background: var(--warn-soft); color: var(--warn); }
+.ask-q p { margin: 0; font-family: var(--display); font-style: italic; font-size: 25px; line-height: 1.3; }
+.ask-arrow { flex: none; width: 64px; height: 2px; margin: 0 16px; background: var(--teal-line); position: relative; }
+.ask-arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 8px solid var(--teal-line); border-right: 0; }
+.ask-step { flex: none; width: 300px; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.ask-step img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal); }
+.ask-done { flex: none; padding: 16px 22px; border-radius: 14px; background: var(--ok); color: #fff; }
+.ask-done b { display: block; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.1; }
+.ask-done span { font-size: 14px; font-weight: 600; opacity: .9; }
+.boot { margin-left: 18px; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); vertical-align: 8px; }
+.sh-stat { position: absolute; left: 90px; top: 280px; font-size: 18px; color: var(--ink-2); }
+.sh-stat b { font-family: var(--display); font-weight: 500; font-size: 44px; color: var(--teal); margin-right: 8px; }
+.sh-col { position: absolute; top: 360px; width: 270px; display: flex; flex-direction: column; gap: 8px; }
+.sh-m { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); padding-bottom: 8px; border-bottom: 2px solid var(--teal-line); margin-bottom: 4px; }
+.sh-it { font-size: 15px; font-weight: 500; padding: 9px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+.on #shipped .sh-it { opacity: 1; transform: none; transition-delay: var(--d); }
+#roadmap .rm { position: absolute; top: 320px; width: 450px; height: 330px; box-sizing: border-box; padding: 28px; border-radius: 14px; border: 2px dashed var(--teal-line); background: var(--surface);
+.on #roadmap #roadmap .rm { opacity: 1; transform: none; transition-delay: var(--d); }
+#roadmap .rd { align-self: flex-start; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: var(--teal); color: var(--teal-ink); }
+#roadmap .rt { font-family: var(--display); font-weight: 500; font-size: 38px; }
+#roadmap .rb { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
 .gate { position: absolute; left: 846px; top: 234px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--surface); border: 2px solid var(--teal); box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; color: var(--teal); white-space: nowrap; }
 .gate svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 2.2; }
 .cv .iout.ben { width: 420px; height: 88px; padding: 14px 20px; justify-content: center; gap: 4px; }
@@ -800,6 +842,57 @@ body.phone .cmps { grid-template-columns: 1fr; } .cmp { overflow: hidden; }
       <div class="card tp a" style="--i:1"><img class="sh" src="img/shane.webp" alt="Shane"><div><small>Shane · founder, Freedom Fiduciaries</small><b>$800M AUM in 3 years</b><span>with Viserly as a big part of it</span></div></div>
       <div class="tsub a" style="--i:2"><img src="img/intern.png" alt="Cameron"><img src="img/cto.webp" alt="Tahmid"><span>Built with Cam (CEO) and Tahmid (CTO, PhD candidate in AI). Bootstrapped, shipping every week, SOC 2 Type II and ISO 27001.</span></div>
     </div></div>
+  </section>
+
+  <section class="sl center">
+    <h2 class="sec-h a">Our secret weapon is staying bootstrapped.</h2>
+    <p class="t-s a" style="--i:1">We're a small team, not backed by PE or VC. That keeps us fast, close to our users and focused on doing right by them.</p>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">How we work</div><h1>It lets us ship fast.</h1><p>We ship as fast as we want to and keep iterating on what our users tell us. Here's what we've released since August.</p></div>
+    <div class="ost dk" id="shipped">
+      <div class="sh-stat"><b>25</b> releases in 5 months <span class="boot">Bootstrapped · No PE or VC · Built on user feedback</span></div>
+      <div class="sh-col" style="left:90px"><div class="sh-m">August 2026</div><div class="sh-it" style="--d:0.15s">A redesigned PlanSync</div><div class="sh-it" style="--d:0.20s">Connectors for Claude, ChatGPT and Copilot</div><div class="sh-it" style="--d:0.25s">Document extraction with citations</div><div class="sh-it" style="--d:0.30s">Teams meeting minutes</div><div class="sh-it" style="--d:0.35s">MFA for every user</div></div><div class="sh-col" style="left:380px"><div class="sh-m">September 2026</div><div class="sh-it" style="--d:0.40s">Prospecting</div><div class="sh-it" style="--d:0.45s">Ask PlanSync</div><div class="sh-it" style="--d:0.50s">Rollover workflows with e-sign</div><div class="sh-it" style="--d:0.55s">Form 5500 verification</div><div class="sh-it" style="--d:0.60s">Automations</div></div><div class="sh-col" style="left:670px"><div class="sh-m">October 2026</div><div class="sh-it" style="--d:0.65s">Reports</div><div class="sh-it" style="--d:0.70s">Suggestions</div><div class="sh-it" style="--d:0.75s">Recent Funding</div><div class="sh-it" style="--d:0.80s">Box, Zoom and Adobe Sign</div><div class="sh-it" style="--d:0.85s">Onboarding checklists</div></div><div class="sh-col" style="left:960px"><div class="sh-m">November 2026</div><div class="sh-it" style="--d:0.90s">Tasks with custom repeats</div><div class="sh-it" style="--d:0.95s">Census imports from any recordkeeper</div><div class="sh-it" style="--d:1.00s">Outlook and Google calendar in Inbox</div><div class="sh-it" style="--d:1.05s">Fee history from 408(b)(2) disclosures</div><div class="sh-it" style="--d:1.10s">Source order: you pick which document wins</div></div><div class="sh-col" style="left:1250px"><div class="sh-m">December 2026</div><div class="sh-it" style="--d:1.15s">Ask PlanSync reads charts and handwriting</div><div class="sh-it" style="--d:1.20s">Reports tab on every plan</div><div class="sh-it" style="--d:1.25s">SEC advisor search in Prospecting</div><div class="sh-it" style="--d:1.30s">TPA connection: ASC DGEM</div><div class="sh-it" style="--d:1.35s">Groups that update themselves</div></div></div><div class="pho wlist"><div class="card wli"><b>25 releases in 5 months</b><span class="stag where">Bootstrapped</span></div><div class="card wli"><b>Connectors for Claude, ChatGPT and Copilot</b></div><div class="card wli"><b>Document extraction with citations</b></div><div class="card wli"><b>Prospecting</b></div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">How we work</div><h1>And work directly with every customer.</h1><p>Customer service and relationships matter more to us than anything. One advisor sent us two messages. Here's what happened.</p></div>
+    <div class="ost dk" id="direct">
+      <div class="ask-who"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><span class="who-b">An advisor on most platforms</span><span class="who-a">An advisor on PlanSync</span></div>
+      <div class="ask" style="top:380px">
+        <div class="ask-q" style="--d:0.1s"><em>Feature request</em><p>"I'd love it if PlanSync could repeat a plan review every 18 months, not just every year."</p></div>
+        <i class="ask-arrow" style="--d:0.35s"></i>
+        <div class="ask-path">
+          <div class="ask-before" style="--d:0.35s"><span>Support ticket</span><i>→</i><span>Tier 1 rep</span><i>→</i><span>Escalation</span><i>→</i><span class="slow">Weeks or months later</span></div>
+          <div class="ask-after">
+            <div class="ask-step" style="--d:0.25s"><img src="img/intern.png" alt="Cam">Cam got on a call with them that afternoon</div>
+            <i class="ask-arrow" style="--d:0.5s"></i>
+            <div class="ask-done" style="--d:0.5s"><b>Live in 4 days</b><span>Built for them, now in every account</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ask" style="top:575px">
+        <div class="ask-q bug" style="--d:0.6s"><em>Bug report</em><p>"I had a problem with a census import that stopped halfway through."</p></div>
+        <i class="ask-arrow" style="--d:0.85s"></i>
+        <div class="ask-path">
+          <div class="ask-before" style="--d:0.85s"><span>Support ticket</span><i>→</i><span>Tier 1 rep</span><i>→</i><span>Escalation</span><i>→</i><span class="slow">Weeks or months later</span></div>
+          <div class="ask-after">
+            <div class="ask-step" style="--d:0.5s"><img src="img/cto.webp" alt="Tahmid">Tahmid was on it within the hour</div>
+            <i class="ask-arrow" style="--d:0.75s"></i>
+            <div class="ask-done" style="--d:0.75s"><b>Fixed the same day</b><span>And a test so it can't come back</span></div>
+          </div>
+        </div>
+      </div></div><div class="pho wlist"><div class="card wli"><b>Feature request → live in 4 days</b></div><div class="card wli"><b>Bug report → fixed the same day</b></div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">How we work</div><h1>And we never stop building.</h1><p>Each of these is scheduled, and every one runs on the same record. The next idea usually comes from our users.</p></div>
+    <div class="ost dk" id="roadmap">
+      <div class="rm" style="left:90px; --d:.2s"><div class="rd">January 1, 2027</div><div class="rt">RFP system</div><div class="rb">Run plan RFPs and provider communication from the plan record: requests out, responses compared side by side.</div></div>
+      <div class="rm" style="left:570px; --d:.45s"><div class="rd">February 1, 2027</div><div class="rt">Investment analytics</div><div class="rb">Fund monitoring, scoring, watchlists and IPS alignment, with every investment decision documented.</div></div>
+      <div class="rm" style="left:1050px; --d:.7s"><div class="rd">March 1, 2027</div><div class="rt">Benchmarking data</div><div class="rb">See how each plan compares to its peers, built from the data already in the record.</div></div>
+      <div class="rm-more">The more we add, the better it gets. And the next idea usually comes from you: we build alongside our users, so we're always listening.</div></div><div class="pho wlist"><div class="card wli"><b>RFP system · January 1</b></div><div class="card wli"><b>Investment analytics · February 1</b></div><div class="card wli"><b>Benchmarking data · March 1</b></div></div>
   </section>
 
   <section class="sl">
