@@ -790,6 +790,32 @@ body.phone .ints { grid-template-columns: 1fr; }
 .qchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1000px; margin: 0 auto; }
 .qchips span { padding: 14px 24px; border-radius: 999px; background: var(--surface); border: 2px solid var(--teal-line); box-shadow: var(--shadow); font-size: 20px; font-weight: 600; color: var(--teal); }
 body.phone .tm-f, body.phone .tm-r { flex-direction: column; align-items: stretch; } body.phone .who.sm { width: auto; }
+.xlay { position: absolute; inset: 0; pointer-events: none; }
+.xdoc { position: absolute; left: 90px; top: 300px; width: 510px; height: 440px; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.xdh { display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.xc { position: absolute; left: 20px; right: 20px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.xc b { display: block; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+.xc p { margin: 0; }
+.xc mark { background: transparent; color: var(--ink); border-radius: 4px; padding: 1px 3px; transition: background .5s ease, box-shadow .5s ease; }
+.on .xlay .xc mark { background: var(--teal-soft); box-shadow: inset 0 0 0 1.5px var(--teal); transition-delay: var(--d); }
+svg.xw { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; }
+svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset .5s ease; }
+.on .xlay svg.xw path { stroke-dashoffset: 0; transition-delay: var(--d); }
+.xeng { position: absolute; left: 690px; top: 300px; width: 240px; height: 440px; box-sizing: border-box; padding: 18px; border-radius: 14px; background: var(--teal); color: #fff; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+.xeh { font-family: var(--display); font-size: 26px; line-height: 1.1; margin-bottom: 8px; }
+.xr { font-size: 14px; font-weight: 600; padding: 9px 12px; border-radius: 8px; background: rgba(255,255,255,.14); }
+.xr::before { content: "✓"; margin-right: 8px; }
+.xf { position: absolute; left: 1030px; width: 470px; height: 80px; box-sizing: border-box; padding: 10px 16px; border-radius: 12px; background: var(--teal-soft); display: flex; flex-direction: column; justify-content: center; gap: 1px; opacity: 0; transform: translateX(-10px); transition: opacity .4s ease, transform .4s ease; }
+.on .xlay .xf { opacity: 1; transform: none; transition-delay: var(--d); }
+.xf span { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.xf b { font-size: 19px; font-weight: 600; }
+.xf em { font-style: normal; font-size: 13px; color: var(--teal); }
+.xf.warn { background: var(--warn-soft); box-shadow: inset 0 0 0 1.5px var(--warn); }
+.xf.warn em { color: var(--warn); }
+.xf i { position: absolute; right: 14px; top: 12px; font-style: normal; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--warn); color: var(--surface); }
+.xok { position: absolute; left: 1030px; top: 756px; width: 470px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-radius: 10px; border: 2px dashed var(--teal-line); font-size: 14px; color: var(--ink-2); opacity: 0; transition: opacity .4s ease 3.6s; }
+.on .xlay .xok { opacity: 1; }
+.xok b { background: var(--teal); color: #fff; padding: 7px 16px; border-radius: 8px; font-size: 14px; }
 .gate { position: absolute; left: 846px; top: 234px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--surface); border: 2px solid var(--teal); box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; color: var(--teal); white-space: nowrap; }
 .gate svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 2.2; }
 .cv .iout.ben { width: 420px; height: 88px; padding: 14px 20px; justify-content: center; gap: 4px; }
@@ -852,12 +878,26 @@ body.phone .tm-f, body.phone .tm-r { flex-direction: column; align-items: stretc
   </section>
 
   <section class="sl">
-    <div class="cap"><div class="eb">How PlanSync started</div><h1>So Cam called his best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI, solved the recordkeeper and TPA problem: AI that reads the PDFs, pulls out the data and puts it in the record, with every answer cited.</p></div>
+    <div class="cap"><div class="eb">How PlanSync started</div><h1>So Cam called his best friend from college.</h1><p>Tahmid, now our CTO and a PhD candidate in AI, took on the recordkeeper and TPA problem: getting AI to read the PDFs Ed was typing in by hand.</p></div>
     <div class="g"><div class="trio3">
       <div class="card who a"><img src="img/advisor.png" alt="Ed"><b>Ed</b><span>30+ years serving retirement plans</span><i class="tag">Industry</i></div>
       <div class="card who a" style="--i:1"><img src="img/intern.png" alt="Cam"><b>Cam</b><span>CEO · computer science</span><i class="tag">Tech</i></div>
       <div class="card who boy a" style="--i:2"><img src="img/cto.webp" alt="Tahmid"><b>Tahmid <em>Boy Wonder</em></b><span>CTO · PhD candidate in AI</span><i class="tag">AI</i></div>
     </div></div>
+  </section>
+  <section class="sl">
+    <div class="cap"><div class="eb">What Tahmid built</div><h1>A structured AI ingestion engine for the data Ed needed.</h1><p>It finds every relevant clause, checks each one against strict rules and cites the page. Anything unclear goes to the advisor, so no one needs to be an AI expert.</p></div>
+    <div class="xlay dk">
+      <svg class="xw" viewBox="0 0 1600 900" aria-hidden="true"><path d="M 600 400 C 640 400, 650 400, 690 400" style="--d:0.75s"/><path d="M 930 400 C 970 400, 980 400, 1030 400" style="--d:0.95s"/><path d="M 600 496 C 640 496, 650 496, 690 496" style="--d:1.45s"/><path d="M 930 496 C 970 496, 980 496, 1030 496" style="--d:1.65s"/><path d="M 600 592 C 640 592, 650 592, 690 592" style="--d:2.15s"/><path d="M 930 592 C 970 592, 980 592, 1030 592" style="--d:2.35s"/><path d="M 600 688 C 640 688, 650 688, 690 688" style="--d:2.85s"/><path d="M 930 688 C 970 688, 980 688, 1030 688" style="--d:3.05s"/></svg>
+      <div class="xdoc"><div class="xdh"><span>Adoption agreement</span><span>Uploaded PDF · 38 pages</span></div><div class="xc" style="top:56px"><b>§1.6 Plan Year</b><p>The Plan Year shall end on <mark style="--d:0.50s">December 31</mark>.</p></div><div class="xc" style="top:152px"><b>§2.4 Eligibility</b><p>An Employee becomes a Participant upon <mark style="--d:1.20s">attaining age 21 and completing one Year of Service</mark>.</p></div><div class="xc" style="top:248px"><b>§3.2 Matching Contributions</b><p>The Employer shall make a Matching Contribution equal to <mark style="--d:1.90s">100% of Elective Deferrals up to 4% of Compensation</mark>.</p></div><div class="xc" style="top:344px"><b>§5.1 Vesting</b><p>Matching Contributions shall vest under a <mark style="--d:2.60s">6-year graded schedule</mark>.</p></div></div>
+      <div class="xeng">
+        <div class="xeh">Ingestion engine</div>
+        <div class="xr">Field schema</div><div class="xr">Cross-check sources</div><div class="xr">Page citation</div><div class="xr">Confidence check</div>
+      </div>
+      <div class="xf" style="top:360px; --d:1.10s"><span>Plan year end</span><b>December 31</b><em>AA §1.6 · p. 2</em></div><div class="xf" style="top:456px; --d:1.80s"><span>Eligibility</span><b>Age 21, 1 year of service</b><em>AA §2.4 · p. 4</em></div><div class="xf" style="top:552px; --d:2.50s"><span>Match formula</span><b>100% up to 4%</b><em>AA §3.2 · p. 7</em></div><div class="xf warn" style="top:648px; --d:3.20s"><span>Vesting</span><b>6-year graded</b><em>AA §5.1 · p. 11 · SPD says 5-year</em><i>Needs your review</i></div>
+      <div class="xok"><span>3 values ready · 1 needs review</span><b>Approve</b></div>
+    </div>
+    <div class="g pho"><div class="iocol"><div class="card ion a" style="--i:1"><b>Plan year end: December 31</b><span>AA §1.6 · p. 2</span></div><div class="card ion a" style="--i:2"><b>Eligibility: Age 21, 1 year of service</b><span>AA §2.4 · p. 4</span></div><div class="card ion a" style="--i:3"><b>Match formula: 100% up to 4%</b><span>AA §3.2 · p. 7</span></div><div class="card ion a" style="--i:4"><b>Vesting: 6-year graded</b><span>AA §5.1 · p. 11 · SPD says 5-year</span></div></div></div>
   </section>
   <section class="sl">
     <div class="cap"><div class="eb">How PlanSync started</div><h1>Then we met Shane.</h1><p>Shane had already solved the participant problem. He built Viserly inside his own RIA: automated experiences, fully customized for every saver. It helped him scale to $800M AUM in 3 years, so PlanSync acquired Viserly and built it in.</p></div>
