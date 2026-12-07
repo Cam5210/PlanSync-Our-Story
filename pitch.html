@@ -724,6 +724,7 @@ body.phone .cmps { grid-template-columns: 1fr; } .cmp { overflow: hidden; }
 .sh-it { font-size: 15px; font-weight: 500; padding: 9px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
 .on #shipped .sh-it { opacity: 1; transform: none; transition-delay: var(--d); }
 #roadmap .rm { position: absolute; top: 320px; width: 450px; height: 330px; box-sizing: border-box; padding: 28px; border-radius: 14px; border: 2px dashed var(--teal-line); background: var(--surface);
+  display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s ease; }
 .on #roadmap .rm { opacity: 1; transform: none; transition-delay: var(--d); }
 #roadmap .rd { align-self: flex-start; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: var(--teal); color: var(--teal-ink); }
 #roadmap .rmt { font-family: var(--display); font-weight: 500; font-size: 38px; }
