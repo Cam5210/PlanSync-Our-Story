@@ -754,6 +754,18 @@ body.phone .duo, body.phone .trio3 { flex-direction: column; align-items: stretc
 .seers .pair { display: flex; gap: 22px; } .seers figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .seers img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--teal); }
 .seers b { font-family: var(--display); font-weight: 500; font-size: 26px; } .seers span { font-size: 17px; line-height: 1.4; color: var(--ink-2); }
+.ints { display: grid; grid-template-columns: 560px 560px; gap: 28px; align-items: start; }
+.ip { padding: 24px 26px; display: flex; flex-direction: column; gap: 12px; } .ip h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ip.yes { border-top: 4px solid var(--ok); } .ip.yes h3 { color: var(--ok); }
+.ip.no { border: 2px dashed var(--warn); box-shadow: none; } .ip.no h3 { color: var(--warn); }
+.ir { display: flex; align-items: center; gap: 14px; opacity: 0; transform: translateX(-10px); transition: opacity .4s, transform .5s; transition-delay: calc(var(--k) * .3s + .6s); }
+.on .ir, .in .ir { opacity: 1; transform: none; }
+.ir i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; color: #fff; }
+.ir .ok2 { background: var(--ok); } .ir .no2 { background: var(--warn); }
+.on .ir .no2 { animation: xp 1.6s ease-in-out 2.4s infinite; }
+.ir b { display: block; font-size: 19px; } .ir span { font-size: 14.5px; color: var(--ink-2); }
+.ipn { margin: 8px 0 0; font-family: var(--display); font-style: italic; font-size: 22px; color: var(--warn); opacity: 0; transition: opacity .5s 2.6s; } .on .ipn, .in .ipn { opacity: 1; }
+body.phone .ints { grid-template-columns: 1fr; }
 .gate { position: absolute; left: 846px; top: 234px; z-index: 3; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--surface); border: 2px solid var(--teal); box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; color: var(--teal); white-space: nowrap; }
 .gate svg { width: 16px; height: 16px; fill: none; stroke: var(--teal); stroke-width: 2.2; }
 .cv .iout.ben { width: 420px; height: 88px; padding: 14px 20px; justify-content: center; gap: 4px; }
@@ -810,6 +822,14 @@ body.phone .duo, body.phone .trio3 { flex-direction: column; align-items: stretc
   <section class="sl">
     <div class="cap"><div class="eb">What good looks like</div><h1>Every advisor we talk to wants the same five things.</h1><p>If you could have anything, it would look like this.</p></div>
     <div class="g"><div class="crits"><div class="crit a" style="--i:0"><span class="n">1</span><b>Every piece of data flows in automatically</b><span class="ok">✓</span></div><div class="crit a" style="--i:1"><span class="n">2</span><b>One live record for every plan</b><span class="ok">✓</span></div><div class="crit a" style="--i:2"><span class="n">3</span><b>Every team and every tool works from the same numbers</b><span class="ok">✓</span></div><div class="crit a" style="--i:3"><span class="n">4</span><b>You control what leaves, and where it goes</b><span class="ok">✓</span></div><div class="crit a" style="--i:4"><span class="n">5</span><b>Participants are reached when it matters, at scale</b><span class="ok">✓</span></div><p class="agree a" style="--i:6">Would you agree that's what good looks like?</p></div></div>
+  </section>
+
+  <section class="sl">
+    <div class="cap"><div class="eb">The catch</div><h1>Direct integrations solve some of it. Not all of it.</h1><p>Filings, fund data, email and many apps can connect directly. But recordkeepers and TPAs often don't offer integrations for plan-level data, so it stays stuck in PDFs and portals.</p></div>
+    <div class="g"><div class="ints">
+      <div class="card ip yes a"><h3>Can connect directly</h3><div class="ir" style="--k:0"><i class="ok2">✓</i><div><b>Form 5500 filings</b><span>Public data pipeline</span></div></div><div class="ir" style="--k:1"><i class="ok2">✓</i><div><b>Fund data</b><span>Data feed</span></div></div><div class="ir" style="--k:2"><i class="ok2">✓</i><div><b>Email</b><span>Outlook and Gmail</span></div></div><div class="ir" style="--k:3"><i class="ok2">✓</i><div><b>Your other apps</b><span>Wealth CRM, spreadsheets and more</span></div></div></div>
+      <div class="card ip no a" style="--i:1"><h3>No direct integration</h3><div class="ir" style="--k:4"><i class="no2">✕</i><div><b>Recordkeeper plan-level data</b><span>Locked in statements, PDFs and portals</span></div></div><div class="ir" style="--k:5"><i class="no2">✕</i><div><b>TPA data</b><span>Plan documents and testing, sent as files</span></div></div><p class="ipn">And that's where most of the work was.</p></div>
+    </div></div>
   </section>
 
   <section class="sl">
