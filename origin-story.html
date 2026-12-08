@@ -1849,7 +1849,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         document.querySelectorAll('#modules .mod').forEach(md => { const r = mk('div', md.classList.contains('start') || (st.mods === 'later' && md.classList.contains('later')) ? 'on' : ''); r.append(mk('span', '', md.querySelector('.mk').textContent), mk('b', '', md.querySelector('.mt').textContent), mk('em', '', md.querySelector('.mb').textContent)); g.append(r); });
         return g;
       }
-      if (st.layer === 'data' && st.out) return take('#' + st.out + '-panel .blk');
+      if (st.layer === 'data' && st.out && st.out !== 'pre') return take('#' + st.out + '-panel .blk');
       if (st.layer === 'data') {
         const g = mk('div'), c = mk('div', 'mchips'); SOURCES.forEach(([, t]) => c.append(mk('span', '', t)));
         g.append(c, mk('div', 'marrow', '↓'), take('#data .record')); return g;
