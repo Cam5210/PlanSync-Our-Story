@@ -398,10 +398,10 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .hand-ed .yay { position: absolute; left: 118px; top: 12px; white-space: nowrap; padding: 10px 16px; border-radius: 14px 14px 14px 4px; background: var(--surface); box-shadow: var(--shadow); font-family: var(--display); font-style: italic; font-size: 22px; color: var(--ink); opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
 .m-bridge .hand-ed .yay { opacity: 1; transform: none; transition-delay: 2.4s; }
 .m-bridge .upload-box { transition-delay: 1s, 1s; }
-.pipe-cam { position: absolute; left: 540px; top: 228px; width: 140px; text-align: center; opacity: 0; transition: opacity .15s ease; }
+.pipe-cam { position: absolute; left: 470px; top: 366px; width: 200px; display: flex; flex-direction: row-reverse; align-items: center; gap: 8px; text-align: right; opacity: 0; transition: opacity .15s ease; }
 .m-pipes .pipe-cam { opacity: 1; transition: opacity .5s ease .6s; }
-.pipe-cam img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal); }
-.pipe-cam span { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--teal); line-height: 1.3; }
+.pipe-cam img { flex: none; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--teal); }
+.pipe-cam span { display: block; font-size: 12.5px; font-weight: 600; color: var(--teal); line-height: 1.3; }
 .hand-ed img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink-3); }
 .hand-ed span { display: block; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3; }
 .rep-out { position: absolute; left: 1130px; top: 400px; width: 370px; box-sizing: border-box; padding: 16px 18px; border-radius: 12px; background: var(--sand); opacity: 0; transform: translateX(-12px); transition: opacity .5s ease 1.5s, transform .5s ease 1.5s; }
@@ -1239,7 +1239,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <div class="file" style="transition-delay:1.50s"><i class="pdf" style="background:var(--ink-2)">EML</i><b>RE: Plan amendment and new match formula</b><em style="transition-delay:2.00s">✓ Extracted</em></div>
         <div class="ai-line">Every value linked to the page it came from</div>
       </div>
-      <div class="pipe-cam"><img src="img/intern.png" alt="Cameron"><span>Cameron, building the pipelines</span></div>
+      <div class="pipe-cam"><img src="img/intern.png" alt="Cameron"><span>Cameron</span></div>
       <div class="hand-ed"><img src="img/advisor.png" alt="Ed"><span>Ed, typing it in by hand</span><b class="upl">↑ Ed uploads the files</b><div class="yay">This is great!</div></div>
       <div class="rep-out">
         <div class="bh">Reporting, from the record</div>
