@@ -1584,6 +1584,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   SOURCES.forEach((s, i) => {
     // Investment data is a direct feed: route it over the ingestion box, not through it.
     if (i === 3) { addPath($('bridge'), `M 470 ${s[7] + 41} C 540 ${s[7] + 41}, 540 330, 640 330 L 1000 330 C 1080 330, 1080 400, 1130 400`, .5 + i * .08); $('bridge').lastChild.setAttribute('class', 'pipe'); }
+    // Form 5500 runs parallel above it so the two pipelines never cross.
+    else if (i === 0) { addPath($('bridge'), `M 470 ${s[7] + 41} C 540 ${s[7] + 41}, 540 300, 640 300 L 1000 300 C 1080 300, 1080 360, 1130 360`, .5); $('bridge').lastChild.setAttribute('class', 'pipe'); }
     else if (s[8] === 'pipe') bridgeCurve(470, s[7] + 41, 1130, PIPE_END[i], 'pipe', .5 + i * .08);
     else bridgeCurve(470, s[7] + 41, 600, UP_END[i], 'up', .5 + i * .08);
   });
