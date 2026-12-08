@@ -864,7 +864,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .clogo .logo-l, .clogo .logo-d { height: 34px; width: auto; }
 .clogo .logo-l { display: var(--logo-light); } .clogo .logo-d { display: var(--logo-dark); }
 .vchip { display: inline-block; }
-.vchip img { height: 96px; width: auto; margin: -20px 0; }
+.clogo .vchip img { height: 96px; width: auto; margin: -20px 0; }
 .vchip .logo-l { display: var(--logo-light); } .vchip .logo-d { display: var(--logo-dark); }
 
 /* Direct access: one advisor, a feature request and a bug, and what happened next. */
@@ -1614,7 +1614,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'people', data: 'joined', bars: 'three', shane: 'combine', short: true, record: true, viserly: true },
     { layer: 'section', sh: 'We\'re genuinely excited to work with you.', sp: 'We built PlanSync to end the tradeoff between high-quality service and efficiency, and we\'d love to show you what that looks like for your firm.', short: true, record: true, viserly: {sh: "We're genuinely excited to work with you.", sp: "Every participant reached at the right moment, from your own inbox. We'd love to show you what that looks like for your firm."} },
   ];
-  const TEAM = 43;
+  const TEAM = STEPS.findIndex(st => st.layer === 'people' && st.shane === 'combine');  // found, not hardcoded, so adding or removing slides can't break it
   const caps = [...document.querySelectorAll('.cap')];
   const layers = ['title', 'acq', 'direct', 'effect', 'section', 'firms', 'boot', 'extract', 'people', 'data', 'bars', 'shane', 'viserly', 'modules', 'shipped', 'roadmap', 'finale'];
 
