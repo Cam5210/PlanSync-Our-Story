@@ -290,13 +290,18 @@ svg.wires { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-
 .m-tool .sheet, .m-bridge .sheet, .m-joined .sheet, .m-joined .tool { opacity: 0; transform: scale(.9); }
 
 .core {
-  position: absolute; left: 650px; top: 380px; width: 330px; height: 260px; box-sizing: border-box; padding: 26px 28px;
+  position: absolute; left: 650px; top: 320px; width: 330px; height: 380px; box-sizing: border-box; padding: 22px 24px;
   background: var(--teal); color: var(--teal-ink); border-radius: 16px; box-shadow: var(--glow);
   opacity: 0; transform: scale(.85); transition: opacity .6s ease .45s, transform .8s cubic-bezier(.2,.8,.2,1.1) .45s;
 }
 .m-joined .core { opacity: 1; transform: none; }
 .core .k { font-size: 15px; font-weight: 600; opacity: .85; }
 .core h2 { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.12; margin: 8px 0 12px; }
+.core .cg { margin-top: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.core .cc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.core .cc span { font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.18); opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
+.core .cc.team span { background: rgba(255,255,255,.95); color: var(--teal); }
+.m-joined .core .cc span { opacity: 1; transform: none; transition-delay: var(--d); }
 .core p { margin: 0; font-size: 15.5px; line-height: 1.5; opacity: .92; }
 .out { position: absolute; left: 1140px; width: 360px; box-sizing: border-box; padding: 16px 20px; border-radius: 12px; background: var(--sand); opacity: 0; transform: translateX(-16px); transition: opacity .5s ease, transform .6s ease; }
 .m-joined .out { opacity: 1; transform: none; transition-delay: var(--d); }
@@ -1266,7 +1271,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="core">
         <div class="k">PlanSync</div>
         <h2>One record for every plan</h2>
-        <p>Plan design, health, documents, providers and investments. AI reads the documents and keeps it current.</p>
+        <div class="cg">From your sources</div><div class="cc"><span style="--d:1.00s">Plan design</span><span style="--d:1.12s">Plan health</span><span style="--d:1.24s">Providers</span><span style="--d:1.36s">Investments</span><span style="--d:1.48s">Documents</span></div>
+        <div class="cg">Built by your team</div><div class="cc team"><span style="--d:1.70s">Contacts</span><span style="--d:1.82s">Service schedules</span><span style="--d:1.94s">Touchpoints</span><span style="--d:2.06s">Tasks</span><span style="--d:2.18s">Meetings</span></div>
       </div>
       <div class="hub-logo"><img class="logo-l" src="img/PlanSync-Logo-LightMode.png" alt="PlanSync"><img class="logo-d" src="img/PlanSync-Logo-DarkMode.png" alt=""></div>
       <div class="panel" id="team-panel">
