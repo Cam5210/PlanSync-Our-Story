@@ -102,6 +102,8 @@ body.phone #m { display: block; max-width: 560px; margin: 0 auto; padding: 64px 
 .mbars { display: flex; gap: 10px; align-items: flex-end; height: 190px; border-bottom: 2px solid var(--line); }
 .mbars .col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
 .mbars .bar { height: 85%; background: var(--ok); border-radius: 8px 8px 0 0; }
+.mbars .col::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 85%; border: 2px dashed var(--ink-3); border-bottom: 0; border-radius: 8px 8px 0 0; box-sizing: border-box; }  /* every bar keeps its outline */
+.mbars .bar { position: relative; }
 .mbars .bar.q { background: none; border: 2px dashed var(--ink-3); border-bottom: 0; box-sizing: border-box; display: grid; place-items: center; font-family: var(--display); font-size: 30px; color: var(--ink-3); }
 .mbars-l { display: flex; gap: 10px; margin-top: 8px; } .mbars-l b { flex: 1; text-align: center; font-size: 13px; font-weight: 600; }
 .mtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -1357,8 +1359,8 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
         <div class="baseline"></div>
         <div class="trade-note">Raise one, the other drops</div>
         <div class="both-note">With PlanSync, both stay up</div>
-        <div class="bcol" id="b1"><div class="fill"><div class="certs btags"><span>Strong reporting</span><span>Plan-level data</span><span>Better client service</span></div></div><div class="lab">High quality<span>Custom service on every plan</span></div></div>
-        <div class="bcol" id="b2"><div class="fill"><div class="certs btags"><span>Automated reporting</span><span>AI at scale</span><span>Less manual data entry</span><span>No more hunting for data</span></div></div><div class="lab">Efficient<span>More plans per advisor</span></div></div>
+        <div class="bcol" id="b1"><div class="ghost"></div><div class="fill"><div class="certs btags"><span>Strong reporting</span><span>Plan-level data</span><span>Better client service</span></div></div><div class="lab">High quality<span>Custom service on every plan</span></div></div>
+        <div class="bcol" id="b2"><div class="ghost"></div><div class="fill"><div class="certs btags"><span>Automated reporting</span><span>AI at scale</span><span>Less manual data entry</span><span>No more hunting for data</span></div></div><div class="lab">Efficient<span>More plans per advisor</span></div></div>
         <div class="bcol" id="b3"><div class="ghost">?</div><div class="fill"><div class="certs btags ptags"><span>Captured rollovers</span><span>Education at scale</span><span>Opportunities surfaced first</span><span>Wealth relationships</span></div></div><div class="lab">Growth<span>ROI from wealth relationships with participants</span></div></div>
         <div class="bcol" id="b4"><div class="ghost"></div><div class="fill"><div class="certs"><span>SOC 2 Type II</span><span>ISO 27001</span></div></div><div class="lab">Secure<span>Independently audited</span></div></div>
       </div>
