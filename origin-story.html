@@ -1059,6 +1059,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="cap" data-step="29"><h1>Even better: pick the pieces you want and leave the rest.</h1><p>PlanSync is modular. Start with PlanSync 360, the system of record for your plans, and turn on Viserly or Prospecting when or if it makes sense. Each piece works on its own and fits alongside the tools you already use.</p></div>
       <div class="cap" data-step="31"><h1>And we build fast.</h1><p>Here's what we've released since August, and what's already scheduled next. Much of it started as a request from an advisor.</p></div>
       <div class="cap" data-step="30"><h1>Even better than that, we work directly with you.</h1><p>We're a bootstrapped startup, not backed by PE or VC. So we answer your questions ourselves, help you be successful and build new functionality with you. One advisor sent us two messages. Here's what happened.</p></div>
+      <div class="cap" data-step="35"><h1>Here's what's next, because as a startup we move really fast.</h1><p>25 releases in the last 5 months, many of them asked for by advisors. And we're always open to ideas.</p></div>
       <div class="cap" data-step="33"><h1>Built by people who've done the work.</h1><p>Advisors and industry veterans with over 100 years of combined experience, building alongside deep AI and tech expertise.</p></div>
     </div>
 
@@ -1443,7 +1444,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       <div class="rm" style="left:90px; --d:.2s"><div class="rd">January 1, 2027</div><div class="rt">RFP system</div><div class="rb">Run plan RFPs and provider communication from the plan record: requests out, responses compared side by side.</div></div>
       <div class="rm" style="left:570px; --d:.45s"><div class="rd">February 1, 2027</div><div class="rt">Investment analytics</div><div class="rb">Fund monitoring, scoring, watchlists and IPS alignment, with every investment decision documented.</div></div>
       <div class="rm" style="left:1050px; --d:.7s"><div class="rd">March 1, 2027</div><div class="rt">Benchmarking data</div><div class="rb">See how each plan compares to its peers, built from the data already in the record.</div></div>
-      <div class="rm-more">The more we add, the better it gets. And the next idea usually comes from you: we build alongside our users, so we're always listening.</div>
+      <div class="rm-more">The next idea usually comes from you. One advisor asked for 18-month plan reviews, and it was live in 4 days.</div>
     </div>
 
 
@@ -1614,12 +1615,13 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
     { layer: 'effect', data: 'joined', bars: 'half', shane: 'intro', viserly: true },
     { layer: 'shane', data: 'joined', bars: 'half', shane: 'combine', short: true, viserly: true },
     { layer: 'bars', data: 'joined', bars: 'three', shane: 'combine', short: true },
-    { layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later', short: true, record: true, viserly: {h: "Viserly works on its own.", p: "Start with Viserly and add PlanSync 360 or Prospecting later, if and when it makes sense. Each piece fits alongside the tools you already use."} },
-    { layer: 'direct', data: 'joined', bars: 'three', shane: 'combine', after: true, short: true, record: true, viserly: true },
-    { layer: 'shipped', data: 'joined', bars: 'three', shane: 'combine', short: true, record: true, viserly: true },
-    { layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Meet the team.', sp: "The people you'll actually work with: the founders building it, and the team that helps you get started.", record: true, viserly: true },
-    { layer: 'people', data: 'joined', bars: 'three', shane: 'combine', short: true, record: true, viserly: true },
-    { layer: 'section', sh: 'We\'re genuinely excited to work with you.', sp: 'We built PlanSync to end the tradeoff between high-quality service and efficiency, and we\'d love to show you what that looks like for your firm.', short: true, record: true, viserly: {sh: "We're genuinely excited to work with you.", sp: "Every participant reached at the right moment, from your own inbox. We'd love to show you what that looks like for your firm."} },
+    { cut: true, layer: 'modules', data: 'joined', bars: 'three', shane: 'combine', mods: 'later', short: true, record: true, viserly: {h: "Viserly works on its own.", p: "Start with Viserly and add PlanSync 360 or Prospecting later, if and when it makes sense. Each piece fits alongside the tools you already use."} },
+    { cut: true, layer: 'direct', data: 'joined', bars: 'three', shane: 'combine', after: true, short: true, record: true, viserly: true },
+    { cut: true, layer: 'shipped', data: 'joined', bars: 'three', shane: 'combine', short: true, record: true, viserly: true },
+    { cut: true, layer: 'section', data: 'joined', bars: 'three', shane: 'combine', sh: 'Meet the team.', sp: "The people you'll actually work with: the founders building it, and the team that helps you get started.", record: true, viserly: true },
+    { cut: true, layer: 'people', data: 'joined', bars: 'three', shane: 'combine', short: true, record: true, viserly: true },
+    { cut: true, layer: 'section', sh: 'We\'re genuinely excited to work with you.', sp: 'We built PlanSync to end the tradeoff between high-quality service and efficiency, and we\'d love to show you what that looks like for your firm.', short: true, record: true, viserly: {sh: "We're genuinely excited to work with you.", sp: "Every participant reached at the right moment, from your own inbox. We'd love to show you what that looks like for your firm."} },
+    { layer: 'roadmap', data: 'joined', bars: 'three', shane: 'combine' },
   ];
   const TEAM = STEPS.findIndex(st => st.layer === 'people' && st.shane === 'combine');  // found, not hardcoded, so adding or removing slides can't break it
   const caps = [...document.querySelectorAll('.cap')];
@@ -1660,7 +1662,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
   const QS = new URLSearchParams(location.search);
   const PHONE = QS.has('phone') || (!QS.has('deck') && matchMedia('(max-width: 760px)').matches);  // ?deck forces the click-through
   const VER = QS.get('v') || (QS.has('short') ? 'short' : '');
-  const ORDER = STEPS.map((_, i) => i).filter(i => !VER || STEPS[i][VER]);
+  const ORDER = STEPS.map((_, i) => i).filter(i => VER ? STEPS[i][VER] : !STEPS[i].cut);  // cut: dropped from the full version only
   let pos = 0;
   if (VER) STEPS.forEach((st, i) => {
     const o = st[VER];
