@@ -1232,8 +1232,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
           <path class="hand" style="--d:.9s" d="M 470 597 C 510 597, 510 635, 545 635"/>
           <path class="hand" style="--d:1s" d="M 470 689 C 510 689, 510 635, 545 635"/>
           <path class="hand" style="--d:1.1s" d="M 675 635 C 715 635, 720 600, 760 600"/>
-          <path class="auto" style="--d:1.3s" d="M 1060 520 C 1095 520, 1095 480, 1130 480"/>
-          <path class="hand" style="--d:1.6s" d="M 1060 640 C 1095 640, 1095 700, 1130 700"/>
         </g>
         <g id="hub-wire" class="hubw"><path d="M 980 510 C 1060 510, 1060 510, 1140 510"/></g>
         <g id="team-wires" class="owires"></g>
@@ -1254,18 +1252,6 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       </div>
       <div class="pipe-cam"><img src="img/intern.png" alt="Cameron"><span>Cameron</span></div>
       <div class="hand-ed"><img src="img/advisor.png" alt="Ed"><span>Ed, typing it in by hand</span><b class="upl">↑ Ed uploads the files</b><div class="yay">This is great!</div></div>
-      <div class="rep-out">
-        <div class="bh">Reporting, from the record</div>
-        <div class="rep"><b>Plan health review</b><span>Ready</span></div>
-        <div class="rep"><b>Committee meeting report</b><span class="slow">Waiting on manual entry</span></div>
-        <div class="note">Works, but slow</div>
-      </div>
-      <div class="rep-out par-out">
-        <div class="bh">Participant opportunities</div>
-        <div class="rep"><b>Rollover: a participant retired</b><span class="slow">Found too late</span></div>
-        <div class="rep"><b>14 new hires to enroll</b><span class="slow">No payroll data</span></div>
-        <div class="note">Out of reach</div>
-      </div>
       <div class="record">
         <div class="k">PlanSync</div>
         <h2>One record for every plan</h2>
@@ -1838,7 +1824,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       }
       const flat = (...sels) => { const g = mk('div', 'flat'); sels.forEach(sel => document.querySelectorAll(sel).forEach(n => { const c = n.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); g.append(c); })); return g; };
       if (st.layer === 'data' && st.data === 'tool') return flat('#data .box.tool');
-      if (st.layer === 'data' && st.data === 'pipes') { const g = mk('div'), ed = face('p-ed', 'first'); ed.querySelector('span').textContent = 'Typing it in by hand'; g.append(ed, flat('#data .rep-out:not(.par-out)'), flat('#data .par-out')); return g; }
+      if (st.layer === 'data' && st.data === 'pipes') { const g = mk('div'), ed = face('p-ed', 'first'); ed.querySelector('span').textContent = 'Typing it in by hand'; g.append(ed); return g; }
       if (st.layer === 'data' && ['team', 'crm', 'tools'].includes(st.out)) return flat('#' + st.out + '-panel');
       if (st.layer === 'firms') return flat('#firms .sfirm', '#firms .scheck', '#firms .squote');
       if (st.layer === 'viserly') return flat('#viserly .vpay', '#viserly .veng', '#viserly .vmail2', '#viserly .vwin');
