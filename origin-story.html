@@ -745,6 +745,31 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 .firm span { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .firm p { margin: 6px 0 0; padding: 16px 22px; border-radius: 4px 20px 20px 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font-family: var(--display); font-size: 25px; line-height: 1.3; font-style: italic; }
 
+/* Larger firms want in; security review is the gate. */
+#firms .fx { position: absolute; opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+#firms.on .fx { opacity: 1; transform: none; transition-delay: var(--d); }
+.sfirm { left: 90px; width: 400px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.sfirm .fi { width: 52px; height: 52px; }
+.sfirm b { display: block; font-size: 17px; font-weight: 600; }
+.sfirm em { display: inline-block; margin-top: 5px; font-style: normal; font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(61,122,86,.14); color: var(--ok); }
+.swires { left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; }
+.swires path { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 6 7; }
+.swires circle { fill: var(--ink-3); }
+.sgate { left: 650px; top: 300px; width: 170px; height: 380px; text-align: center; }
+.sgate .gl { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); }
+.sgate .gb { position: relative; margin: 12px auto 0; width: 64px; height: 340px; border-radius: 12px; background: repeating-linear-gradient(-45deg, var(--warn) 0 18px, var(--surface) 18px 36px); border: 2px solid var(--warn); box-sizing: border-box; }
+.sgate .lk { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 78px; height: 78px; border-radius: 50%; background: var(--surface); border: 3px solid var(--warn); display: grid; place-items: center; box-shadow: var(--shadow); }
+.sgate .lk svg { width: 34px; height: 34px; fill: none; stroke: var(--warn); stroke-width: 2.2; stroke-linecap: round; }
+.scheck { left: 900px; top: 300px; width: 600px; box-sizing: border-box; padding: 22px 26px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.scheck h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 500; font-size: 26px; }
+.scheck .ci { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 18px; font-weight: 600; opacity: 0; transition: opacity .4s ease; }
+#firms.on .scheck .ci { opacity: 1; transition-delay: var(--c); }
+.scheck .ci i { flex: none; width: 24px; height: 24px; border-radius: 6px; border: 2px solid var(--ink-3); box-sizing: border-box; }
+.scheck .ci span { margin-left: auto; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(180,83,60,.12); color: var(--warn); }
+.squote { left: 900px; top: 640px; width: 600px; font-family: var(--display); font-style: italic; font-size: 23px; color: var(--ink-2); }
+.squote span { display: block; margin-top: 6px; font-family: inherit; font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+#m .flat .sgate, #m .flat .swires { display: none; }
+
 /* Bootstrapped: what people told us vs what we found. */
 .bt { position: absolute; top: 320px; width: 640px; box-sizing: border-box; padding: 26px 30px; border-radius: 16px; display: flex; flex-direction: column; gap: 16px; }
 .bt.told { left: 90px; border: 2px dashed var(--line); }
@@ -1037,10 +1062,13 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
 
     <!-- Larger firms ask for security -->
     <div class="layer" id="firms">
-      <div class="us"><div class="us-ph"><svg viewBox="0 0 360 330" aria-hidden="true"><circle cx="180" cy="178" r="125"/></svg><img src="img/intern.png" alt="Cameron" style="left:125px; top:0"><img src="img/advisor.png" alt="Ed" style="left:18px; top:190px"><img src="img/cto.webp" alt="Tahmid" style="left:232px; top:190px"></div><b>Cameron, Tahmid and Ed</b></div>
-      <div class="firm" style="top:300px; --d:0.5s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><span>Enterprise RIA</span><p>"This is great. It's exactly what our advisors need."</p></div></div>
-      <div class="firm" style="top:460px; --d:1.4s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><span>National broker-dealer</span><p>"But if we're going to bring it into our firm, it has to be secure."</p></div></div>
-      <div class="firm" style="top:620px; --d:2.3s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><span>Multi-office advisory firm</span><p>"We can't take on any risk with plan and participant data."</p></div></div>
+      <div class="fx sfirm" style="top:330px; --d:.3s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><b>Enterprise RIA</b><em>Wants it ✓</em></div></div>
+      <div class="fx sfirm" style="top:450px; --d:.6s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><b>National broker-dealer</b><em>Wants it ✓</em></div></div>
+      <div class="fx sfirm" style="top:570px; --d:.9s"><div class="fi"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2M2 21h20"/></svg></div><div><b>Multi-office advisory firm</b><em>Wants it ✓</em></div></div>
+      <svg class="fx swires" style="--d:1.1s" viewBox="0 0 1600 900" aria-hidden="true"><path id="gw0" d="M 490 372 C 560 372, 580 490, 680 490"/><circle r="5"><animateMotion dur="2s" begin="0.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#gw0"/></animateMotion></circle><path id="gw1" d="M 490 492 C 560 492, 580 490, 680 490"/><circle r="5"><animateMotion dur="2s" begin="0.5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#gw1"/></animateMotion></circle><path id="gw2" d="M 490 612 C 560 612, 580 490, 680 490"/><circle r="5"><animateMotion dur="2s" begin="1.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#gw2"/></animateMotion></circle></svg>
+      <div class="fx sgate" style="--d:1.3s"><div class="gl">Security review</div><div class="gb"><div class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div></div></div>
+      <div class="fx scheck" style="--d:1.7s"><h3>Before it comes into our firm:</h3><div class="ci" style="--c:2.10s"><i></i>SOC 2 Type II<span>Not yet</span></div><div class="ci" style="--c:2.45s"><i></i>ISO 27001<span>Not yet</span></div><div class="ci" style="--c:2.80s"><i></i>Vendor due diligence<span>Not yet</span></div><div class="ci" style="--c:3.15s"><i></i>Plan and participant data protected<span>Not yet</span></div></div>
+      <div class="fx squote" style="--d:3.8s">"If it's coming into our firm, it has to be secure."<span>National broker-dealer</span></div>
     </div>
 
     <!-- Bootstrapped advantage -->
@@ -1784,7 +1812,7 @@ svg.xw path { fill: none; stroke: var(--teal-line); stroke-width: 2.5; stroke-da
       if (st.layer === 'data' && st.data === 'tool') return flat('#data .box.tool');
       if (st.layer === 'data' && st.data === 'pipes') { const g = mk('div'), ed = face('p-ed', 'first'); ed.querySelector('span').textContent = 'Typing it in by hand'; g.append(ed, flat('#data .rep-out:not(.par-out)'), flat('#data .par-out')); return g; }
       if (st.layer === 'data' && ['team', 'crm', 'tools'].includes(st.out)) return flat('#' + st.out + '-panel');
-      if (st.layer === 'firms') return flat('#firms .firm');
+      if (st.layer === 'firms') return flat('#firms .sfirm', '#firms .scheck', '#firms .squote');
       if (st.layer === 'viserly') return flat('#viserly .vpay', '#viserly .veng', '#viserly .vmail2', '#viserly .vwin');
       if (st.layer === 'effect') return flat('#effect .ef');
       if (st.layer === 'roadmap') return flat('#roadmap .rm', '#roadmap .rm-more');
